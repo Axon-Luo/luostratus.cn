@@ -437,10 +437,10 @@ Windows 本地 Hugo 可执行文件示例：
 ```yaml
 year: 26
 major: 15
-patch: 13
+patch: 14
 ```
 
-页脚显示 `Version V26.15.13`。
+页脚显示 `Version V26.15.14`。
 
 | 位 | 规则 |
 | --- | --- |

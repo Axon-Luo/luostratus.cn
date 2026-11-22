@@ -1,8 +1,15 @@
 <style>
-.bc-wrap { --bc-line: color-mix(in srgb, var(--primary) 18%, transparent); max-width: 480px; margin: 0 auto; text-align: center; }
-.bc-status { color: var(--secondary); font-size: 0.88rem; line-height: 1.6; margin: 0 0 14px; min-height: 2.6em; }
+.bc-wrap { --bc-line: color-mix(in srgb, var(--primary) 18%, transparent); --bc-hit: #2ecc71; --bc-near: #f1c40f; max-width: 520px; margin: 0 auto; text-align: center; }
+html[data-theme="light"] .bc-wrap { --bc-hit: #1e8449; --bc-near: #8a6d00; }
+.bc-status { color: var(--secondary); font-size: 0.88rem; line-height: 1.6; margin: 0 0 10px; min-height: 3.2em; }
 .bc-status.win { color: var(--primary); font-weight: 600; }
 .bc-status.err { color: #e74c3c; }
+.bc-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 0 0 14px; color: var(--secondary); font-size: 0.72rem; line-height: 1.5; }
+.bc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.bc-swatch { width: 10px; height: 10px; border-radius: 3px; flex: 0 0 auto; border: 1px solid currentColor; }
+.bc-swatch.hit { color: var(--bc-hit); background: color-mix(in srgb, var(--bc-hit) 22%, transparent); }
+.bc-swatch.near { color: var(--bc-near); background: color-mix(in srgb, var(--bc-near) 22%, transparent); }
+.bc-swatch.miss { color: var(--secondary); background: color-mix(in srgb, var(--secondary) 16%, transparent); }
 .bc-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
 .bc-bar input { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bc-line); background: var(--entry); color: var(--primary); font-size: 1.05rem; width: 132px; text-align: center; letter-spacing: 5px; }
 .bc-bar input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -13,18 +20,39 @@
 .bc-bar button:disabled { opacity: 0.55; cursor: default; }
 .bc-panel { background: var(--entry); border: 1px solid var(--bc-line); border-radius: 12px; padding: 12px 14px; }
 .bc-head { display: flex; justify-content: space-between; color: var(--secondary); font-size: 0.8rem; padding: 0 2px 8px; border-bottom: 1px solid var(--bc-line); }
-.bc-list { text-align: left; font-size: 0.9rem; max-height: 300px; overflow-y: auto; }
-.bc-row { display: flex; align-items: center; gap: 10px; padding: 7px 2px; border-bottom: 1px dashed var(--bc-line); }
-.bc-row:last-child { border-bottom: none; }
-.bc-idx { color: var(--secondary); font-size: 0.78rem; min-width: 38px; }
-.bc-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 3px; flex: 1; }
-.bc-row strong { color: var(--primary); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bc-list { text-align: left; font-size: 0.9rem; max-height: 360px; overflow-y: auto; }
+.bc-entry { padding: 8px 2px 2px; border-bottom: 1px dashed var(--bc-line); }
+.bc-entry:last-child { border-bottom: none; }
+.bc-row { display: flex; align-items: center; gap: 10px; }
+.bc-idx { color: var(--secondary); font-size: 0.78rem; min-width: 42px; }
+.bc-digits { display: flex; gap: 6px; flex: 1; }
+.bc-digit {
+  width: 34px; height: 38px; display: grid; place-items: center;
+  border-radius: 8px; border: 1px solid var(--bc-line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.05rem; font-weight: 700; line-height: 1;
+}
+.bc-digit.is-hit { color: var(--bc-hit); border-color: color-mix(in srgb, var(--bc-hit) 60%, transparent); background: color-mix(in srgb, var(--bc-hit) 16%, transparent); }
+.bc-digit.is-near { color: var(--bc-near); border-color: color-mix(in srgb, var(--bc-near) 60%, transparent); background: color-mix(in srgb, var(--bc-near) 14%, transparent); }
+.bc-digit.is-miss { color: var(--secondary); opacity: 0.62; }
+.bc-result { color: var(--secondary); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; letter-spacing: 0.04em; white-space: nowrap; }
+.bc-hint { margin: 6px 0 8px 52px; color: var(--secondary); font-size: 0.78rem; line-height: 1.55; text-align: left; }
 .bc-empty { color: var(--secondary); font-size: 0.85rem; padding: 12px 2px 4px; margin: 0; }
-@media (max-width: 420px) { .bc-bar input { width: 118px; } .bc-bar button { padding: 8px 12px; } }
+@media (max-width: 420px) {
+  .bc-bar input { width: 118px; }
+  .bc-bar button { padding: 8px 12px; }
+  .bc-digit { width: 30px; height: 34px; }
+  .bc-hint { margin-left: 0; }
+}
 </style>
 
 <div class="bc-wrap">
-  <p class="bc-status" id="bcStatus">猜一个 4 位不重复数字（A = 数字与位置都对，B = 数字对但位置不对）</p>
+  <p class="bc-status" id="bcStatus" role="status" aria-live="polite">输入 4 位不重复数字，提交后每位的颜色会告诉你对不对。</p>
+  <div class="bc-legend" aria-label="提示含义">
+    <span><i class="bc-swatch hit" aria-hidden="true"></i>绿色：数字和位置都对（A）</span>
+    <span><i class="bc-swatch near" aria-hidden="true"></i>黄色：数字对、位置不对（B）</span>
+    <span><i class="bc-swatch miss" aria-hidden="true"></i>灰色：答案里没有</span>
+  </div>
   <div class="bc-bar">
     <input id="bcGuess" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="1234" aria-label="输入 4 位数字">
     <button id="bcSubmit" type="button">提交</button>
@@ -60,8 +88,26 @@
     input.value='';
     input.disabled=false;
     submitBtn.disabled=false;
-    setStatus('猜一个 4 位不重复数字（A = 数字与位置都对，B = 数字对但位置不对）');
+    setStatus('输入 4 位不重复数字，提交后每位的颜色会告诉你对不对。');
     input.focus();
+  }
+
+  function describe(a,b){
+    if(a===4) return '4 个位置全部正确';
+    if(a===0 && b===0) return '这 4 个数字都不在答案里';
+    const parts=[];
+    if(a===0) parts.push('没有位置正确');
+    else parts.push(a+' 个位置正确');
+    if(b>0) parts.push(b+' 个数字对、位置不对');
+    const miss=4-a-b;
+    if(miss>0) parts.push(miss+' 个数字不在答案里');
+    return parts.join('，');
+  }
+
+  function markOf(d,i){
+    if(d===secret[i]) return { key:'hit', tip:'数字和位置都对' };
+    if(secret.includes(d)) return { key:'near', tip:'数字对，但位置不对' };
+    return { key:'miss', tip:'答案里没有这个数字' };
   }
 
   function submit(){
@@ -75,20 +121,27 @@
     tries++;
     const empty=listEl.querySelector('.bc-empty');
     if(empty) empty.remove();
-    const row=document.createElement('div');
-    row.className='bc-row';
-    row.innerHTML='<span class="bc-idx">第 '+tries+' 次</span><span class="bc-num">'+val+'</span><strong>'+a+'A'+b+'B</strong>';
-    listEl.prepend(row);
+
+    const digits=guess.map((d,i)=>{
+      const mark=markOf(d,i);
+      return '<span class="bc-digit is-'+mark.key+'" title="'+mark.tip+'" aria-label="第 '+(i+1)+' 位 '+d+'，'+mark.tip+'">'+d+'</span>';
+    }).join('');
+
+    const entry=document.createElement('div');
+    entry.className='bc-entry';
+    entry.innerHTML='<div class="bc-row"><span class="bc-idx">第 '+tries+' 次</span><div class="bc-digits">'+digits+'</div><span class="bc-result">'+a+'A'+b+'B</span></div><p class="bc-hint">'+describe(a,b)+'</p>';
+    listEl.prepend(entry);
     countEl.textContent=tries+' 次';
     input.value='';
     input.focus();
+
     if(a===4){
       over=true;
       input.disabled=true;
       submitBtn.disabled=true;
-      setStatus('猜中了！用了 '+tries+' 次 🎉 点「新游戏」再来一局','win');
+      setStatus('猜中了！答案就是 '+val+'，用了 '+tries+' 次 🎉 点「新游戏」再来一局','win');
     } else {
-      setStatus('第 '+tries+' 次：'+a+'A'+b+'B，继续猜');
+      setStatus('第 '+tries+' 次：'+describe(a,b)+'，继续猜');
     }
   }
 
