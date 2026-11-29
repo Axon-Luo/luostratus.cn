@@ -4,7 +4,7 @@
   <header class="deck-header">
     <div class="deck-meta">
       <a href="{{ .Parent.RelPermalink }}">返回放映厅</a>
-      <span>{{ .Date.Format "2006-01-02" }} · {{ .Params.slides | default "?" }} 页</span>
+      <span>{{ .Date.Format "2006-01-02" }} · {{ if eq .Params.media "video" }}{{ .Params.duration | default "视频" }}{{ else }}{{ .Params.slides | default "?" }} 页{{ end }}</span>
     </div>
     <h1>{{ .Title }}</h1>
   </header>

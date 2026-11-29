@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>岭师：一所书院的 390 年 · 放映厅</title>
+<style>
+  :root{
+    --bg:#0d0d0f;
+    --panel:#16161a;
+    --ink:#f4f3ef;
+    --muted:#8c8a86;
+    --line:#2a2a2e;
+    --accent:#d8a24a;
+    --accent-soft:rgba(216,162,74,.18);
+    --sans:"Inter","Helvetica Neue","Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{min-height:100%}
+  body{
+    margin:0;background:
+      radial-gradient(900px 480px at 50% -12%, rgba(216,162,74,.12), transparent 68%),
+      var(--bg);
+    color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--muted);text-decoration:none}
+  a:hover{color:var(--ink)}
+  .top{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:18px 24px;border-bottom:1px solid var(--line);
+    font:500 .72rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  }
+  .top a{letter-spacing:.08em;text-transform:none;font-family:var(--sans);font-size:.82rem}
+  main{width:min(1120px,92vw);margin:0 auto;padding:54px 0 36px}
+  .eyebrow{color:var(--accent);font:600 .68rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px}
+  h1{margin:0;font-size:clamp(2.2rem,5.2vw,4rem);line-height:1.05;letter-spacing:-.045em;font-weight:800}
+  .lede{max-width:64ch;margin:20px 0 30px;color:var(--muted);font-size:1rem;line-height:1.8}
+  .player{
+    position:relative;background:#000;border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+  video{display:block;width:100%;max-height:76vh;background:#000}
+  .meta{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    margin-top:18px;padding:14px 2px;border-bottom:1px solid var(--line);
+    color:var(--muted);font-size:.8rem;
+  }
+  .meta a{color:var(--accent);font-weight:600}
+  .meta a:hover{color:#f0c477}
+  .hint{margin:16px 0 0;color:var(--muted);font-size:.78rem;line-height:1.7}
+  footer{
+    width:min(1120px,92vw);margin:0 auto;padding:26px 0 34px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    border-top:1px solid var(--line);color:var(--muted);font-size:.76rem;
+  }
+  footer span{font:500 .66rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em}
+  @media (max-width:640px){
+    .top{padding:14px 16px;font-size:.64rem}
+    main{padding-top:34px}
+    h1{font-size:clamp(1.9rem,8vw,2.8rem)}
+    .lede{font-size:.92rem;margin:16px 0 22px}
+    .meta{flex-direction:column;align-items:flex-start}
+    footer{flex-direction:column;align-items:flex-start;gap:8px}
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <a href="/cinema/">← 返回放映厅</a>
+    <span>SCREENING ROOM · 视频放映</span>
+  </header>
+  <main>
+    <p class="eyebrow">LINGNAN NORMAL UNIVERSITY · 390 YEARS</p>
+    <h1>岭师：一所书院的 390 年</h1>
+    <p class="lede">从 1636 年的书院前身，到今天的岭南师范学院——两分钟，看一所学校如何在时间里长成。</p>
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="poster.jpg">
+        <source src="video.mp4" type="video/mp4">
+        你的浏览器不支持 HTML5 视频播放。
+      </video>
+    </div>
+    <div class="meta">
+      <span>02:00 · 1080p</span>
+      <a href="video.mp4" download>下载视频</a>
+    </div>
+    <p class="hint">建议全屏观看；手机端可横屏播放。视频为 1080p 网页压缩版。</p>
+  </main>
+  <footer>
+    <a href="/cinema/">← 返回放映厅</a>
+    <span>LUOSTRATUS · SCREENING ROOM</span>
+  </footer>
+</body>
+</html>

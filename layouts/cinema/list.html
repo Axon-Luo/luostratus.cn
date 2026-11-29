@@ -7,7 +7,7 @@
   {{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}
   <div class="f-stat-row">
     <div class="f-stat"><b>{{ len $decks }}</b><span>部放映作品</span></div>
-    <div class="f-stat"><b>HTML</b><span>键盘 / 触屏翻页</span></div>
+    <div class="f-stat"><b>HTML</b><span>幻灯片 / 视频</span></div>
   </div>
 </header>
 
@@ -23,7 +23,7 @@
       </span>
       <span class="deck-info">
         {{ if eq $i 0 }}<span class="deck-badge">LATEST · 最新放映</span>{{ end }}
-        <time datetime="{{ $deck.Date.Format "2006-01-02" }}">{{ $deck.Date.Format "2006-01-02" }} · {{ $deck.Params.slides | default "?" }} 页</time>
+        <time datetime="{{ $deck.Date.Format "2006-01-02" }}">{{ $deck.Date.Format "2006-01-02" }} · {{ if eq $deck.Params.media "video" }}{{ $deck.Params.duration | default "视频" }}{{ else }}{{ $deck.Params.slides | default "?" }} 页{{ end }}</time>
         <h2>{{ $deck.Title }}</h2>
         <p>{{ $deck.Description | default $deck.Summary | plainify }}</p>
       </span>
