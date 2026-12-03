@@ -21,6 +21,12 @@
 }
 .ctc-head h3 { margin: 0; font-size: .98rem; }
 .ctc-head span { color: var(--secondary); font-size: .75rem; }
+.ctc-head-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
 .ctc-label {
   display: block;
   margin: 10px 0 6px;
@@ -68,6 +74,13 @@
   border-color: color-mix(in srgb, var(--f-accent) 50%, var(--border));
   color: var(--f-accent);
 }
+.ctc-wrap button.ctc-clear {
+  padding: 2px 6px;
+  border-color: transparent;
+  color: var(--secondary);
+  font-size: .74rem;
+}
+.ctc-wrap button.ctc-clear:hover:not(:disabled) { color: var(--primary); }
 .ctc-status {
   min-height: 1.4em;
   margin: 8px 0 0;
@@ -97,7 +110,7 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
 @media (max-width: 560px) {
   .ctc-card { padding: 16px; }
   .ctc-head { display: block; }
-  .ctc-head span { display: block; margin-top: 4px; }
+  .ctc-head-right { justify-content: space-between; margin-top: 4px; }
   .ctc-actions button { flex: 1 1 auto; }
 }
 </style>
@@ -106,12 +119,15 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
   <div class="ctc-card">
     <div class="ctc-head">
       <h3>汉字 → 电码</h3>
-      <span>每字 4 位；标点与换行保留</span>
+      <div class="ctc-head-right">
+        <span>每字 4 位；标点与换行保留</span>
+        <button type="button" id="ctcClearHan" class="ctc-clear">清空</button>
+      </div>
     </div>
     <label class="ctc-label" for="ctcHan">汉字</label>
     <textarea id="ctcHan" placeholder="例如：中文电码" autocomplete="off" spellcheck="false"></textarea>
     <div class="ctc-actions">
-      <button type="button" id="ctcEncode" class="ctc-primary">转换为电码</button>
+      <button type="button" id="ctcEncode" class="ctc-primary" disabled>转换为电码</button>
       <button type="button" id="ctcCopyCodes" disabled>复制电码</button>
       <button type="button" id="ctcToNums" disabled>送到电码输入</button>
     </div>
@@ -123,12 +139,15 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
   <div class="ctc-card">
     <div class="ctc-head">
       <h3>电码 → 汉字</h3>
-      <span>每 4 位一组；空格、逗号、换行均可</span>
+      <div class="ctc-head-right">
+        <span>每 4 位一组；空格、逗号、换行均可</span>
+        <button type="button" id="ctcClearNums" class="ctc-clear">清空</button>
+      </div>
     </div>
     <label class="ctc-label" for="ctcNums">电码</label>
     <textarea id="ctcNums" placeholder="例如：0022 0948" autocomplete="off" spellcheck="false"></textarea>
     <div class="ctc-actions">
-      <button type="button" id="ctcDecode" class="ctc-primary">还原为汉字</button>
+      <button type="button" id="ctcDecode" class="ctc-primary" disabled>还原为汉字</button>
       <button type="button" id="ctcCopyHan" disabled>复制汉字</button>
       <button type="button" id="ctcToHan" disabled>送到汉字输入</button>
     </div>
@@ -147,7 +166,8 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
 <script>
 (() => {
   const MAX_POINTS = 20000;
-  const PUNCT_END = /[\s，。！？；：、,.!?;:…—（）【】《》「」『』“”‘’'"()\[\]{}<>]/;
+  const PUNCT_CHAR = /[\s，。！？；：、,.!?;:…—（）【】《》「」『』“”‘’'"()\[\]{}<>]/;
+  const SEP_PUNCT = /[，。！？；：、,.!?;:]/;
   const hanEl = document.getElementById('ctcHan');
   const codesEl = document.getElementById('ctcCodes');
   const numsEl = document.getElementById('ctcNums');
@@ -158,6 +178,8 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
   const copyHanBtn = document.getElementById('ctcCopyHan');
   const toNumsBtn = document.getElementById('ctcToNums');
   const toHanBtn = document.getElementById('ctcToHan');
+  const clearHanBtn = document.getElementById('ctcClearHan');
+  const clearNumsBtn = document.getElementById('ctcClearNums');
   const hanStatus = document.getElementById('ctcHanStatus');
   const numStatus = document.getElementById('ctcNumStatus');
   const metaEl = document.getElementById('ctcMeta');
@@ -165,10 +187,18 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
   let charToCode = new Map();
   let codeToChar = new Map();
   let ready = false;
+  let hanTimer = 0;
+  let numTimer = 0;
+  let composing = false;
 
   function setStatus(el, text, error) {
     el.textContent = text || '';
     el.classList.toggle('is-error', !!error);
+  }
+
+  function previewList(items, limit = 8) {
+    const shown = items.slice(0, limit).join('、');
+    return items.length > limit ? shown + ' 等' : shown;
   }
 
   function isCjk(ch) {
@@ -190,7 +220,10 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
     for (const part of parts) {
       if (part.type === 'code') {
         const last = out.slice(-1);
-        if (out && !/[\s]$/.test(last) && !PUNCT_END.test(last)) out += ' ';
+        if (out && !/[\s]$/.test(last) && (!PUNCT_CHAR.test(last) || SEP_PUNCT.test(last))) out += ' ';
+        out += part.text;
+      } else if (part.type === 'word' || part.type === 'placeholder') {
+        if (out && !/[\s]$/.test(out.slice(-1))) out += ' ';
         out += part.text;
       } else {
         out += part.text;
@@ -214,24 +247,38 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
     const parts = [];
     const unknown = [];
     let converted = 0;
+    let word = '';
+    const flushWord = () => {
+      if (!word) return;
+      parts.push({ type: 'word', text: word });
+      word = '';
+    };
     for (const ch of Array.from(text)) {
       if (!isCjk(ch)) {
-        parts.push({ type: 'raw', text: ch });
+        const isPlain = /[\s]/.test(ch) || PUNCT_CHAR.test(ch);
+        if (isPlain) {
+          flushWord();
+          parts.push({ type: 'raw', text: ch });
+        } else {
+          word += ch;
+        }
         continue;
       }
+      flushWord();
       if (charToCode.has(ch)) {
         parts.push({ type: 'code', text: charToCode.get(ch) });
         converted++;
       } else {
-        parts.push({ type: 'raw', text: '〔?〕' });
+        parts.push({ type: 'placeholder', text: '〔?〕' });
         if (!unknown.includes(ch)) unknown.push(ch);
       }
     }
+    flushWord();
     codesEl.value = joinCodes(parts);
     copyCodesBtn.disabled = !codesEl.value;
     toNumsBtn.disabled = !codesEl.value;
     let msg = '已转换 ' + converted + ' 个汉字';
-    if (unknown.length) msg += '；未收录 ' + unknown.length + ' 个：' + unknown.join('、');
+    if (unknown.length) msg += '；未收录 ' + unknown.length + ' 个：' + previewList(unknown);
     if (input.truncated) msg += '；输入过长，已截取前 ' + MAX_POINTS + ' 个字符';
     setStatus(hanStatus, msg, unknown.length > 0);
   }
@@ -281,12 +328,44 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
     copyHanBtn.disabled = !out;
     toHanBtn.disabled = !out;
     let msg = '已还原 ' + groups.length + ' 组电码';
-    if (unknown.length) msg += '；未收录 ' + unknown.length + ' 组：' + unknown.join('、');
+    if (unknown.length) msg += '；未收录 ' + unknown.length + ' 组：' + previewList(unknown);
     const rest = digits.length % 4;
     if (rest) msg += '；末尾 ' + rest + ' 位不足 4 位，已忽略';
     if (/[A-Za-z\u3400-\u9FFF]/.test(normalized)) msg += '；非数字字符已忽略';
     if (input.truncated) msg += '；输入过长，已截取前 ' + MAX_POINTS + ' 个字符';
     setStatus(numStatus, msg, unknown.length > 0 || rest > 0);
+  }
+
+  function resetHan() {
+    clearTimeout(hanTimer);
+    hanEl.value = '';
+    codesEl.value = '';
+    copyCodesBtn.disabled = true;
+    toNumsBtn.disabled = true;
+    setStatus(hanStatus, '');
+    hanEl.focus();
+  }
+
+  function resetNums() {
+    clearTimeout(numTimer);
+    numsEl.value = '';
+    hanOutEl.value = '';
+    copyHanBtn.disabled = true;
+    toHanBtn.disabled = true;
+    setStatus(numStatus, '');
+    numsEl.focus();
+  }
+
+  function scheduleHan() {
+    if (!ready) return;
+    clearTimeout(hanTimer);
+    hanTimer = setTimeout(convertHan, 300);
+  }
+
+  function scheduleNums() {
+    if (!ready) return;
+    clearTimeout(numTimer);
+    numTimer = setTimeout(convertNums, 300);
   }
 
   function fallbackCopy(text) {
@@ -325,7 +404,7 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
 
   async function loadData() {
     try {
-      const res = await fetch(new URL('./telegraph-code.json', document.baseURI).href, { cache: 'force-cache' });
+      const res = await fetch(new URL('./telegraph-code.json', document.baseURI).href, { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       if (!data || !Array.isArray(data.entries)) throw new Error('invalid data');
@@ -337,8 +416,12 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
         codeToChar.set(code, ch);
       }
       ready = true;
+      encodeBtn.disabled = false;
+      decodeBtn.disabled = false;
       metaEl.textContent = '电码表已载入：' + data.entries.length + ' 个字 · Unicode Unihan kMainlandTelegraph';
       metaEl.classList.remove('is-error');
+      if (hanEl.value.trim()) convertHan();
+      if (numsEl.value.trim()) convertNums();
     } catch (e) {
       metaEl.textContent = '电码表加载失败，请刷新页面重试';
       metaEl.classList.add('is-error');
@@ -351,6 +434,12 @@ html[data-theme="dark"] .ctc-meta.is-error { color: #ff8a80; }
   decodeBtn.addEventListener('click', convertNums);
   copyCodesBtn.addEventListener('click', () => copyText(codesEl.value, copyCodesBtn));
   copyHanBtn.addEventListener('click', () => copyText(hanOutEl.value, copyHanBtn));
+  clearHanBtn.addEventListener('click', resetHan);
+  clearNumsBtn.addEventListener('click', resetNums);
+  hanEl.addEventListener('input', () => { if (!composing) scheduleHan(); });
+  hanEl.addEventListener('compositionstart', () => { composing = true; });
+  hanEl.addEventListener('compositionend', () => { composing = false; scheduleHan(); });
+  numsEl.addEventListener('input', scheduleNums);
   toNumsBtn.addEventListener('click', () => {
     if (!codesEl.value) return;
     numsEl.value = codesEl.value;
