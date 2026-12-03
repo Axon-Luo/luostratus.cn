@@ -4,7 +4,7 @@
 </div>
 
 > [!NOTE]
-> 纯静态站点：没有后端、数据库或 API。文章、照片、61 个小工具、4 部 HTML 放映作品与搜索索引全部在仓库内，交互在浏览器端完成。
+> 纯静态站点：没有后端、数据库或 API。文章、照片、62 个小工具、7 部放映作品与搜索索引全部在仓库内，交互在浏览器端完成。
 
 <div align="center">
 
@@ -90,9 +90,9 @@
 
 入口在 `content/tools/`；除**配色工坊**为独立静态 SPA（`static/tools/color-palette/`，`content/tools/color-palette.md` 用 `build.render: never` 让位）外，页面实现统一放在 `layouts/partials/tools/`，列表页在 `layouts/tools/list.html`。
 
-列表页统计：**23 个实用工具 + 25 个游戏 + 13 个虚拟生成器 = 61 个工具**（`_index.md` 不计入）。所有非虚拟生成器工具页都提供「返回小功能」按钮（普通工具在页头，配色工坊在页顶左侧）。实用工具板块顶部用两张 FEATURED 卡重点展示法律查阅与配色工坊，其余工具接排并延续 03 起的序号。
+列表页统计：**24 个实用工具 + 25 个游戏 + 13 个虚拟生成器 = 62 个工具**（`_index.md` 不计入）。所有非虚拟生成器工具页都提供「返回小功能」按钮（普通工具在页头，配色工坊在页顶左侧）。实用工具板块顶部用两张 FEATURED 卡重点展示法律查阅与配色工坊，其余工具接排并延续 03 起的序号。
 
-#### 实用工具（23）
+#### 实用工具（24）
 
 | 工具 | 工具 | 工具 |
 | --- | --- | --- |
@@ -103,13 +103,14 @@
 | 文本格式转换 | Base64 编解码 | URL 编解码 |
 | JSON 格式化 | 颜色转换器 | 科学计算器 |
 | 正则表达式测试器 | 转盘抽奖 | Markdown 实时预览 |
-| 节拍器 | 白噪音 |  |
+| 节拍器 | 白噪音 | 中文电码 |
 
 重点工具：
 
 - **法律查阅**：`layouts/tools/law-search.html` 加载 `static/laws/app.css` 与 `static/laws/app.js`；`static/laws/index.json` 为检索索引；`static/laws/` 下共 520 个文件（`data/` 与 `search/` 中的 517 个 JSON 分片 + `index.json` + 前端资源）。支持宪法与法律查阅、全文检索、多版本切换、生效时间轴。
 - **配色工坊**：v2.0.0 独立静态 SPA，源码构建产物在 `static/tools/color-palette/`（Vite + Preact + signals），线上路由仍为 `/tools/color-palette/`。独立源码快照备份在 `projects/color-palette/`（来源提交 `7a1f681`），只作备份与查阅，不参与 Hugo 构建。26 个功能、16 个 hash 路由、PWA 离线；取材支持图片 / 屏幕吸管 / 摄像头 / 情绪板，生活任务覆盖穿搭、房间、贺卡、打印，专业工具覆盖色阶、渐变、主题、对比度（WCAG 2.2 + APCA）与 CMYK 近似；支持 3:4 / 9:16 / 16:9 分享卡、CSS/JSON/SVG/PNG 导出、链接分享，所有数据只留本地。
 - **摩斯电码**：文字与电码双向转换，支持播放摩斯音、调节 WPM。
+- **中文电码**：基于 Unicode Unihan 的 `kMainlandTelegraph`，覆盖 7,078 个汉字，与四位数字双向互译；数据由 `scripts/build-telegraph-code.py` 生成，产物为 `static/tools/chinese-telegraph-code/telegraph-code.json`。
 - **番茄钟 / 秒表 / 节拍器 / 白噪音**：使用 Web Audio 或计时器 API，无外部音频文件依赖（白噪音为程序化生成）。
 
 #### 游戏（25）
@@ -289,12 +290,12 @@
 | --- | --- |
 | 文章 | 7 篇 |
 | 画廊图片 | 35 张 |
-| 小功能 | 61 个（25 游戏 + 23 实用工具 + 13 虚拟生成器） |
+| 小功能 | 62 个（25 游戏 + 24 实用工具 + 13 虚拟生成器） |
 | 配色工坊 | 26 个功能 · 16 个 hash 路由 · PWA 离线 |
 | 放映作品 | 7 部 |
 | 法律数据 | 520 个文件（517 个 JSON 分片 + 前端） |
 | 自托管字体 | 2 个文件（Pacifico + OFL） |
-| 页面构建 | 136 pages（0 ERROR 基准；配色工坊静态页不计入 Hugo 页面数） |
+| 页面构建 | 137 pages（0 ERROR 基准；配色工坊静态页不计入 Hugo 页面数） |
 
 ---
 
@@ -312,7 +313,7 @@ luostratus.cn/
 ├── content/
 │   ├── posts/                 # 文章（7 篇 + _index.md）
 │   ├── gallery/               # 画廊 Branch Bundle（_index.md + 35 张图片）
-│   ├── tools/                 # 小功能入口（61 个工具 + _index.md）
+│   ├── tools/                 # 小功能入口（62 个工具 + _index.md）
 │   ├── cinema/                # 放映厅（4 个 Bundle：index.md + cover.png）
 │   ├── about.md               # 关于页
 │   ├── archives.md            # 归档页（layout: archives）
@@ -331,7 +332,7 @@ luostratus.cn/
 │   │   ├── extend_head.html   # 全站 CSS（含 F 主题、外观面板、响应式、动效）
 │   │   ├── extend_footer.html # 全站 JS（目录、侧栏、外观、主题等）
 │   │   ├── footer.html        # 页脚（Last Updated + Version + 返回顶部）
-│   │   └── tools/             # 60 个工具实现（配色工坊为独立 SPA，见 static/tools/color-palette/）
+│   │   └── tools/             # 48 个工具实现（配色工坊为独立 SPA，见 static/tools/color-palette/）
 │   ├── gallery/
 │   │   ├── list.html          # 瀑布流、日期解析、缩略图、点击放大
 │   │   └── single.html
@@ -437,10 +438,10 @@ Windows 本地 Hugo 可执行文件示例：
 ```yaml
 year: 26
 major: 15
-patch: 15
+patch: 16
 ```
 
-页脚显示 `Version V26.15.15`。
+页脚显示 `Version V26.15.16`。
 
 | 位 | 规则 |
 | --- | --- |

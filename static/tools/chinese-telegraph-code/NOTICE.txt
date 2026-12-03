@@ -1,0 +1,10 @@
+Chinese telegraph code data
+==============================
+Source: Unicode Unihan, property kMainlandTelegraph
+Source archive: https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip
+Source SHA-256: 4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e
+Entries: 7078
+License: Unicode License V3 (https://www.unicode.org/license.txt)
+Generated: 2026-12-03
+
+The mapping is derived from the Unicode Character Database. See the Unicode Terms of Use for redistribution terms.
