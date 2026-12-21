@@ -1,0 +1,89 @@
+{
+  "checkedAt": "2026-12-21T09:03:42.661Z",
+  "file": "D:\\dsh save\\projects\\news-history-zero-20261221\\dist\\中国新闻史-手机离线版.html",
+  "bytes": 1782012,
+  "devices": {
+    "Pixel 8": {
+      "viewport": {
+        "width": 412,
+        "height": 839
+      },
+      "dpr": 2.625,
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156",
+      "first": {
+        "title": "中国新闻史 · 零基础识人识事",
+        "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+        "appleCapable": "yes",
+        "colorScheme": "light only",
+        "appleIcon": true,
+        "icon": true,
+        "overflow": 0,
+        "innerWidth": 412,
+        "innerHeight": 839,
+        "screenWidth": 412,
+        "dpr": 2.625,
+        "font": true,
+        "bottomNavHeight": 63
+      },
+      "learnCheck": {
+        "overflow": 0,
+        "primaryHeight": 52,
+        "bottomNavVisible": true,
+        "bottomFixed": true
+      },
+      "atlas": {
+        "overflow": 0,
+        "fontSize": 16,
+        "chipHeight": 36,
+        "cards": 71
+      },
+      "quiz": {
+        "overflow": 0,
+        "eras": 6
+      },
+      "errors": []
+    },
+    "iPhone 15": {
+      "viewport": {
+        "width": 393,
+        "height": 659
+      },
+      "dpr": 3,
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like G",
+      "first": {
+        "title": "中国新闻史 · 零基础识人识事",
+        "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+        "appleCapable": "yes",
+        "colorScheme": "light only",
+        "appleIcon": true,
+        "icon": true,
+        "overflow": 0,
+        "innerWidth": 393,
+        "innerHeight": 659,
+        "screenWidth": 393,
+        "dpr": 3,
+        "font": true,
+        "bottomNavHeight": 63
+      },
+      "learnCheck": {
+        "overflow": 0,
+        "primaryHeight": 52,
+        "bottomNavVisible": true,
+        "bottomFixed": true
+      },
+      "atlas": {
+        "overflow": 0,
+        "fontSize": 16,
+        "chipHeight": 36,
+        "cards": 71
+      },
+      "quiz": {
+        "overflow": 0,
+        "eras": 6
+      },
+      "errors": []
+    }
+  },
+  "remoteRequests": [],
+  "browserErrors": []
+}

@@ -1,0 +1,45 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const src = path.join(root, 'src');
+const dist = path.join(root, 'dist');
+fs.mkdirSync(dist, { recursive: true });
+
+const template = fs.readFileSync(path.join(src, 'index.html'), 'utf8');
+const css = fs.readFileSync(path.join(src, 'styles.css'), 'utf8');
+const data = fs.readFileSync(path.join(src, 'data.js'), 'utf8');
+const expandPath = path.join(src, 'expand.js');
+const expand = fs.existsSync(expandPath) ? fs.readFileSync(expandPath, 'utf8') : '';
+const app = fs.readFileSync(path.join(src, 'app.js'), 'utf8');
+const fontPath = path.join(root, 'assets', 'JHSong-subset.ttf');
+
+let fontFace = '/* 使用系统宋体回退。 */';
+if (fs.existsSync(fontPath)) {
+  const fontBase64 = fs.readFileSync(fontPath).toString('base64');
+  fontFace = [
+    '@font-face {',
+    "  font-family: 'JH Serif';",
+    '  src: url(data:font/ttf;base64,' + fontBase64 + ") format('truetype');",
+    '  font-weight: 200 900;',
+    '  font-style: normal;',
+    '  font-display: swap;',
+    '}'
+  ].join('\n');
+}
+
+const safeCss = css.replace('/*__FONT_FACE__*/', () => fontFace);
+const safeData = (data + '\n' + expand).replace(/<\/script/gi, '<\\/script');
+const safeApp = app.replace(/<\/script/gi, '<\\/script');
+
+let html = template
+  .replace('/*__CSS__*/', () => safeCss)
+  .replace('/*__DATA__*/', () => safeData)
+  .replace('/*__APP__*/', () => safeApp);
+
+const outName = '中国新闻史-零基础识人识事-全面版.html';
+const outPath = path.join(dist, outName);
+fs.writeFileSync(outPath, html, 'utf8');
+const stat = fs.statSync(outPath);
+console.log(JSON.stringify({ out: outPath, bytes: stat.size, fontEmbedded: fs.existsSync(fontPath) }, null, 2));

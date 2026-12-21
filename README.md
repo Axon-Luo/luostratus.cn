@@ -4,7 +4,7 @@
 </div>
 
 > [!NOTE]
-> 纯静态站点：没有后端、数据库或 API。文章、照片、62 个小工具、7 部放映作品与搜索索引全部在仓库内，交互在浏览器端完成。
+> 纯静态站点：没有后端、数据库或 API。文章、照片、63 个小工具、7 部放映作品与搜索索引全部在仓库内，交互在浏览器端完成。
 
 <div align="center">
 
@@ -88,11 +88,11 @@
 
 ### 小功能（Playground）
 
-入口在 `content/tools/`；除**配色工坊**为独立静态 SPA（`static/tools/color-palette/`，`content/tools/color-palette.md` 用 `build.render: never` 让位）外，页面实现统一放在 `layouts/partials/tools/`，列表页在 `layouts/tools/list.html`。
+入口在 `content/tools/`；除**配色工坊**与**新闻史复习**为独立静态页（`static/tools/color-palette/`、`static/tools/news-history-review/`，内容页用 `build.render: never` 让位）外，页面实现统一放在 `layouts/partials/tools/`，列表页在 `layouts/tools/list.html`。
 
-列表页统计：**24 个实用工具 + 25 个游戏 + 13 个虚拟生成器 = 62 个工具**（`_index.md` 不计入）。所有非虚拟生成器工具页都提供「返回小功能」按钮（普通工具在页头，配色工坊在页顶左侧）。实用工具板块顶部用两张 FEATURED 卡重点展示法律查阅与配色工坊，其余工具接排并延续 03 起的序号。
+列表页统计：**25 个实用工具 + 25 个游戏 + 13 个虚拟生成器 = 63 个工具**（`_index.md` 不计入）。所有非虚拟生成器工具页都提供「返回小功能」按钮（普通工具在页头，配色工坊在页顶左侧，新闻史复习在页首返回条）。实用工具板块顶部用两张 FEATURED 卡重点展示法律查阅与配色工坊，其余工具接排并延续 03 起的序号。
 
-#### 实用工具（24）
+#### 实用工具（25）
 
 | 工具 | 工具 | 工具 |
 | --- | --- | --- |
@@ -104,6 +104,7 @@
 | JSON 格式化 | 颜色转换器 | 科学计算器 |
 | 正则表达式测试器 | 转盘抽奖 | Markdown 实时预览 |
 | 节拍器 | 白噪音 | 中文电码 |
+| 新闻史复习 |  |  |
 
 重点工具：
 
@@ -111,6 +112,7 @@
 - **配色工坊**：v2.0.0 独立静态 SPA，源码构建产物在 `static/tools/color-palette/`（Vite + Preact + signals），线上路由仍为 `/tools/color-palette/`。独立源码快照备份在 `projects/color-palette/`（来源提交 `7a1f681`），只作备份与查阅，不参与 Hugo 构建。26 个功能、16 个 hash 路由、PWA 离线；取材支持图片 / 屏幕吸管 / 摄像头 / 情绪板，生活任务覆盖穿搭、房间、贺卡、打印，专业工具覆盖色阶、渐变、主题、对比度（WCAG 2.2 + APCA）与 CMYK 近似；支持 3:4 / 9:16 / 16:9 分享卡、CSS/JSON/SVG/PNG 导出、链接分享，所有数据只留本地。
 - **摩斯电码**：文字与电码双向转换，支持播放摩斯音、调节 WPM。
 - **中文电码**：基于 Unicode Unihan 的 `kMainlandTelegraph`，覆盖 7,078 个汉字，与四位数字双向互译；输入后自动转换，支持标点保留、清空、复制与未收录提示；数据由 `scripts/build-telegraph-code.py` 生成，产物为 `static/tools/chinese-telegraph-code/telegraph-code.json`。
+- **新闻史复习**：中国新闻史零基础离线学习网页，6 个时代、71 张学习卡、120 道线索小测；支持零基础路线、全图鉴筛选搜索、时间线、再看一眼、按时代专项与错题重练，进度存入浏览器 `localStorage`。部署文件为 `static/tools/news-history-review/index.html`（在全面版基础上仅增加「返回小功能」页首条），完整源码、构建、QA 与旧版归档同步在 `projects/news-history-zero-20261221/`。
 - **番茄钟 / 秒表 / 节拍器 / 白噪音**：使用 Web Audio 或计时器 API，无外部音频文件依赖（白噪音为程序化生成）。
 
 #### 游戏（25）
@@ -290,12 +292,12 @@
 | --- | --- |
 | 文章 | 7 篇 |
 | 画廊图片 | 35 张 |
-| 小功能 | 62 个（25 游戏 + 24 实用工具 + 13 虚拟生成器） |
+| 小功能 | 63 个（25 游戏 + 25 实用工具 + 13 虚拟生成器） |
 | 配色工坊 | 26 个功能 · 16 个 hash 路由 · PWA 离线 |
 | 放映作品 | 7 部 |
 | 法律数据 | 520 个文件（517 个 JSON 分片 + 前端） |
 | 自托管字体 | 2 个文件（Pacifico + OFL） |
-| 页面构建 | 137 pages（0 ERROR 基准；配色工坊静态页不计入 Hugo 页面数） |
+| 页面构建 | 137 pages（0 ERROR 基准；配色工坊与新闻史复习的静态页不计入 Hugo 页面数） |
 
 ---
 
@@ -313,8 +315,8 @@ luostratus.cn/
 ├── content/
 │   ├── posts/                 # 文章（7 篇 + _index.md）
 │   ├── gallery/               # 画廊 Branch Bundle（_index.md + 35 张图片）
-│   ├── tools/                 # 小功能入口（62 个工具 + _index.md）
-│   ├── cinema/                # 放映厅（4 个 Bundle：index.md + cover.png）
+│   ├── tools/                 # 小功能入口（63 个工具 + _index.md）
+│   ├── cinema/                # 放映厅（7 个 Bundle：index.md + cover）
 │   ├── about.md               # 关于页
 │   ├── archives.md            # 归档页（layout: archives）
 │   └── search.md              # 搜索页（layout: search）
@@ -345,10 +347,12 @@ luostratus.cn/
 │       ├── law-search.html    # 法律查阅专用页面
 │       └── redirect.html      # 虚拟生成器跳转页
 ├── projects/
-│   └── color-palette/          # 配色工坊独立源码快照（仅备份，不参与 Hugo 构建）
+│   ├── color-palette/          # 配色工坊独立源码快照（仅备份，不参与 Hugo 构建）
+│   └── news-history-zero-20261221/ # 新闻史复习完整项目快照（源码、全面版/手机版、旧版、QA）
 ├── static/
-│   ├── decks/                 # 4 部放映作品（自包含 HTML + 封面/PPTX）
+│   ├── decks/                 # 7 部放映作品（自包含 HTML + 封面/PPTX）
 │   ├── tools/color-palette/   # 配色工坊 v2 独立 SPA（index/assets/icons/sw/manifest）
+│   ├── tools/news-history-review/ # 新闻史复习部署页（全面版 HTML + 返回条）
 │   ├── virtual/               # 13 个虚拟生成器 + shared 共享资源
 │   ├── laws/                  # 法律查阅前端 + 517 个 JSON 数据分片
 │   ├── fonts/                 # Pacifico-Regular.ttf + OFL 许可证
@@ -438,10 +442,10 @@ Windows 本地 Hugo 可执行文件示例：
 ```yaml
 year: 26
 major: 15
-patch: 17
+patch: 18
 ```
 
-页脚显示 `Version V26.15.17`。
+页脚显示 `Version V26.15.18`。
 
 | 位 | 规则 |
 | --- | --- |
