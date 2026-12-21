@@ -35,7 +35,6 @@
   (dict "slug" "bmi-calculator" "icon" "⚖️" "name" "BMI计算器" "desc" "身体质量指数计算，体重评级与健康建议，支持历史记录。")
   (dict "slug" "morse-code" "icon" "📡" "name" "摩斯电码" "desc" "文字与摩斯电码双向转换，支持播放摩斯声音，可调WPM速度。")
   (dict "slug" "chinese-telegraph-code" "icon" "🔢" "name" "中文电码" "desc" "按中文标准电码本在汉字与四位数字之间双向互译，输入即转换，支持批量、分隔符与未收录提示。")
-  (dict "slug" "news-history-review" "icon" "📚" "name" "新闻史复习" "desc" "从零开始认识中国新闻史：6 个时代、71 张学习卡、120 道线索小测，离线可用，进度本地保存。")
   (dict "slug" "random-generator" "icon" "🎲" "name" "随机数生成" "desc" "自定义范围、数量和精度生成随机数，支持不重复模式和一键复制。")
   (dict "slug" "password-generator" "icon" "🔐" "name" "密码生成器" "desc" "自定义长度与字符集，生成高强度密码。")
   (dict "slug" "pomodoro" "icon" "🍅" "name" "番茄钟" "desc" "专注与休息循环计时，声音提醒。")
@@ -53,6 +52,12 @@
   (dict "slug" "markdown-preview" "icon" "📝" "name" "Markdown实时预览" "desc" "边写边预览 Markdown 效果。")
   (dict "slug" "metronome" "icon" "🥁" "name" "节拍器" "desc" "调节 BPM 与拍数，练习节奏。")
   (dict "slug" "white-noise" "icon" "🌊" "name" "白噪音" "desc" "雨声、海浪、风扇等环境音。")
+}}
+
+{{ $review := slice
+  (dict "slug" "news-history-review" "icon" "📰" "name" "新闻史复习" "tag" "零基础识人识事" "stats" "71 张卡 · 120 题 · 6 个时代" "accent" "#a63828" "desc" "从人物、报刊到事件，按时间线认识中国新闻史的大致脉络。")
+  (dict "slug" "basic-writing-review" "icon" "✍️" "name" "基础写作" "tag" "零基础会写会认" "stats" "66 张卡 · 124 题 · 9 个专题" "accent" "#3c6e54" "desc" "把概念、方法与文体拆成卡片，配合情境小测，梳理基础写作重点。")
+  (dict "slug" "modern-chinese-lit-review" "icon" "📖" "name" "中国现代文学作品选" "tag" "零基础读人读作品" "stats" "72 张卡 · 130 题 · 9 个板块" "accent" "#4f4a8a" "desc" "从作家、作品到人物与流派，先认识现代文学里的重要名字和故事。")
 }}
 
 {{ $featured := first 2 $utils }}
@@ -80,6 +85,7 @@
   {{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}
   <div class="f-stat-row">
     <div class="f-stat"><b>{{ len $utils }}</b><span>实用工具</span></div>
+    <div class="f-stat"><b>{{ len $review }}</b><span>复习站</span></div>
     <div class="f-stat"><b>{{ len $games }}</b><span>游戏</span></div>
     <div class="f-stat"><b>{{ len $virtual }}</b><span>虚拟生成器</span></div>
   </div>
@@ -242,12 +248,75 @@
 .tool-card:hover::before { opacity: 0; }
 .tool-card .tool-name { font-size: 1.3rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; line-height: 1.35; }
 .tool-card .tool-desc { font-size: 0.85rem; color: var(--secondary); line-height: 1.5; }
+.review-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.review-heading h2 { margin-bottom: 0; }
+.review-heading .section-hint { max-width: 64ch; text-align: right; }
+.review-card {
+  --review-ink: color-mix(in srgb, var(--review-accent) 58%, var(--primary));
+  display: flex;
+  flex-direction: column;
+  min-height: 248px;
+  border-top: 2px solid color-mix(in srgb, var(--review-accent) 82%, var(--border));
+}
+.review-card:hover {
+  border-color: var(--review-accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--review-accent) 80%, transparent),
+    0 10px 26px rgba(0, 0, 0, 0.1);
+}
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.review-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  border: 1px solid color-mix(in srgb, var(--review-accent) 34%, var(--border));
+  background: color-mix(in srgb, var(--review-accent) 12%, transparent);
+  font-size: 1.15rem;
+}
+.review-tag {
+  color: var(--secondary);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+.review-card .tool-name { font-size: 1.34rem; letter-spacing: -0.02em; }
+.review-stats {
+  margin: 2px 0 10px;
+  color: var(--review-ink);
+  font: 600 0.71rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.01em;
+}
+.review-cta {
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--review-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
 .page-description { color: var(--secondary); font-size: 1.1rem; }
 @media (max-width: 900px) {
   .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .tools-grid { grid-template-columns: 1fr; }
+  .review-heading .section-hint { max-width: none; text-align: left; }
 }
 </style>
 
@@ -271,6 +340,27 @@
     <a href="/tools/{{ .slug }}/" class="tool-card">
       <div class="tool-name">{{ .name }}</div>
       <div class="tool-desc">{{ .desc }}</div>
+    </a>
+    {{ end }}
+  </div>
+</section>
+
+<section class="tools-section review-section">
+  <div class="review-heading">
+    <h2>复习站</h2>
+    <span class="section-hint">把课程重点拆成卡片和小测，先混个脸熟，再慢慢记住。</span>
+  </div>
+  <div class="tools-grid review-grid">
+    {{ range $review }}
+    <a href="/tools/{{ .slug }}/" class="tool-card review-card" style="--review-accent: {{ .accent }};">
+      <div class="review-card-top">
+        <span class="review-icon" aria-hidden="true">{{ .icon }}</span>
+        <span class="review-tag">{{ .tag }}</span>
+      </div>
+      <div class="tool-name">{{ .name }}</div>
+      <div class="review-stats">{{ .stats }}</div>
+      <div class="tool-desc">{{ .desc }}</div>
+      <span class="review-cta">开始复习 <span aria-hidden="true">→</span></span>
     </a>
     {{ end }}
   </div>

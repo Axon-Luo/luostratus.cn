@@ -1,0 +1,1102 @@
+(function () {
+  'use strict';
+
+  const DATA = window.STUDY_COURSE || window.NEWS_HISTORY_COURSE;
+  const UI = window.COURSE_UI || {};
+  const CARDS = DATA.cards;
+  const CORE = CARDS.filter(function (c) { return c.level === 'core'; });
+  const MORE = CARDS.filter(function (c) { return c.level === 'more'; });
+  const CARD_BY_ID = new Map(CARDS.map(function (c) { return [c.id, c]; }));
+  const ERA_BY_ID = new Map(DATA.eras.map(function (e) { return [e.id, e]; }));
+  const STORAGE_KEY = UI.storageKey || 'study-course-zero-2026-v1';
+
+  const main = document.getElementById('main');
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+
+  function freshState() {
+    return { seen: [], impression: {}, quizBestPct: 0, quizRounds: 0 };
+  }
+
+  let state = freshState();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      const validSeen = Array.isArray(saved.seen) ? saved.seen.filter(function (id) { return CARD_BY_ID.has(id); }) : [];
+      state.seen = Array.from(new Set(validSeen));
+      state.seen.forEach(function (id) {
+        const value = saved.impression && saved.impression[id];
+        if (value === 'known' || value === 'review') state.impression[id] = value;
+      });
+      state.quizBestPct = Math.max(0, Math.min(100, Number(saved.quizBestPct) || 0));
+      state.quizRounds = Math.max(0, Number(saved.quizRounds) || 0);
+    }
+  } catch (err) {
+    state = freshState();
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({ version: 1 }, state)));
+    } catch (err) {
+      /* 离线文件在少数浏览器禁用了 localStorage：仍可正常学习，只是不记住进度。 */
+    }
+  }
+
+  const ui = {
+    atlas: { query: '', kind: 'all', coreOnly: false, era: 'all' }
+  };
+
+  const QUIZ = {
+    stage: 'welcome',
+    mode: null,
+    era: null,
+    items: [],
+    index: 0,
+    selected: null,
+    answers: [],
+    wrongIds: [],
+    lastScore: 0,
+    lastTotal: 0
+  };
+
+  const KIND_LABEL = Object.assign({ person: '人物', group: '群像', event: '事件 · 报刊' }, DATA.meta.kindLabels || {}, UI.kindLabels || {});
+  const DECK_LABEL = { core: '先认核心', all: '全部卡片', review: '再看一眼' };
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function uiFill(text, vars) {
+    return String(text == null ? '' : text).replace(/\{(\w+)\}/g, function (m, k) {
+      return vars && vars[k] != null ? vars[k] : m;
+    });
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function kindLabel(card) {
+    return KIND_LABEL[card.kind] || '知识点';
+  }
+
+  function seenCount(cards) {
+    return cards.filter(function (c) { return state.seen.indexOf(c.id) !== -1; }).length;
+  }
+
+  function reviewCards() {
+    return CARDS.filter(function (c) {
+      return state.seen.indexOf(c.id) !== -1 && state.impression[c.id] === 'review';
+    });
+  }
+
+  function statusInfo(id) {
+    if (state.seen.indexOf(id) === -1) return { cls: '', text: '未读' };
+    if (state.impression[id] === 'known') return { cls: 'status--known', text: '有印象' };
+    return { cls: 'status--review', text: '再看一眼' };
+  }
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 2400);
+  }
+
+  function updateHeader() {
+    const num = seenCount(CORE);
+    const total = CORE.length;
+    const elNum = document.getElementById('progress-num');
+    const elTotal = document.getElementById('progress-total');
+    const bar = document.getElementById('progress-bar');
+    const top = document.getElementById('top-progress');
+    if (elNum) elNum.textContent = String(num);
+    if (elTotal) elTotal.textContent = String(total);
+    if (bar) bar.style.width = Math.round((num / total) * 100) + '%';
+    if (top) top.setAttribute('aria-label', '核心学习进度：已认 ' + num + ' / ' + total + ' 张，点击继续学习');
+  }
+
+  function updateNav(view) {
+    const active = view === 'finish' ? 'learn' : view;
+    document.querySelectorAll('.top-nav [data-nav], .bottom-nav [data-nav]').forEach(function (btn) {
+      const isActive = btn.getAttribute('data-nav') === active;
+      btn.classList.toggle('is-active', isActive);
+      if (isActive) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+    });
+  }
+
+  function go(hash) {
+    const clean = String(hash).replace(/^#/, '');
+    const target = '#' + clean;
+    if (location.hash === target) renderRoute();
+    else location.hash = target;
+  }
+
+  function navigate(name) {
+    if (name === 'atlas') {
+      resetAtlasFilters();
+      go('atlas');
+      return;
+    }
+    if (name === 'learn') { go('learn/core'); return; }
+    if (name === 'home' || name === 'timeline' || name === 'quiz') { go(name); return; }
+    go('home');
+  }
+
+  function parseRoute() {
+    const raw = location.hash.replace(/^#\/?/, '');
+    const parts = raw.split('/').filter(Boolean).map(function (part) {
+      try { return decodeURIComponent(part); } catch (err) { return part; }
+    });
+    if (!parts.length) return { view: 'home', a: '', b: '' };
+    const allowed = ['home', 'learn', 'atlas', 'timeline', 'quiz', 'finish'];
+    if (allowed.indexOf(parts[0]) === -1) return { view: 'home', a: '', b: '' };
+    return { view: parts[0], a: parts[1] || '', b: parts[2] || '' };
+  }
+
+  function getDeck(name) {
+    if (name === 'core') return CORE;
+    if (name === 'all') return CARDS;
+    if (name === 'review') return reviewCards();
+    return CORE;
+  }
+
+  function openCard(id, deck) {
+    const card = CARD_BY_ID.get(id);
+    if (!card) return;
+    let targetDeck = deck || 'all';
+    if (targetDeck === 'core' && card.level !== 'core') targetDeck = 'all';
+    if (targetDeck === 'review' && !getDeck('review').some(function (c) { return c.id === id; })) targetDeck = 'all';
+    if (['core', 'all', 'review'].indexOf(targetDeck) === -1) targetDeck = 'all';
+    go('learn/' + targetDeck + '/' + id);
+  }
+
+  function footerHtml() {
+    return '' +
+      '<footer class="site-footer">' +
+        '<div class="footer-mark" aria-hidden="true">' + esc(UI.footerMark || '学习') + '</div>' +
+        '<div class="footer-copy">' +
+          '<p>' + esc(DATA.meta.sourceNote) + '</p>' +
+          '<p>' + esc(DATA.meta.scopeNote) + ' 进度只保存在当前浏览器，不上传。</p>' +
+        '</div>' +
+        '<div class="footer-reset"><button class="text-btn" type="button" data-action="reset">清空学习进度</button></div>' +
+      '</footer>';
+  }
+
+  /* ---------------- Home ---------------- */
+  function renderHome() {
+    const nextCore = CORE.find(function (c) { return state.seen.indexOf(c.id) === -1; });
+    const reviewed = reviewCards();
+    const seenCore = seenCount(CORE);
+    const doneCore = CORE.filter(function (c) {
+      return state.seen.indexOf(c.id) !== -1 && state.impression[c.id] === 'known';
+    }).length;
+
+    let primary;
+    if (nextCore) {
+      primary = '<button class="btn btn-primary" type="button" data-open-card="' + nextCore.id + '" data-deck="core">' +
+        (seenCore ? '接着学下一张' : '从第一张开始') + '<span class="arrow" aria-hidden="true">→</span></button>';
+    } else if (reviewed.length) {
+      primary = '<button class="btn btn-primary" type="button" data-open-deck="review">再看一眼 · ' + reviewed.length + ' 张<span class="arrow" aria-hidden="true">→</span></button>';
+    } else {
+      primary = '<button class="btn btn-primary" type="button" data-nav="quiz">核心路线已完成 · 去小测<span class="arrow" aria-hidden="true">→</span></button>';
+    }
+    const secondary = '<button class="btn btn-secondary" type="button" data-nav="atlas">先随便翻翻图鉴<span class="arrow" aria-hidden="true">→</span></button>';
+
+    const methods = (UI.methods || [
+      { title: '先看三个看点', text: '一张卡大约一分钟。先读粗体概览，再看三个短段落，弄清“这是谁、做了什么、为什么重要”。' },
+      { title: '只记一句抓手', text: '每张卡底下都有两到四句“记忆抓手”。挑最顺口的一句，把人物、报刊或事件对上号。' },
+      { title: '用线索认一认', text: DATA.quiz.length + ' 道四选一，不考年代填空。答错会提示回哪张卡补；先混个脸熟，比一次记全更重要。' }
+    ]).map(function (m, i) {
+      return { no: pad2(i + 1), title: m.title, text: uiFill(m.text, { quiz: DATA.quiz.length, cards: CARDS.length }) };
+    });
+    const hero = UI.hero || {};
+    const titleLines = hero.titleLines || ['先认识人，', '再读懂事。'];
+    const heroCard = hero.card || {};
+    const heroStats = hero.stats || ['个时代', '张知识卡', '张先认核心'];
+
+    const eraHtml = DATA.eras.map(function (era) {
+      const cards = CARDS.filter(function (c) { return c.era === era.id; });
+      const core = cards.filter(function (c) { return c.level === 'core'; });
+      const read = seenCount(core);
+      const pct = core.length ? Math.round((read / core.length) * 100) : 0;
+      return '' +
+        '<button class="era-item" type="button" data-era-open="' + era.id + '" style="--accent:' + era.accent + ';--tint:' + era.tint + '" aria-label="' + esc(era.name + '，' + core.length + ' 张核心卡，已认 ' + read + ' 张，查看图鉴') + '">' +
+          '<span class="era-item__top"><span>NO. ' + era.no + '</span><span>' + esc(era.range) + '</span></span>' +
+          '<h3>' + esc(era.name) + '</h3>' +
+          '<span class="era-item__range">' + core.length + ' 张先认 · ' + cards.length + ' 张卡片</span>' +
+          '<span class="era-item__q">' + esc(era.question) + '</span>' +
+          '<span class="era-item__foot"><span>' + (read ? '已认 ' + read + ' / ' + core.length : '还没开始') + '</span><span class="mini-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span></span>' +
+        '</button>';
+    }).join('');
+
+    let picks;
+    if (nextCore) {
+      const start = CORE.indexOf(nextCore);
+      const seenIds = new Set();
+      picks = [];
+      for (let step = 0; step < CORE.length && picks.length < 3; step += 1) {
+        const c = CORE[(start + step) % CORE.length];
+        if (state.seen.indexOf(c.id) === -1 && !seenIds.has(c.id)) { picks.push(c); seenIds.add(c.id); }
+      }
+      for (let step = 0; step < CORE.length && picks.length < 3; step += 1) {
+        const c = CORE[(start + step) % CORE.length];
+        if (!seenIds.has(c.id)) { picks.push(c); seenIds.add(c.id); }
+      }
+    } else {
+      picks = reviewed.length ? reviewed.slice(0, 3) : CORE.slice(-3).reverse();
+    }
+    const picksHtml = picks.map(function (card) {
+      const era = ERA_BY_ID.get(card.era);
+      return '' +
+        '<button class="pick" type="button" data-open-card="' + card.id + '" data-deck="core" style="--accent:' + era.accent + ';--tint:' + era.tint + '">' +
+          '<span class="pick-meta"><span>' + esc(era.name) + '</span><span class="dot"></span><span>' + esc(kindLabel(card)) + '</span><span class="dot"></span><span>' + esc(card.period) + '</span></span>' +
+          '<h3>' + esc(card.title) + '</h3>' +
+          '<p>' + esc(card.short) + '</p>' +
+          '<span class="pick-cta"><span>' + (nextCore ? '下一张先认这张' : '再看一眼') + '</span><span aria-hidden="true">打开卡片 →</span></span>' +
+        '</button>';
+    }).join('');
+
+    return '' +
+      '<div class="home view-enter">' +
+        '<section class="hero">' +
+          '<div class="hero-copy">' +
+            '<div class="issue-line"><span class="issue-stamp">' + esc(hero.issueStamp || '期末特刊') + '</span><span>' + esc(hero.series || '零基础读本') + '</span><span class="issue-dot"></span><span>' + esc(hero.edition || '全面版') + '</span></div>' +
+            '<h1><span>' + esc(titleLines[0] || '') + '</span><span class="accent-line">' + esc(titleLines[1] || '') + '</span></h1>' +
+            '<p class="hero-lead">' + uiFill(hero.lead || '从零开始，先建立整体印象。', { core: CORE.length, cards: CARDS.length, quiz: DATA.quiz.length }) + '</p>' +
+            '<div class="hero-cta">' + primary + secondary + '</div>' +
+            '<div class="hero-meta">' +
+              '<div><strong>' + DATA.eras.length + '</strong><span>' + esc(heroStats[0]) + '</span></div>' +
+              '<div><strong>' + CARDS.length + '</strong><span>' + esc(heroStats[1]) + '</span></div>' +
+              '<div><strong>' + CORE.length + '</strong><span>' + esc(heroStats[2]) + '</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-art" aria-hidden="true">' +
+            '<div class="sheet sheet-a"></div>' +
+            '<div class="sheet sheet-b"></div>' +
+            '<article class="feature-card">' +
+              '<div class="feature-top"><span>' + esc(heroCard.topLeft || '学习卡') + '</span><span>' + esc(uiFill(heroCard.topRight || 'CORE 01 / {core}', { core: CORE.length })) + '</span></div>' +
+              '<div class="feature-era">' + esc(heroCard.era || '先认核心') + '</div>' +
+              '<div class="feature-name">' + esc(heroCard.name || '学习') + '</div>' +
+              '<div class="feature-title">' + esc(heroCard.title || '从第一张开始') + '</div>' +
+              '<blockquote>' + esc(heroCard.quote || '先弄明白，再往下学。') + '</blockquote>' +
+              '<div class="feature-foot"><span>' + esc(heroCard.footLeft || '记忆抓手') + '</span><span class="feature-stamp">' + esc(heroCard.stamp || '学习') + '</span></div>' +
+            '</article>' +
+            '<div class="float-tag tag-a">' + (hero.tagA || '先弄明白，<br>再往下学。') + '</div>' +
+            '<div class="float-tag tag-b">' + esc(hero.tagB || '从零开始 · 先混个脸熟') + '</div>' +
+            '<div class="mini-seal">' + (hero.miniSeal || '认真<br>学习') + '</div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="home-section" aria-labelledby="method-title">' +
+          '<div class="section-head"><div><p class="eyebrow">How to start · 这样学</p><h2 id="method-title">从零开始，只要三步。</h2></div><p class="section-note">' + esc(UI.methodNote || '先建立整体印象，再逐步把知识串起来。') + '</p></div>' +
+          '<div class="method-grid">' + methods.map(function (m) { return '<article class="method"><span class="method-no">' + m.no + '</span><h3>' + m.title + '</h3><p>' + m.text + '</p></article>'; }).join('') + '</div>' +
+        '</section>' +
+
+        '<section class="home-section home-section--route" aria-labelledby="route-title">' +
+          '<div class="section-head"><div><p class="eyebrow">' + esc((UI.route || {}).eyebrow || 'Course map · 课程地图') + '</p><h2 id="route-title">' + esc((UI.route || {}).title || '一张地图，先有个大概。') + '</h2></div><p class="section-note">' + esc((UI.route || {}).note || '点任一板块，只看这一段的卡片。每完成一张核心卡，上面的进度就会往前走。') + '</p></div>' +
+          '<div class="era-path">' + eraHtml + '</div>' +
+        '</section>' +
+
+        '<section class="home-section" aria-labelledby="picks-title">' +
+          '<div class="section-head"><div><p class="eyebrow">' + (nextCore ? 'Keep going · 接着读' : 'One more look · 再看一眼') + '</p><h2 id="picks-title">' + (nextCore ? '下一批，先认这三张。' : '把还没熟的再看看。') + '</h2></div><p class="section-note">' + (nextCore ? '按核心路线顺序排好了。点开任意一张，直接开始。' : '不急着刷新题，回到卡片把印象接上。') + '</p></div>' +
+          '<div class="picks">' + picksHtml + '</div>' +
+        '</section>' +
+
+        '<section class="home-quote"><div class="home-quote__inner"><span class="home-quote__mark" aria-hidden="true">“</span><p>' + esc(UI.quote || '先建立整体印象，再逐步把知识串起来。') + '</p></div></section>' +
+        (seenCore || doneCore ? '<p class="key-tip" style="margin-top:18px">已经认了 ' + seenCore + ' / ' + CORE.length + ' 张核心卡' + (reviewed.length ? '，还有 ' + reviewed.length + ' 张想再看一眼。' : '。按自己的节奏继续就好。') + '</p>' : '') +
+      '</div>';
+  }
+
+  /* ---------------- Atlas ---------------- */
+  function atlasBase() {
+    return { query: '', kind: 'all', coreOnly: false, era: 'all' };
+  }
+
+  function resetAtlasFilters() {
+    ui.atlas = atlasBase();
+  }
+
+  function atlasMatches(card) {
+    const filter = ui.atlas;
+    if (filter.era !== 'all' && card.era !== filter.era) return false;
+    if (filter.kind !== 'all' && card.kind !== filter.kind) return false;
+    if (filter.coreOnly && card.level !== 'core') return false;
+    const query = filter.query.trim().toLowerCase();
+    if (!query) return true;
+    const era = ERA_BY_ID.get(card.era);
+    const haystack = [card.title, card.short, card.lead, card.period, kindLabel(card), era.name].concat(
+      card.points.map(function (p) { return p.label + ' ' + p.text; }),
+      card.memory
+    ).join(' ').toLowerCase();
+    return haystack.indexOf(query) !== -1;
+  }
+
+  function renderAtlasCard(card) {
+    const era = ERA_BY_ID.get(card.era);
+    const status = statusInfo(card.id);
+    const number = pad2(CARDS.indexOf(card) + 1);
+    const tags = '<span class="kind-tag">' + esc(kindLabel(card)) + '</span><span class="level-tag ' + (card.level === 'core' ? 'level-tag--core' : 'level-tag--more') + '">' + (card.level === 'core' ? '先认' : '拓展') + '</span>';
+    return '' +
+      '<button class="atlas-card" type="button" data-open-card="' + card.id + '" style="--accent:' + era.accent + ';--tint:' + era.tint + '" aria-label="打开卡片：' + esc(card.title) + '">' +
+        '<span class="atlas-card__top"><span class="atlas-card__tags">' + tags + '</span><span class="atlas-card__num">' + number + ' / ' + CARDS.length + '</span></span>' +
+        '<span class="atlas-card__era">' + era.no + ' · ' + esc(era.name) + '<span class="dot"></span>' + esc(card.period) + '</span>' +
+        '<h3>' + esc(card.title) + '</h3>' +
+        '<p class="atlas-card__hook">' + esc(card.short) + '</p>' +
+        '<span class="atlas-card__foot"><span class="status ' + status.cls + '">' + status.text + '</span><span class="open-hint">打开卡片 →</span></span>' +
+        '<span class="watermark" aria-hidden="true">' + era.no + '</span>' +
+      '</button>';
+  }
+
+  function renderAtlas() {
+    const kindKeys = Object.keys(KIND_LABEL);
+    const kindCounts = { all: CARDS.length };
+    kindKeys.forEach(function (k) { kindCounts[k] = 0; });
+    CARDS.forEach(function (c) { kindCounts[c.kind] = (kindCounts[c.kind] || 0) + 1; });
+    const atlasCopy = UI.atlas || {};
+    const eraAllLabel = atlasCopy.eraAll || '全部板块';
+    const eraChips = '<button class="chip is-active" type="button" data-atlas-era="all" aria-pressed="true">' + esc(eraAllLabel) + '</button>' + DATA.eras.map(function (e) {
+      return '<button class="chip" type="button" data-atlas-era="' + e.id + '" aria-pressed="false">' + e.no + ' · ' + esc(e.name) + '</button>';
+    }).join('');
+    const kindChips = [
+      ['all', '全部', kindCounts.all]
+    ].concat(kindKeys.map(function (k) { return [k, KIND_LABEL[k], kindCounts[k]]; })).map(function (arr) {
+      return '<button class="chip' + (arr[0] === 'all' ? ' is-active' : '') + '" type="button" data-atlas-kind="' + arr[0] + '" aria-pressed="' + (arr[0] === 'all') + '">' + arr[1] + ' <small>' + arr[2] + '</small></button>';
+    }).join('');
+
+    return '' +
+      '<section class="view-shell view-enter atlas-view">' +
+        '<header class="view-head">' +
+          '<p class="eyebrow">' + esc(atlasCopy.eyebrow || 'Atlas · 全图鉴') + '</p>' +
+          '<h1>' + esc(atlasCopy.title || (CARDS.length + ' 张卡，随时回来查。')) + '</h1>' +
+          '<p>' + uiFill(atlasCopy.lead || '先认核心 {core} 张，学有余力再翻 {more} 张拓展卡。可以按板块、类型筛选，也可以直接搜关键词。', { core: CORE.length, more: MORE.length, cards: CARDS.length, quiz: DATA.quiz.length }) + '</p>' +
+        '</header>' +
+        '<div class="atlas-toolbox" role="search">' +
+          '<div class="search-row">' +
+            '<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.6"/><path d="m15.6 15.6 4.4 4.4"/></svg>' +
+            '<input class="search-input" id="atlas-search" type="search" autocomplete="off" placeholder="' + esc(atlasCopy.placeholder || '搜关键词') + '" aria-label="' + esc(atlasCopy.searchAria || '搜索知识卡') + '" value="' + esc(ui.atlas.query) + '">' +
+            '<button class="search-clear" id="atlas-clear" type="button" data-action="atlas-clear"' + (ui.atlas.query ? '' : ' hidden') + '>清空</button>' +
+          '</div>' +
+          '<div class="filter-row">' +
+            '<span class="filter-label">类型</span>' + kindChips +
+            '<span class="filter-divider" aria-hidden="true"></span>' +
+            '<button class="chip" type="button" data-atlas-core aria-pressed="false">只看先认 · ' + CORE.length + '</button>' +
+            '<span class="filter-spacer"></span>' +
+            '<button class="text-btn" type="button" data-action="atlas-reset" id="atlas-reset" hidden>重置筛选</button>' +
+          '</div>' +
+          '<div class="filter-row">' +
+            '<span class="filter-label">' + esc(atlasCopy.eraLabel || '板块') + '</span>' + eraChips +
+          '</div>' +
+        '</div>' +
+        '<div class="atlas-count-row"><p class="atlas-count" id="atlas-count" aria-live="polite"></p><span class="atlas-hint">卡片左下角小圆点：灰 = 未读 · 绿 = 有印象 · 红 = 再看一眼</span></div>' +
+        '<div class="atlas-grid" id="atlas-grid"></div>' +
+      '</section>';
+  }
+
+  function refreshAtlas() {
+    const grid = document.getElementById('atlas-grid');
+    if (!grid) return;
+    const filter = ui.atlas;
+    const results = CARDS.filter(atlasMatches);
+    const countEl = document.getElementById('atlas-count');
+    if (countEl) countEl.innerHTML = '找到 <b>' + results.length + '</b> 张卡片' + (filter.query.trim() ? '，关键词「' + esc(filter.query.trim()) + '」' : '');
+    grid.innerHTML = results.length ? results.map(renderAtlasCard).join('') :
+      '<div class="empty-state"><h3>没有找到对应的卡片</h3><p>换一个更短的词试试，或者把筛选条件放宽。</p><button class="btn btn-secondary btn-sm" type="button" data-action="atlas-reset">重置筛选</button></div>';
+
+    document.querySelectorAll('[data-atlas-kind]').forEach(function (btn) {
+      const on = btn.getAttribute('data-atlas-kind') === filter.kind;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    document.querySelectorAll('[data-atlas-era]').forEach(function (btn) {
+      const on = btn.getAttribute('data-atlas-era') === filter.era;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    const coreBtn = document.querySelector('[data-atlas-core]');
+    if (coreBtn) {
+      coreBtn.classList.toggle('is-active', filter.coreOnly);
+      coreBtn.setAttribute('aria-pressed', String(filter.coreOnly));
+    }
+    const resetBtn = document.getElementById('atlas-reset');
+    if (resetBtn) resetBtn.hidden = !(filter.query || filter.kind !== 'all' || filter.coreOnly || filter.era !== 'all');
+    const clearBtn = document.getElementById('atlas-clear');
+    if (clearBtn) clearBtn.hidden = !filter.query;
+  }
+
+  /* ---------------- Learn ---------------- */
+  function renderLearn(deckName, cardId) {
+    const safeDeck = ['core', 'all', 'review'].indexOf(deckName) !== -1 ? deckName : 'core';
+    const deck = getDeck(safeDeck);
+    if (safeDeck === 'review' && !deck.length) return renderFinish('review');
+
+    let idx = cardId ? deck.findIndex(function (c) { return c.id === cardId; }) : -1;
+    let card = idx >= 0 ? deck[idx] : null;
+
+    if (!card) {
+      if (safeDeck === 'core') {
+        card = deck.find(function (c) { return state.seen.indexOf(c.id) === -1; });
+        if (!card) return renderFinish('core');
+      } else {
+        card = deck[0];
+      }
+      idx = deck.indexOf(card);
+    }
+
+    const era = ERA_BY_ID.get(card.era);
+    const reviewN = getDeck('review').length;
+    const totalSeen = seenCount(CARDS);
+    const learnCopy = UI.learn || {};
+    const headSub = safeDeck === 'core'
+      ? (learnCopy.subCore || '不需要背全文。先读概览，再扫三个看点，最后只记一句。')
+      : safeDeck === 'all'
+        ? uiFill(learnCopy.subAll || ('自由翻阅全部 ' + CARDS.length + ' 张卡。遇到想先认的，就点“有印象了”收进进度。'), { cards: CARDS.length })
+        : (learnCopy.subReview || '这里只放你标记为“还没印象”的卡。认出来了，就把它从这一叠里放走。');
+    const headTitle = safeDeck === 'review' ? (learnCopy.reviewTitle || '再看一眼，认熟就走。') : (learnCopy.title || '一张一张，先混个脸熟。');
+    const posPct = deck.length ? Math.round(((idx + 1) / deck.length) * 100) : 0;
+
+    const points = card.points.map(function (p, i) {
+      return '' +
+        '<div class="point">' +
+          '<span class="point-no" aria-hidden="true">' + pad2(i + 1) + '</span>' +
+          '<div><p class="point-label">' + esc(p.label) + '</p><p class="point-text">' + esc(p.text) + '</p></div>' +
+        '</div>';
+    }).join('');
+
+    const related = (card.related || []).map(function (rid) {
+      const rel = CARD_BY_ID.get(rid);
+      if (!rel) return '';
+      return '<button class="related-chip" type="button" data-open-card="' + rel.id + '" data-deck="' + safeDeck + '">' + esc(rel.title) + ' <span aria-hidden="true">→</span></button>';
+    }).join('');
+
+    const tabs = [
+      ['core', '先认核心', CORE.length],
+      ['all', '全部', CARDS.length],
+      ['review', '再看一眼', reviewN]
+    ].map(function (arr) {
+      return '<button class="deck-tab' + (safeDeck === arr[0] ? ' is-active' : '') + '" type="button" data-open-deck="' + arr[0] + '" aria-pressed="' + (safeDeck === arr[0]) + '">' + arr[1] + '<small>' + arr[2] + '</small></button>';
+    }).join('');
+
+    return '' +
+      '<section class="learn-shell view-enter" style="--accent:' + era.accent + ';--tint:' + era.tint + '">' +
+        '<header class="learn-head">' +
+          '<div><p class="eyebrow">' + (safeDeck === 'core' ? 'Start from zero · 零基础路线' : safeDeck === 'review' ? 'One more look · 再看一眼' : 'Free reading · 自由翻阅') + '</p><h1>' + headTitle + '</h1><p class="learn-head__sub">' + headSub + '</p></div>' +
+          '<div class="deck-tabs" role="group" aria-label="选择学习卡组">' + tabs + '</div>' +
+        '</header>' +
+        '<div class="learn-pos"><span>当前第 <strong>' + (idx + 1) + '</strong> / ' + deck.length + ' 张</span><span>核心已认 <strong>' + seenCount(CORE) + '</strong> / ' + CORE.length + ' · 全部已认 <strong>' + totalSeen + '</strong> / ' + CARDS.length + '</span></div>' +
+        '<div class="learn-line" aria-hidden="true"><i style="width:' + posPct + '%"></i></div>' +
+
+        '<article class="study-card" aria-labelledby="study-title">' +
+          '<span class="study-watermark" aria-hidden="true">' + era.no + '</span>' +
+          '<div class="study-inner">' +
+            '<div class="study-meta">' +
+              '<span class="badge badge--kind">' + esc(kindLabel(card)) + '</span>' +
+              '<span class="badge ' + (card.level === 'core' ? 'badge--core' : 'badge--more') + '">' + (card.level === 'core' ? '先认核心' : '拓展阅读') + '</span>' +
+              '<span class="badge badge--era">' + era.no + ' · ' + esc(era.name) + ' · ' + esc(card.period) + '</span>' +
+              '<span class="study-index">NO. ' + pad2(idx + 1) + ' / ' + deck.length + '</span>' +
+            '</div>' +
+            '<h2 class="study-title" id="study-title">' + esc(card.title) + '</h2>' +
+            '<p class="study-short">' + esc(card.short) + '</p>' +
+            '<p class="study-lead">' + esc(card.lead) + '</p>' +
+            '<hr class="study-rule">' +
+            '<div class="study-points">' + points + '</div>' +
+            '<section class="memory-box" aria-label="记忆抓手">' +
+              '<span class="memory-stamp" aria-hidden="true">记住</span>' +
+              '<p class="memory-head">记忆抓手</p>' +
+              '<ul class="memory-list">' + card.memory.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +
+            '</section>' +
+            (related ? '<div class="related"><span>顺藤摸瓜</span>' + related + '</div>' : '') +
+            '<div class="study-foot"><span class="source-note"><b>资料定位</b>' + esc(card.source) + '</span><span class="study-id">CARD ' + pad2(CARDS.indexOf(card) + 1) + ' / ' + CARDS.length + '</span></div>' +
+          '</div>' +
+        '</article>' +
+
+        '<div class="study-actions" aria-label="学完这张卡后的选择">' +
+          '<button class="btn btn-secondary" type="button" data-action="mark" data-rating="review" data-deck="' + safeDeck + '" data-card="' + card.id + '">还没印象，先放一放</button>' +
+          '<button class="btn btn-primary" type="button" data-action="mark" data-rating="known" data-deck="' + safeDeck + '" data-card="' + card.id + '">有印象了，继续<span class="arrow" aria-hidden="true">→</span></button>' +
+        '</div>' +
+        '<div class="skip-row"><button class="text-btn" type="button" data-action="skip" data-deck="' + safeDeck + '" data-card="' + card.id + '">暂时跳过这张</button><span class="text-btn" style="pointer-events:none;text-decoration:none;opacity:.65">· 标记只保存在本机</span></div>' +
+      '</section>';
+  }
+
+  function renderFinish(deckName) {
+    const deck = ['core', 'all', 'review'].indexOf(deckName) !== -1 ? deckName : 'core';
+    const reviewed = reviewCards();
+    const seenCore = seenCount(CORE);
+    const knownCore = CORE.filter(function (c) { return state.impression[c.id] === 'known'; }).length;
+    const reviewCore = CORE.filter(function (c) { return state.seen.indexOf(c.id) !== -1 && state.impression[c.id] === 'review'; }).length;
+    const knownAll = CARDS.filter(function (c) { return state.impression[c.id] === 'known'; }).length;
+    const best = state.quizBestPct ? state.quizBestPct + '%' : '—';
+    let seal = '通关';
+    let title = '核心路线，走完了。';
+    let copy = '你已经把 ' + CORE.length + ' 张核心卡都过了一遍。现在不急着背细节，去用几道线索题认一认，看看哪些名字已经能想起来。';
+    let stats = [
+      ['有印象', knownCore],
+      ['想再看', reviewCore],
+      ['小测最佳', best]
+    ];
+    let actions = '';
+
+    if (deck === 'review') {
+      seal = reviewed.length ? '再看' : '清空';
+      title = reviewed.length ? '这些卡还留着，等你再认一次。' : '“再看一眼”已经清空了。';
+      copy = reviewed.length
+        ? '不熟的卡都集中在这里。认出一张，就点“有印象了”，它会离开这一叠；忘了也没关系，再看一遍就是。'
+        : '所有被你标记为“还没印象”的卡，都已经重新认过一遍。可以回核心路线看看，或者去小测检验一下。';
+      stats = [['有印象', knownAll], ['想再看', reviewed.length], ['小测最佳', best]];
+      actions = reviewed.length
+        ? '<button class="btn btn-primary" type="button" data-open-deck="review">再看一眼 · ' + reviewed.length + ' 张<span class="arrow" aria-hidden="true">→</span></button><button class="btn btn-secondary" type="button" data-nav="quiz">去小测</button>'
+        : '<button class="btn btn-primary" type="button" data-nav="quiz">去小测一下<span class="arrow" aria-hidden="true">→</span></button><button class="btn btn-secondary" type="button" data-open-deck="all">翻翻全部卡片</button>';
+    } else if (deck === 'all') {
+      seal = '翻阅';
+      title = '全部 ' + CARDS.length + ' 张卡，自由看就好。';
+      copy = '全部卡片可以按任意顺序翻。先把核心认完，再回来看拓展；这里没有必须完成的任务。';
+      stats = [['有印象', knownAll], ['已认核心', seenCore + '/' + CORE.length], ['想再看', reviewed.length]];
+      actions = '<button class="btn btn-primary" type="button" data-open-deck="core">回到核心路线<span class="arrow" aria-hidden="true">→</span></button><button class="btn btn-secondary" type="button" data-nav="atlas">打开全图鉴</button>';
+    } else {
+      if (reviewCore > 0) {
+        title = '核心 ' + CORE.length + ' 张，已经全部认过一遍。';
+        copy = '首轮走完了，还有 ' + reviewCore + ' 张你标记了“还没印象”。先回到那一叠再看一眼，或者直接用几道线索题认一认。';
+        actions = '<button class="btn btn-primary" type="button" data-open-deck="review">再看一眼 · ' + reviewCore + ' 张<span class="arrow" aria-hidden="true">→</span></button><button class="btn btn-secondary" type="button" data-nav="quiz">去小测</button><button class="btn btn-secondary" type="button" data-open-deck="all">翻翻拓展卡</button>';
+      } else {
+        title = '核心路线，走完了。';
+        copy = CORE.length + ' 张核心卡都标记为“有印象”了。去小测里认一认线索；答错的题会告诉你该回哪张卡补。';
+        actions = '<button class="btn btn-primary" type="button" data-nav="quiz">去小测一下<span class="arrow" aria-hidden="true">→</span></button><button class="btn btn-secondary" type="button" data-open-deck="all">翻翻 ' + MORE.length + ' 张拓展卡</button>';
+      }
+      stats = [['有印象', knownCore], ['想再看', reviewCore], ['小测最佳', best]];
+    }
+
+    return '' +
+      '<section class="learn-shell finish-wrap view-enter">' +
+        '<div class="finish-card">' +
+          '<div class="finish-seal">' + seal + '</div>' +
+          '<h1>' + title + '</h1>' +
+          '<p>' + copy + '</p>' +
+          '<div class="finish-stats">' + stats.map(function (s) { return '<div class="finish-stat"><strong>' + s[1] + '</strong><span>' + s[0] + '</span></div>'; }).join('') + '</div>' +
+          '<div class="finish-actions">' + actions + '</div>' +
+          '<button class="text-btn" type="button" data-nav="home">回到首页</button>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function markAndAdvance(deckName, cardId, rating) {
+    const card = CARD_BY_ID.get(cardId);
+    if (!card) return;
+    if (state.seen.indexOf(cardId) === -1) state.seen.push(cardId);
+    state.impression[cardId] = rating;
+    state.lastCard = cardId;
+    saveState();
+    updateHeader();
+    showToast(rating === 'known' ? '记下了，继续下一张。' : '没关系，已放进“再看一眼”。');
+
+    if (deckName === 'core') {
+      const start = CORE.findIndex(function (c) { return c.id === cardId; });
+      let next = null;
+      for (let step = 1; step < CORE.length; step += 1) {
+        const candidate = CORE[(start + step + CORE.length) % CORE.length];
+        if (state.seen.indexOf(candidate.id) === -1) { next = candidate; break; }
+      }
+      if (next) go('learn/core/' + next.id);
+      else go('finish/core');
+      return;
+    }
+
+    if (deckName === 'all') {
+      const start = CARDS.findIndex(function (c) { return c.id === cardId; });
+      go('learn/all/' + CARDS[(start + 1) % CARDS.length].id);
+      return;
+    }
+
+    if (deckName === 'review') {
+      const remaining = getDeck('review').filter(function (c) { return c.id !== cardId; });
+      if (!remaining.length) {
+        if (rating === 'known') { go('finish/review'); return; }
+        renderRoute();
+        window.scrollTo(0, 0);
+        return;
+      }
+      const currentIndex = CARDS.findIndex(function (c) { return c.id === cardId; });
+      let next = remaining.find(function (c) { return CARDS.indexOf(c) > currentIndex; });
+      if (!next) next = remaining[0];
+      go('learn/review/' + next.id);
+      return;
+    }
+
+    go('learn/core');
+  }
+
+  function nextInDeck(deckName, cardId, offset) {
+    const deck = getDeck(deckName);
+    if (!deck.length) return null;
+    const idx = deck.findIndex(function (c) { return c.id === cardId; });
+    if (idx < 0) return deck[0];
+    if (deck.length === 1) return deck[0];
+    return deck[(idx + offset + deck.length) % deck.length];
+  }
+
+  function skipCard(deckName, cardId) {
+    if (deckName === 'review') {
+      const remaining = getDeck('review').filter(function (c) { return c.id !== cardId; });
+      if (!remaining.length) { showToast('这里只有这一张，先看看它吧。'); return; }
+      const currentIndex = CARDS.findIndex(function (c) { return c.id === cardId; });
+      let next = remaining.find(function (c) { return CARDS.indexOf(c) > currentIndex; });
+      if (!next) next = remaining[0];
+      go('learn/review/' + next.id);
+      return;
+    }
+    const next = nextInDeck(deckName, cardId, 1);
+    if (next) go('learn/' + deckName + '/' + next.id);
+  }
+
+  /* ---------------- Timeline ---------------- */
+  function renderTimeline() {
+    const jump = DATA.eras.map(function (era) {
+      return '<button type="button" data-tl-jump="era-' + era.id + '" style="--accent:' + era.accent + '"><b>' + era.no + '</b>' + esc(era.name) + '</button>';
+    }).join('');
+
+    const eras = DATA.eras.map(function (era) {
+      const cards = CARDS.filter(function (c) { return c.era === era.id; });
+      const core = cards.filter(function (c) { return c.level === 'core'; });
+      const read = seenCount(core);
+      const pct = core.length ? Math.round((read / core.length) * 100) : 0;
+      const list = cards.map(function (card) {
+        const status = statusInfo(card.id);
+        return '' +
+          '<button class="tl-card" type="button" data-open-card="' + card.id + '" aria-label="打开卡片：' + esc(card.title) + '">' +
+            '<span class="tl-card__meta"><span>' + esc(kindLabel(card)) + '</span><span class="dot"></span>' + (card.level === 'core' ? '<span>先认</span>' : '<span>拓展</span>') + (status.cls ? '<span class="tl-card__seen">' + status.text + '</span>' : '') + '<span class="tl-card__period">' + esc(card.period) + '</span></span>' +
+            '<span class="tl-card__title">' + esc(card.title) + '</span>' +
+            '<span class="tl-card__short">' + esc(card.short) + '</span>' +
+          '</button>';
+      }).join('');
+      return '' +
+        '<section class="tl-era" id="era-' + era.id + '" style="--accent:' + era.accent + ';--tint:' + era.tint + '">' +
+          '<div class="tl-era-head">' +
+            '<div class="tl-era-no"><b>' + era.no + '</b><span>' + esc(era.range) + '</span></div>' +
+            '<h2>' + esc(era.name) + '</h2>' +
+            '<p class="tl-era-q">' + esc(era.question) + '</p>' +
+            '<p class="tl-era-sum">' + esc(era.summary) + '</p>' +
+            '<div class="tl-progress"><span class="mini-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span><span>核心已认 ' + read + ' / ' + core.length + '</span></div>' +
+          '</div>' +
+          '<div class="tl-list">' + list + '</div>' +
+        '</section>';
+    }).join('');
+    const timelineCopy = UI.timeline || {};
+
+    return '' +
+      '<section class="view-shell view-enter timeline-view">' +
+        '<header class="view-head">' +
+          '<p class="eyebrow">' + esc(timelineCopy.eyebrow || 'Map · 课程地图') + '</p>' +
+          '<h1>' + esc(timelineCopy.title || '把知识放回地图里。') + '</h1>' +
+          '<p>' + esc(timelineCopy.description || '不需要死记每一条。先把板块、人物和作品放回它们该在的位置，点任意一张卡，就进入学习。') + '</p>' +
+          '<div class="tl-jump" aria-label="' + esc(timelineCopy.jumpAria || '跳到某个板块') + '">' + jump + '</div>' +
+        '</header>' +
+        '<div class="tl-wrap">' + eras + '</div>' +
+      '</section>';
+  }
+
+  /* ---------------- Quiz ---------------- */
+  function shuffle(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function quizQuestionsForEra(eraId) {
+    const cardIds = new Set(CARDS.filter(function (c) { return c.era === eraId; }).map(function (c) { return c.id; }));
+    return DATA.quiz.filter(function (q) { return cardIds.has(q.card); });
+  }
+
+  function quizScopeLabel() {
+    if (QUIZ.mode === 'wrong') return '只练错题';
+    if (QUIZ.mode === 'all') return '全部题库';
+    if (QUIZ.mode === 'random20') return '随机 20 题';
+    if (QUIZ.mode === 'era') {
+      const era = ERA_BY_ID.get(QUIZ.era);
+      return era ? '专项 · ' + era.no + ' ' + era.name : ((UI.quiz || {}).eraScopeFallback || '按板块专项');
+    }
+    return '随机 10 题';
+  }
+
+  function startQuiz(mode, eraId) {
+    const previousWrong = QUIZ.wrongIds.slice();
+    let pool = [];
+    let chosenEra = null;
+    if (mode === 'all') pool = DATA.quiz.slice();
+    else if (mode === 'random20') {
+      pool = shuffle(DATA.quiz).slice(0, Math.min(20, DATA.quiz.length));
+    } else if (mode === 'era') {
+      chosenEra = ERA_BY_ID.has(eraId) ? eraId : DATA.eras[0].id;
+      pool = quizQuestionsForEra(chosenEra);
+      if (!pool.length) { mode = 'random'; chosenEra = null; pool = shuffle(DATA.quiz).slice(0, 10); }
+    }
+    else if (mode === 'wrong') {
+      pool = DATA.quiz.filter(function (q) { return previousWrong.indexOf(q.id) !== -1; });
+      if (!pool.length) { mode = 'random'; pool = shuffle(DATA.quiz).slice(0, 10); }
+    } else {
+      mode = 'random';
+      pool = shuffle(DATA.quiz).slice(0, 10);
+    }
+    QUIZ.mode = mode;
+    QUIZ.era = chosenEra;
+    QUIZ.items = shuffle(pool).map(function (q) {
+      return Object.assign({}, q, { options: shuffle(q.options) });
+    });
+    QUIZ.index = 0;
+    QUIZ.selected = null;
+    QUIZ.answers = [];
+    QUIZ.wrongIds = [];
+    QUIZ.stage = 'active';
+    paintQuiz(true);
+  }
+
+  function answerQuiz(value) {
+    if (QUIZ.stage !== 'active' || QUIZ.selected !== null) return;
+    const q = QUIZ.items[QUIZ.index];
+    if (!q) return;
+    if (q.options.indexOf(value) === -1) return;
+    QUIZ.selected = value;
+    const correct = value === q.answer;
+    QUIZ.answers[QUIZ.index] = { qid: q.id, chosen: value, correct: correct };
+    if (!correct) QUIZ.wrongIds.push(q.id);
+    paintQuiz(false);
+  }
+
+  function nextQuiz() {
+    if (QUIZ.stage !== 'active' || QUIZ.selected === null) return;
+    if (QUIZ.index < QUIZ.items.length - 1) {
+      QUIZ.index += 1;
+      QUIZ.selected = null;
+      paintQuiz(true);
+      return;
+    }
+    const total = QUIZ.items.length;
+    const score = QUIZ.answers.filter(function (a) { return a && a.correct; }).length;
+    const pct = total ? Math.round((score / total) * 100) : 0;
+    QUIZ.lastScore = score;
+    QUIZ.lastTotal = total;
+    QUIZ.stage = 'result';
+    state.quizRounds += 1;
+    if (pct > state.quizBestPct) state.quizBestPct = pct;
+    saveState();
+    paintQuiz(true);
+  }
+
+  function renderQuizWelcome() {
+    const quizCopy = UI.quiz || {};
+    const quizTitle = quizCopy.title || '不考默写，只认认脸。';
+    const best = state.quizRounds
+      ? '最佳正确率 <b>' + state.quizBestPct + '%</b> · 已练 ' + state.quizRounds + ' 轮'
+      : '还没有记录。第一次答错几道，很正常。';
+    const eraButtons = DATA.eras.map(function (era) {
+      const count = quizQuestionsForEra(era.id).length;
+      return '<button class="quiz-era-btn" type="button" data-quiz-start="era" data-quiz-era="' + era.id + '" style="--accent:' + era.accent + ';--tint:' + era.tint + '">' +
+        '<span class="quiz-era-no">' + era.no + '</span><span class="quiz-era-name">' + esc(era.name) + '</span><small>' + count + ' 题</small></button>';
+    }).join('');
+    const bullets = quizCopy.bullets || ['答错不扣分，只把那张卡记进“错题再看”。', '每道题都对应一张学习卡，可以点回去补印象。', '不限时，可以慢慢想，也可以凭第一感觉选。'];
+    return '' +
+      '<section class="quiz-shell view-enter">' +
+        '<header class="view-head">' +
+          '<p class="eyebrow">Memory check · 记忆小测</p>' +
+          '<h1>' + esc(quizTitle) + '</h1>' +
+        '</header>' +
+        '<div class="quiz-intro">' +
+          '<div class="quiz-intro__copy">' +
+            '<h2>' + esc(quizCopy.introHeading || '看线索，选出正确答案。') + '</h2>' +
+            '<p>' + uiFill(quizCopy.introText || '从 {quiz} 道题库里抽 10 道或 20 道，也可以把全部题目做一遍，或按板块专项练习。选项都是四选一，答完立刻告诉你答案，还附一句解释和该回哪张卡。', { quiz: DATA.quiz.length, cards: CARDS.length }) + '</p>' +
+            '<ul class="quiz-bullets">' + bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
+            '<div class="quiz-start-actions">' +
+              '<button class="btn btn-primary" type="button" data-quiz-start="random">随机 10 题<span class="arrow" aria-hidden="true">→</span></button>' +
+              '<button class="btn btn-secondary" type="button" data-quiz-start="random20">随机 20 题</button>' +
+              '<button class="btn btn-secondary" type="button" data-quiz-start="all">全部 ' + DATA.quiz.length + ' 题</button>' +
+            '</div>' +
+            '<p class="quiz-best">' + best + '</p>' +
+          '</div>' +
+          '<div class="quiz-emblem" aria-hidden="true"><b>？</b><span>CLUE · THINK · PICK</span></div>' +
+        '</div>' +
+        '<div class="quiz-era-panel">' +
+          '<div class="quiz-era-head"><h3>' + esc(quizCopy.eraHeading || '按板块专项练习') + '</h3><span>' + CARDS.length + ' 张学习卡，每张都有对应题目</span></div>' +
+          '<div class="quiz-era-grid">' + eraButtons + '</div>' +
+        '</div>' +
+        '<p class="key-tip" style="margin-top:22px">' + esc(quizCopy.keyTip || '小测不是正式考试，只是帮你把知识对上号。') + '</p>' +
+      '</section>';
+  }
+
+  function renderQuizActive() {
+    const quizCopy = UI.quiz || {};
+    const q = QUIZ.items[QUIZ.index];
+    const n = QUIZ.items.length;
+    const pct = Math.round(((QUIZ.index + 1) / n) * 100);
+    const selected = QUIZ.selected;
+    const isCorrect = selected === q.answer;
+    const opts = q.options.map(function (opt, i) {
+      let cls = 'quiz-option';
+      if (selected !== null) {
+        if (opt === q.answer) cls += ' is-correct';
+        else if (opt === selected) cls += ' is-wrong';
+        else cls += ' is-dim';
+      }
+      return '<button class="' + cls + '" type="button" data-quiz-answer="' + esc(opt) + '"' + (selected !== null ? ' disabled' : '') + '>' +
+        '<span class="opt-letter" aria-hidden="true">' + String.fromCharCode(65 + i) + '</span><span>' + esc(opt) + '</span></button>';
+    }).join('');
+
+    let feedback = '';
+    if (selected !== null) {
+      feedback = '<div class="quiz-feedback' + (isCorrect ? '' : ' is-wrong') + '" role="status">' +
+        '<strong>' + (isCorrect ? (quizCopy.feedbackCorrect || '答对了，记住这个印象。') : (quizCopy.feedbackWrong || '没关系，先混个脸熟。')) + '</strong>' +
+        '<p>' + esc(q.explain) + '</p>' +
+        '<div class="quiz-feedback__actions">' +
+          '<button class="feedback-card-link" type="button" data-open-card="' + q.card + '">去认识这张卡</button>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-action="quiz-next">' + (QUIZ.index === n - 1 ? '查看结果' : '下一题') + '<span class="arrow" aria-hidden="true">→</span></button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    return '' +
+      '<section class="quiz-shell view-enter">' +
+        '<header class="view-head"><p class="eyebrow">Memory check · 记忆小测</p><h1>' + esc(quizCopy.title || '不考默写，只认认脸。') + '</h1></header>' +
+        '<div class="quiz-progress-row"><span>第 <b>' + (QUIZ.index + 1) + '</b> / ' + n + ' 题</span><span>' + esc(quizScopeLabel()) + '</span></div>' +
+        '<div class="quiz-progress-track" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+        '<article class="quiz-card">' +
+          '<div class="quiz-question-meta"><span>线索四选一</span><span>想到哪个，就选哪个</span></div>' +
+          '<h2 class="quiz-prompt">' + esc(q.prompt) + '</h2>' +
+          '<div class="quiz-options" role="group" aria-label="选项">' + opts + '</div>' +
+          feedback +
+        '</article>' +
+      '</section>';
+  }
+
+  function renderQuizResult() {
+    const quizCopy = UI.quiz || {};
+    const total = QUIZ.lastTotal || QUIZ.items.length || 1;
+    const score = QUIZ.lastScore || 0;
+    const pct = total ? Math.round((score / total) * 100) : 0;
+    let title;
+    let copy;
+    if (pct >= 90) {
+      title = '记得很牢，可以收工了。';
+      copy = quizCopy.result90Copy || '知识点基本都对上号了。如果愿意，可以回去翻翻错的卡，把最后一点模糊也补上。';
+    } else if (pct >= 70) {
+      title = '已经很有印象了。';
+      copy = '大部分线索都能认出来。看一眼错题解释，再回对应的卡读一遍，下一次会更稳。';
+    } else if (pct >= 50) {
+      title = '混了个脸熟，再走一圈。';
+      copy = quizCopy.result50Copy || '这很正常：目标本来就是先留印象。把错题对应的卡重新认一遍，再来一轮会有明显变化。';
+    } else {
+      title = '刚刚开始，很正常。';
+      copy = '别急着背。先按错题提示回到卡片里读一遍，只记每张卡的一句“记忆抓手”，然后再来试一次。';
+    }
+    const wrong = QUIZ.wrongIds.map(function (id) { return DATA.quiz.find(function (q) { return q.id === id; }); }).filter(Boolean);
+    const wrongHtml = wrong.length ? '<div class="wrong-list"><div class="wrong-head"><h2>这几道，回去认一眼</h2><span>点卡片可以重新读</span></div>' + wrong.map(function (q) {
+      const ans = QUIZ.answers.find(function (a) { return a && a.qid === q.id; });
+      return '<article class="wrong-item">' +
+        '<h3>' + esc(q.prompt) + '</h3>' +
+        '<p><span class="wrong-label">你选了：</span>' + esc(ans ? ans.chosen : '未作答') + '</p>' +
+        '<p><span class="right-label">正确答案：</span>' + esc(q.answer) + '</p>' +
+        '<p>' + esc(q.explain) + '</p>' +
+        '<button type="button" data-open-card="' + q.card + '">去读这张卡 →</button>' +
+      '</article>';
+    }).join('') + '</div>' : '';
+    return '' +
+      '<section class="quiz-shell view-enter">' +
+        '<header class="view-head"><p class="eyebrow">Memory check · 本轮结果</p><h1>认完了，看看记住了多少。</h1></header>' +
+        '<div class="quiz-result">' +
+          '<div class="result-layout">' +
+            '<div class="score-ring" style="--score:' + pct + ';--ring-color:' + (pct >= 60 ? 'var(--green)' : 'var(--red)') + '" role="img" aria-label="正确率 ' + pct + '%"><div class="score-ring__inside"><strong>' + pct + '<small>%</small></strong><span>本轮正确率</span></div></div>' +
+            '<div class="result-copy"><h1>' + title + '</h1><p>你答对了 <strong>' + score + ' / ' + total + '</strong> 题。' + copy + '</p></div>' +
+          '</div>' +
+          '<div class="result-actions">' +
+            (wrong.length ? '<button class="btn btn-primary" type="button" data-quiz-start="wrong">只练错题 · ' + wrong.length + ' 道<span class="arrow" aria-hidden="true">→</span></button>' : '') +
+            ((QUIZ.mode === 'era' && QUIZ.era) ? '<button class="btn btn-secondary" type="button" data-quiz-start="era" data-quiz-era="' + QUIZ.era + '">' + esc((UI.quiz || {}).replayEra || '本板块再练一次') + '</button>' : '') +
+            '<button class="btn ' + (wrong.length ? 'btn-secondary' : 'btn-primary') + '" type="button" data-quiz-start="random">随机再来 10 题' + (wrong.length ? '' : '<span class="arrow" aria-hidden="true">→</span>') + '</button>' +
+            '<button class="btn btn-secondary" type="button" data-quiz-start="random20">随机 20 题</button>' +
+            '<button class="btn btn-secondary" type="button" data-quiz-start="all">全部 ' + DATA.quiz.length + ' 题</button>' +
+            '<button class="btn btn-secondary" type="button" data-nav="atlas">回去看卡片</button>' +
+          '</div>' +
+          wrongHtml +
+        '</div>' +
+      '</section>';
+  }
+
+  function renderQuizPage() {
+    if (QUIZ.stage === 'active' && QUIZ.items.length) return renderQuizActive();
+    if (QUIZ.stage === 'result') return renderQuizResult();
+    return renderQuizWelcome();
+  }
+
+  function paintQuiz(scrollTop) {
+    main.innerHTML = renderQuizPage() + footerHtml();
+    updateHeader();
+    updateNav('quiz');
+    if (scrollTop) window.scrollTo(0, 0);
+  }
+
+  /* ---------------- router ---------------- */
+  let lastRenderedKey = null;
+
+  function renderRoute() {
+    const route = parseRoute();
+    const key = location.hash || '#home';
+    let html = '';
+    let docTitle = DATA.meta.title;
+
+    if (route.view === 'learn') {
+      const deck = ['core', 'all', 'review'].indexOf(route.a) !== -1 ? route.a : 'core';
+      html = renderLearn(deck, route.b);
+      docTitle = '学习卡片 · ' + DATA.meta.title;
+    } else if (route.view === 'finish') {
+      html = renderFinish(route.a || 'core');
+      docTitle = '阶段小结 · ' + DATA.meta.title;
+    } else if (route.view === 'atlas') {
+      if (ERA_BY_ID.has(route.a)) ui.atlas.era = route.a;
+      html = renderAtlas();
+      docTitle = '全图鉴 · ' + DATA.meta.title;
+    } else if (route.view === 'timeline') {
+      html = renderTimeline();
+      docTitle = ((UI.timeline || {}).docTitle || '课程地图') + ' · ' + DATA.meta.title;
+    } else if (route.view === 'quiz') {
+      html = renderQuizPage();
+      docTitle = '记忆小测 · ' + DATA.meta.title;
+    } else {
+      html = renderHome();
+      docTitle = DATA.meta.title;
+    }
+
+    main.innerHTML = html + footerHtml();
+    updateHeader();
+    updateNav(route.view);
+    document.title = docTitle;
+
+    if (route.view === 'atlas') refreshAtlas();
+
+    if (key !== lastRenderedKey) {
+      window.scrollTo(0, 0);
+      lastRenderedKey = key;
+    }
+  }
+
+  function handleReset() {
+    const ok = window.confirm('确定清空全部学习进度和小测记录吗？这个操作不能撤销。');
+    if (!ok) return;
+    state = freshState();
+    try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* ignore */ }
+    QUIZ.stage = 'welcome'; QUIZ.era = null; QUIZ.items = []; QUIZ.answers = []; QUIZ.wrongIds = []; QUIZ.index = 0; QUIZ.selected = null;
+    resetAtlasFilters();
+    updateHeader();
+    showToast('学习进度已清空。');
+    go('home');
+  }
+
+  document.addEventListener('click', function (event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const nav = target.closest('[data-nav]');
+    if (nav) { navigate(nav.getAttribute('data-nav')); return; }
+
+    const eraOpen = target.closest('[data-era-open]');
+    if (eraOpen) {
+      resetAtlasFilters();
+      ui.atlas.era = eraOpen.getAttribute('data-era-open');
+      go('atlas/' + ui.atlas.era);
+      return;
+    }
+
+    const tlJump = target.closest('[data-tl-jump]');
+    if (tlJump) {
+      const section = document.getElementById(tlJump.getAttribute('data-tl-jump'));
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    const open = target.closest('[data-open-card]');
+    if (open) {
+      openCard(open.getAttribute('data-open-card'), open.getAttribute('data-deck') || 'all');
+      return;
+    }
+
+    const deckBtn = target.closest('[data-open-deck]');
+    if (deckBtn) {
+      const deck = deckBtn.getAttribute('data-open-deck');
+      if (deck === 'review' && !reviewCards().length) go('finish/review');
+      else go('learn/' + (['core', 'all', 'review'].indexOf(deck) !== -1 ? deck : 'core'));
+      return;
+    }
+
+    const kindBtn = target.closest('[data-atlas-kind]');
+    if (kindBtn) {
+      ui.atlas.kind = kindBtn.getAttribute('data-atlas-kind');
+      refreshAtlas();
+      return;
+    }
+
+    const eraBtn = target.closest('[data-atlas-era]');
+    if (eraBtn) {
+      ui.atlas.era = eraBtn.getAttribute('data-atlas-era');
+      refreshAtlas();
+      return;
+    }
+
+    const coreBtn = target.closest('[data-atlas-core]');
+    if (coreBtn) {
+      ui.atlas.coreOnly = !ui.atlas.coreOnly;
+      refreshAtlas();
+      return;
+    }
+
+    const quizStart = target.closest('[data-quiz-start]');
+    if (quizStart) {
+      startQuiz(quizStart.getAttribute('data-quiz-start'), quizStart.getAttribute('data-quiz-era') || null);
+      return;
+    }
+
+    const quizAnswer = target.closest('[data-quiz-answer]');
+    if (quizAnswer) {
+      answerQuiz(quizAnswer.getAttribute('data-quiz-answer'));
+      return;
+    }
+
+    const action = target.closest('[data-action]');
+    if (!action) return;
+    const name = action.getAttribute('data-action');
+
+    if (name === 'mark') {
+      markAndAdvance(action.getAttribute('data-deck'), action.getAttribute('data-card'), action.getAttribute('data-rating'));
+    } else if (name === 'skip') {
+      skipCard(action.getAttribute('data-deck'), action.getAttribute('data-card'));
+    } else if (name === 'quiz-next') {
+      nextQuiz();
+    } else if (name === 'atlas-reset') {
+      resetAtlasFilters();
+      const input = document.getElementById('atlas-search');
+      if (input) input.value = '';
+      refreshAtlas();
+    } else if (name === 'atlas-clear') {
+      ui.atlas.query = '';
+      const input = document.getElementById('atlas-search');
+      if (input) { input.value = ''; input.focus(); }
+      refreshAtlas();
+    } else if (name === 'reset') {
+      handleReset();
+    }
+  });
+
+  document.addEventListener('input', function (event) {
+    const target = event.target;
+    if (target instanceof HTMLInputElement && target.id === 'atlas-search') {
+      ui.atlas.query = target.value;
+      refreshAtlas();
+    }
+  });
+
+  window.addEventListener('hashchange', renderRoute);
+
+  updateHeader();
+  renderRoute();
+})();

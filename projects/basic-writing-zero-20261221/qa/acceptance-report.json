@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-21T10:30:43.613Z",
+  "file": "D:\\dsh save\\projects\\basic-writing-zero-20261221\\dist\\基础写作-零基础会写会认-全面版.html",
+  "bytes": 1585654,
+  "counts": {
+    "eras": 9,
+    "cards": 66,
+    "core": 35,
+    "more": 31,
+    "quiz": 124
+  },
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "name": "内容校验：卡片、题库、答案与覆盖关系",
+      "ok": true
+    },
+    {
+      "name": "首页：首次打开、离线字体与统计",
+      "ok": true
+    },
+    {
+      "name": "学习：开始学习、会了/再看一眼、刷新保留、清空待复习",
+      "ok": true
+    },
+    {
+      "name": "学习：跳过不记进度、自由翻阅、相关卡片跳转",
+      "ok": true
+    },
+    {
+      "name": "图鉴：筛选、搜索、空状态、清空与首页板块入口",
+      "ok": true
+    },
+    {
+      "name": "专题地图：全部板块、全部卡片、跳转与进入学习",
+      "ok": true
+    },
+    {
+      "name": "小测：全部题目作答、满分结果、重置进度",
+      "ok": true
+    },
+    {
+      "name": "小测：错题反馈、回看卡片、只练错题",
+      "ok": true
+    },
+    {
+      "name": "小测：随机 20 题与按板块专项练习",
+      "ok": true
+    },
+    {
+      "name": "完成状态：核心全认后显示通关小结",
+      "ok": true
+    },
+    {
+      "name": "移动端 390px：核心页面无横向溢出，输入框字号≥16px",
+      "ok": true
+    },
+    {
+      "name": "移动端 390px：全部学习卡均不横向溢出",
+      "ok": true
+    }
+  ],
+  "browserErrors": [],
+  "externalRequests": []
+}
