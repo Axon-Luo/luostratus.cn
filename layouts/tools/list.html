@@ -323,10 +323,10 @@
   z-index: 35;
   display: flex;
   align-items: center;
-  gap: 8px;
-  max-width: 1088px;
+  width: fit-content;
+  max-width: 100%;
   margin: 24px auto 0;
-  padding: 6px 8px 6px 6px;
+  padding: 6px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--entry);
@@ -335,26 +335,8 @@
   backdrop-filter: blur(14px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
-.tools-jump-label {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 8px 0 10px;
-  color: var(--secondary);
-  font: 600 0.68rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-.tools-jump-label::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--f-accent);
-}
 .tools-jump-list {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
@@ -411,7 +393,6 @@
 .page-description { color: var(--secondary); font-size: 1.1rem; }
 @media (max-width: 900px) {
   .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tools-jump-label { display: none; }
 }
 @media (max-width: 640px) {
   .tools-grid { grid-template-columns: 1fr; }
@@ -429,7 +410,6 @@
 </style>
 
 <nav class="tools-jump" aria-label="小功能分区快速导航">
-  <span class="tools-jump-label">快速跳转</span>
   <div class="tools-jump-list">
     {{ range $i, $sec := $sectionNav }}
     <a class="tools-jump-link" href="#{{ $sec.id }}" data-target="{{ $sec.id }}" aria-label="跳到{{ $sec.label }}，{{ $sec.count }} 个工具"{{ if eq $i 0 }} aria-current="location"{{ end }}>
