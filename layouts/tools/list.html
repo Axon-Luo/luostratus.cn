@@ -336,6 +336,7 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 .tools-jump-list {
+  position: relative;
   flex: 0 1 auto;
   min-width: 0;
   display: flex;
@@ -347,7 +348,28 @@
   -ms-overflow-style: none;
 }
 .tools-jump-list::-webkit-scrollbar { display: none; }
+.tools-jump-indicator {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--f-accent);
+  border-radius: 999px;
+  background: var(--f-accent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--f-accent) 30%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  will-change: transform, width;
+}
+.tools-jump.is-ready .tools-jump-indicator { opacity: 1; }
 .tools-jump-link {
+  position: relative;
+  z-index: 1;
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
@@ -361,7 +383,7 @@
   line-height: 1;
   text-decoration: none !important;
   white-space: nowrap;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition: background 0.18s ease, color 0.24s ease, border-color 0.18s ease;
 }
 .tools-jump-link:hover {
   color: var(--primary) !important;
@@ -382,6 +404,12 @@
   background: var(--f-accent);
   border-color: var(--f-accent);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--f-accent) 30%, transparent);
+}
+.tools-jump.is-ready .tools-jump-link[aria-current="location"] {
+  color: #fff !important;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 .tools-jump-link[aria-current="location"] .tools-jump-num { opacity: 1; }
 .tools-jump-link[aria-current="location"] .tools-jump-count { background: rgba(255, 255, 255, 0.18); }
@@ -406,11 +434,13 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .tools-jump-link { transition: none; }
+  .tools-jump-indicator { transition: none; }
 }
 </style>
 
 <nav class="tools-jump" aria-label="小功能分区快速导航">
   <div class="tools-jump-list">
+    <span class="tools-jump-indicator" aria-hidden="true"></span>
     {{ range $i, $sec := $sectionNav }}
     <a class="tools-jump-link" href="#{{ $sec.id }}" data-target="{{ $sec.id }}" aria-label="跳到{{ $sec.label }}，{{ $sec.count }} 个工具"{{ if eq $i 0 }} aria-current="location"{{ end }}>
       <span class="tools-jump-num" aria-hidden="true">{{ $sec.num }}</span>
@@ -538,12 +568,59 @@
   }).filter(Boolean);
   if (!links.length || !sections.length) return;
 
+  var list = nav.querySelector(".tools-jump-list");
+  var indicator = nav.querySelector(".tools-jump-indicator");
+  if (!list || !indicator) return;
+
   var ticking = false;
-  function setActive(id) {
+  var activeId = null;
+  var jumpLock = null;
+  var jumpTimer = 0;
+  var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  function moveIndicator(link, immediate) {
+    var x = link.offsetLeft;
+    var w = link.offsetWidth;
+    if (immediate) {
+      indicator.style.transition = "none";
+      indicator.style.transform = "translate3d(" + x + "px, 0, 0)";
+      indicator.style.width = w + "px";
+      void indicator.offsetWidth;
+      indicator.style.transition = "";
+    } else {
+      indicator.style.transform = "translate3d(" + x + "px, 0, 0)";
+      indicator.style.width = w + "px";
+    }
+    var left = x;
+    var right = x + w;
+    var viewLeft = list.scrollLeft;
+    var viewRight = viewLeft + list.clientWidth;
+    var target = null;
+    if (left < viewLeft) target = left;
+    else if (right > viewRight) target = right - list.clientWidth;
+    if (target !== null && Math.abs(list.scrollLeft - target) > 0.5) {
+      if (immediate || (reduceMotion && reduceMotion.matches) || !list.scrollTo) {
+        list.scrollLeft = target;
+      } else {
+        list.scrollTo({ left: target, behavior: "smooth" });
+      }
+    }
+  }
+
+  function setActive(id, immediate) {
+    if (!immediate && id === activeId) return;
+    var currentLink = null;
     links.forEach(function (link) {
-      if (link.getAttribute("data-target") === id) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+      if (link.getAttribute("data-target") === id) {
+        link.setAttribute("aria-current", "location");
+        currentLink = link;
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
+    if (!currentLink) return;
+    activeId = id;
+    moveIndicator(currentLink, immediate === true);
   }
   function currentId() {
     var navBottom = nav.getBoundingClientRect().bottom;
@@ -560,7 +637,13 @@
   }
   function update() {
     ticking = false;
-    setActive(currentId());
+    var id = currentId();
+    if (jumpLock) {
+      if (id !== jumpLock) return;
+      jumpLock = null;
+      window.clearTimeout(jumpTimer);
+    }
+    setActive(id, false);
   }
   function requestUpdate() {
     if (ticking) return;
@@ -570,17 +653,26 @@
 
   links.forEach(function (link) {
     link.addEventListener("click", function () {
-      setActive(link.getAttribute("data-target"));
+      var id = link.getAttribute("data-target");
+      jumpLock = id;
+      window.clearTimeout(jumpTimer);
+      jumpTimer = window.setTimeout(function () { jumpLock = null; }, 1400);
+      setActive(id, false);
     });
   });
   window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate);
+  window.addEventListener("resize", function () {
+    setActive(currentId(), true);
+  });
   window.addEventListener("hashchange", requestUpdate);
   if (location.hash) {
     var initial = document.getElementById(location.hash.slice(1));
-    if (initial) setActive(initial.id);
+    if (initial) setActive(initial.id, true);
+    else setActive(currentId(), true);
+  } else {
+    setActive(currentId(), true);
   }
-  update();
+  nav.classList.add("is-ready");
 })();
 </script>
 {{ end }}
