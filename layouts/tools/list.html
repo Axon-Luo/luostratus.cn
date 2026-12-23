@@ -58,6 +58,7 @@
   (dict "slug" "news-history-review" "icon" "📰" "name" "新闻史复习" "tag" "零基础识人识事" "stats" "71 张卡 · 120 题 · 6 个时代" "accent" "#a63828" "desc" "从人物、报刊到事件，按时间线认识中国新闻史的大致脉络。")
   (dict "slug" "basic-writing-review" "icon" "✍️" "name" "基础写作" "tag" "零基础会写会认" "stats" "66 张卡 · 124 题 · 9 个专题" "accent" "#3c6e54" "desc" "把概念、方法与文体拆成卡片，配合情境小测，梳理基础写作重点。")
   (dict "slug" "modern-chinese-lit-review" "icon" "📖" "name" "中国现代文学作品选" "tag" "零基础读人读作品" "stats" "72 张卡 · 130 题 · 9 个板块" "accent" "#4f4a8a" "desc" "从作家、作品到人物与流派，先认识现代文学里的重要名字和故事。")
+  (dict "slug" "ideology-law-review" "icon" "⚖️" "name" "思想道德与法治" "tag" "零基础明理笃行" "stats" "89 张卡 · 154 题 · 10 个板块" "accent" "#8e2f3c" "desc" "从人生观、理想信念到道德与法治，用概念卡与情境小测梳理课程重点。")
 }}
 
 {{ $featured := first 2 $utils }}
@@ -148,6 +149,9 @@
 }
 .tools-grid.utils-grid {
   counter-reset: fitool 2;
+}
+.tools-grid.review-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .tools-featured-grid {
   display: grid;
@@ -424,6 +428,7 @@
 }
 @media (max-width: 640px) {
   .tools-grid { grid-template-columns: 1fr; }
+  .tools-grid.review-grid { grid-template-columns: 1fr; }
   .review-heading .section-hint { max-width: none; text-align: left; }
   .tools-jump { top: 8px; margin-top: 20px; padding: 5px 6px; border-radius: 16px; }
   .tools-jump-link { gap: 4px; padding: 8px 7px; font-size: 0.72rem; }
