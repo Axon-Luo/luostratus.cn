@@ -9,6 +9,9 @@
   const CARD_BY_ID = new Map(CARDS.map(function (c) { return [c.id, c]; }));
   const ERA_BY_ID = new Map(DATA.eras.map(function (e) { return [e.id, e]; }));
   const STORAGE_KEY = UI.storageKey || 'study-course-zero-2026-v1';
+  const EXERCISE = window.TEACHER_EXERCISE || null;
+  const EXERCISE_QUESTIONS = EXERCISE && Array.isArray(EXERCISE.questions) ? EXERCISE.questions : [];
+  const EXERCISE_BY_ID = new Map(EXERCISE_QUESTIONS.map(function (q) { return [q.id, q]; }));
 
   const main = document.getElementById('main');
   const toast = document.getElementById('toast');
@@ -59,6 +62,22 @@
     wrongIds: [],
     lastScore: 0,
     lastTotal: 0
+  };
+
+  const TEACHER = {
+    stage: 'welcome',
+    scope: 'all',
+    baseScope: 'all',
+    items: [],
+    index: 0,
+    answered: null,
+    response: '',
+    answers: [],
+    wrongIds: [],
+    lastScore: 0,
+    lastTotal: 0,
+    lastPoints: 0,
+    lastTotalPoints: 0
   };
 
   const KIND_LABEL = Object.assign({ person: '人物', group: '群像', event: '事件 · 报刊' }, DATA.meta.kindLabels || {}, UI.kindLabels || {});
@@ -788,6 +807,24 @@
     paintQuiz(true);
   }
 
+  function renderTeacherEntry() {
+    if (!EXERCISE_QUESTIONS.length) return '';
+    const singles = EXERCISE_QUESTIONS.filter(function (q) { return q.type === '单选题'; }).length;
+    const fills = EXERCISE_QUESTIONS.filter(function (q) { return q.type === '填空题'; }).length;
+    return '' +
+      '<section class="quiz-final-entry" aria-labelledby="final-entry-title">' +
+        '<div class="quiz-final-entry__body">' +
+          '<p class="eyebrow">Final exercise · 老师给的期末题</p>' +
+          '<h3 id="final-entry-title">期末练习题 · 独立 50 题</h3>' +
+          '<p>老师给的《中国现代文学作品选练习题（开卷）》单列一套：' + singles + ' 道单选 + ' + fills + ' 道填空，共 100 分。只在这里作答，<strong>不混入原来的 ' + DATA.quiz.length + ' 题</strong>，也不占用原来的随机、专项和错题。</p>' +
+        '</div>' +
+        '<div class="quiz-final-entry__side">' +
+          '<span class="quiz-final-entry__count"><b>' + EXERCISE_QUESTIONS.length + '</b> 题</span>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-teacher-open>进入老师习题<span class="arrow" aria-hidden="true">→</span></button>' +
+        '</div>' +
+      '</section>';
+  }
+
   function renderQuizWelcome() {
     const quizCopy = UI.quiz || {};
     const quizTitle = quizCopy.title || '不考默写，只认认脸。';
@@ -820,6 +857,7 @@
           '</div>' +
           '<div class="quiz-emblem" aria-hidden="true"><b>？</b><span>CLUE · THINK · PICK</span></div>' +
         '</div>' +
+        renderTeacherEntry() +
         '<div class="quiz-era-panel">' +
           '<div class="quiz-era-head"><h3>' + esc(quizCopy.eraHeading || '按板块专项练习') + '</h3><span>' + CARDS.length + ' 张学习卡，每张都有对应题目</span></div>' +
           '<div class="quiz-era-grid">' + eraButtons + '</div>' +
@@ -937,6 +975,288 @@
     if (scrollTop) window.scrollTo(0, 0);
   }
 
+  /* ---------------- 老师期末练习题（独立题库） ---------------- */
+  function normalizeTeacherAnswer(value) {
+    return String(value == null ? '' : value)
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[\s\u3000]/g, '')
+      .replace(/[《》〈〉<>「」『』【】\[\]（）()〔〕“”"'‘’`，,。.、；;：:！!？?—–\-_~·]/g, '');
+  }
+
+  function teacherScopeLabel(scope) {
+    if (scope === 'single') return '只练单选';
+    if (scope === 'fill') return '只练填空';
+    if (scope === 'wrong') return '只重做错题';
+    return '整套 50 题';
+  }
+
+  function teacherOptionText(q, label) {
+    const opt = (q.options || []).find(function (o) { return o.label === label; });
+    return opt ? opt.text : '';
+  }
+
+  function teacherReference(q) {
+    if (q.type === '单选题') return q.answer + '. ' + teacherOptionText(q, q.answer);
+    const extra = (q.accepted || []).filter(function (a) { return a !== q.answer; });
+    return q.answer + (extra.length ? '（也接受：' + extra.join('、') + '）' : '');
+  }
+
+  function resetTeacher() {
+    TEACHER.stage = 'welcome';
+    TEACHER.scope = 'all';
+    TEACHER.baseScope = 'all';
+    TEACHER.items = [];
+    TEACHER.index = 0;
+    TEACHER.answered = null;
+    TEACHER.response = '';
+    TEACHER.answers = [];
+    TEACHER.wrongIds = [];
+    TEACHER.lastScore = 0;
+    TEACHER.lastTotal = 0;
+    TEACHER.lastPoints = 0;
+    TEACHER.lastTotalPoints = 0;
+  }
+
+  function teacherPoolFor(scope) {
+    if (scope === 'single') return EXERCISE_QUESTIONS.filter(function (q) { return q.type === '单选题'; });
+    if (scope === 'fill') return EXERCISE_QUESTIONS.filter(function (q) { return q.type === '填空题'; });
+    return EXERCISE_QUESTIONS.slice();
+  }
+
+  function startTeacher(scope) {
+    if (!EXERCISE_QUESTIONS.length) return;
+    const previousWrong = TEACHER.wrongIds.slice();
+    let mode = scope || 'all';
+    let chosenBase = TEACHER.baseScope || 'all';
+    let pool = [];
+    if (mode === 'wrong') {
+      pool = EXERCISE_QUESTIONS.filter(function (q) { return previousWrong.indexOf(q.id) !== -1; });
+      if (!pool.length) {
+        mode = chosenBase;
+        pool = teacherPoolFor(mode);
+        if (!pool.length) { mode = 'all'; chosenBase = 'all'; pool = teacherPoolFor('all'); }
+      }
+    } else {
+      if (mode !== 'single' && mode !== 'fill') mode = 'all';
+      chosenBase = mode;
+      pool = teacherPoolFor(mode);
+    }
+    TEACHER.scope = mode;
+    TEACHER.baseScope = chosenBase;
+    TEACHER.items = pool.slice();
+    TEACHER.index = 0;
+    TEACHER.answered = null;
+    TEACHER.response = '';
+    TEACHER.answers = [];
+    TEACHER.wrongIds = [];
+    TEACHER.stage = 'active';
+    paintTeacher(true);
+  }
+
+  function answerTeacherChoice(label) {
+    if (TEACHER.stage !== 'active' || TEACHER.answered) return;
+    const q = TEACHER.items[TEACHER.index];
+    if (!q || q.type !== '单选题') return;
+    if (!(q.options || []).some(function (o) { return o.label === label; })) return;
+    const correct = (q.accepted || [q.answer]).indexOf(label) !== -1;
+    TEACHER.answered = { qid: q.id, response: label, correct: correct };
+    TEACHER.answers[TEACHER.index] = TEACHER.answered;
+    if (!correct) TEACHER.wrongIds.push(q.id);
+    paintTeacher(false);
+  }
+
+  function submitTeacher() {
+    if (TEACHER.stage !== 'active' || TEACHER.answered) return;
+    const q = TEACHER.items[TEACHER.index];
+    if (!q || q.type !== '填空题') return;
+    const value = String(TEACHER.response || '').trim();
+    if (!value) return;
+    const norm = normalizeTeacherAnswer(value);
+    const correct = norm.length > 0 && (q.accepted || [q.answer]).some(function (a) {
+      return normalizeTeacherAnswer(a) === norm;
+    });
+    TEACHER.answered = { qid: q.id, response: value, correct: correct };
+    TEACHER.answers[TEACHER.index] = TEACHER.answered;
+    if (!correct) TEACHER.wrongIds.push(q.id);
+    paintTeacher(false);
+  }
+
+  function nextTeacher() {
+    if (TEACHER.stage !== 'active' || !TEACHER.answered) return;
+    if (TEACHER.index < TEACHER.items.length - 1) {
+      TEACHER.index += 1;
+      TEACHER.answered = null;
+      TEACHER.response = '';
+      paintTeacher(true);
+      return;
+    }
+    const total = TEACHER.items.length;
+    const score = TEACHER.answers.filter(function (a) { return a && a.correct; }).length;
+    let totalPoints = 0;
+    let points = 0;
+    TEACHER.items.forEach(function (q, i) {
+      const p = Number(q.points) || 0;
+      totalPoints += p;
+      if (TEACHER.answers[i] && TEACHER.answers[i].correct) points += p;
+    });
+    TEACHER.lastScore = score;
+    TEACHER.lastTotal = total;
+    TEACHER.lastPoints = points;
+    TEACHER.lastTotalPoints = totalPoints;
+    TEACHER.stage = 'result';
+    paintTeacher(true);
+  }
+
+  function renderTeacherWelcome() {
+    const singles = EXERCISE_QUESTIONS.filter(function (q) { return q.type === '单选题'; }).length;
+    const fills = EXERCISE_QUESTIONS.filter(function (q) { return q.type === '填空题'; }).length;
+    return '' +
+      '<section class="quiz-shell view-enter">' +
+        '<header class="view-head"><p class="eyebrow">Final exercise · 独立题库</p><h1>老师这套题，单独练。</h1></header>' +
+        '<div class="quiz-intro">' +
+          '<div class="quiz-intro__copy">' +
+            '<h2>期末练习题 · ' + EXERCISE_QUESTIONS.length + ' 题</h2>' +
+            '<p>《中国现代文学作品选练习题（开卷）》单列一套：' + singles + ' 道单选 + ' + fills + ' 道填空，共 100 分。它不与原来的 ' + DATA.quiz.length + ' 题混在一起。</p>' +
+            '<ul class="quiz-bullets">' +
+              '<li>只在这套题内计分和看错题，不改变原来小测的随机、专项与错题。</li>' +
+              '<li>填空题只需填写空白处；书名号、空格和常见标点会自动忽略。</li>' +
+              '<li>参考答案已按学习通结果页标准答案核对；有争议的第 16 题在解析里说明。</li>' +
+            '</ul>' +
+            '<div class="quiz-start-actions">' +
+              '<button class="btn btn-primary" type="button" data-teacher-start="all">整套 ' + EXERCISE_QUESTIONS.length + ' 题<span class="arrow" aria-hidden="true">→</span></button>' +
+              '<button class="btn btn-secondary" type="button" data-teacher-start="single">只练单选 ' + singles + ' 题</button>' +
+              '<button class="btn btn-secondary" type="button" data-teacher-start="fill">只练填空 ' + fills + ' 题</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="quiz-emblem" aria-hidden="true"><b>50</b><span>FINAL · SET</span></div>' +
+        '</div>' +
+        '<p class="key-tip" style="margin-top:22px">这套题与原小测分开；退出后可随时回来按整套或题型重新开始。</p>' +
+        '<div style="margin-top:18px"><button class="btn btn-secondary" type="button" data-nav="quiz">← 返回记忆小测</button></div>' +
+      '</section>';
+  }
+
+  function renderTeacherActive() {
+    const q = TEACHER.items[TEACHER.index];
+    const n = TEACHER.items.length;
+    const pct = Math.round(((TEACHER.index + 1) / n) * 100);
+    const answered = TEACHER.answered;
+    const isSingle = q.type === '单选题';
+    const isCorrect = answered && answered.correct;
+    const selected = answered ? answered.response : null;
+    let body = '';
+    if (isSingle) {
+      const opts = (q.options || []).map(function (opt) {
+        let cls = 'quiz-option';
+        if (answered) {
+          if (opt.label === q.answer) cls += ' is-correct';
+          else if (opt.label === selected) cls += ' is-wrong';
+          else cls += ' is-dim';
+        }
+        return '<button class="' + cls + '" type="button" data-teacher-choice="' + esc(opt.label) + '"' + (answered ? ' disabled' : '') + '>' +
+          '<span class="opt-letter" aria-hidden="true">' + esc(opt.label) + '</span><span>' + esc(opt.text) + '</span></button>';
+      }).join('');
+      body = '<div class="quiz-options" role="group" aria-label="单选题选项">' + opts + '</div>';
+    } else {
+      const val = answered ? answered.response : TEACHER.response;
+      const cls = 'teacher-fill__input' + (answered ? (isCorrect ? ' is-correct' : ' is-wrong') : '');
+      body = '<div class="teacher-fill">' +
+        '<label for="teacher-fill-input">在下面填写你的答案</label>' +
+        '<div class="teacher-fill__row">' +
+          '<input class="' + cls + '" id="teacher-fill-input" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(val) + '"' + (answered ? ' disabled' : '') + '>' +
+          '<button class="btn btn-primary btn-sm teacher-fill__submit" type="button" data-action="teacher-submit"' + (answered ? ' hidden' : ' disabled') + '>提交答案</button>' +
+        '</div>' +
+        '<p class="teacher-fill__hint">只需填写空白处；书名号、空格和常见标点会自动忽略。</p>' +
+      '</div>';
+    }
+    let feedback = '';
+    if (answered) {
+      const your = isSingle ? (selected + '. ' + teacherOptionText(q, selected)) : answered.response;
+      feedback = '<div class="quiz-feedback' + (isCorrect ? '' : ' is-wrong') + '" role="status">' +
+        '<strong>' + (isCorrect ? '答对了，这个印象留住了。' : '答错了，看看解析再记一次。') + '</strong>' +
+        '<p><strong>你的答案：</strong>' + esc(your) + '</p>' +
+        '<p><strong>参考答案：</strong>' + esc(teacherReference(q)) + '</p>' +
+        '<p>' + esc(q.explain) + '</p>' +
+        (q.note ? '<p class="teacher-note"><strong>口径提示：</strong>' + esc(q.note) + '</p>' : '') +
+        '<div class="quiz-feedback__actions">' +
+          '<button class="feedback-card-link" type="button" data-teacher-home>退出这套题</button>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-action="teacher-next">' + (TEACHER.index === n - 1 ? '查看结果' : '下一题') + '<span class="arrow" aria-hidden="true">→</span></button>' +
+        '</div>' +
+      '</div>';
+    }
+    return '' +
+      '<section class="quiz-shell view-enter">' +
+        '<header class="view-head"><p class="eyebrow">Final exercise · 老师期末练习题</p><h1>期末练习题</h1></header>' +
+        '<div class="quiz-progress-row"><span>第 <b>' + (TEACHER.index + 1) + '</b> / ' + n + ' 题</span><span>独立题库 · ' + esc(teacherScopeLabel(TEACHER.scope)) + '</span></div>' +
+        '<div class="quiz-progress-track" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+        '<article class="quiz-card">' +
+          '<div class="quiz-question-meta"><span>' + esc(q.type) + ' · ' + (q.points || 0) + ' 分</span><span>不混入原来的 ' + DATA.quiz.length + ' 题</span></div>' +
+          '<h2 class="quiz-prompt">' + esc(q.stem) + '</h2>' +
+          body + feedback +
+        '</article>' +
+        '<p class="key-tip" style="margin-top:22px">只在这套题内计分，不改变原来的记忆小测。</p>' +
+      '</section>';
+  }
+
+  function renderTeacherResult() {
+    const total = TEACHER.lastTotal || TEACHER.items.length || 1;
+    const score = TEACHER.lastScore || 0;
+    const points = TEACHER.lastPoints || 0;
+    const totalPoints = TEACHER.lastTotalPoints || 0;
+    const pct = Math.round((score / total) * 100);
+    let title;
+    let copy;
+    if (pct >= 90) { title = '老师这套题，答得很稳。'; copy = '大部分题都对上了。把错的几道再读一遍解析，整套就收下了。'; }
+    else if (pct >= 70) { title = '已经很有印象了。'; copy = '大部分题都答对了。看一眼错题解析，再回对应的学习卡读一遍，会更稳。'; }
+    else if (pct >= 50) { title = '先混个脸熟，再走一圈。'; copy = '这套题单列练习就是为了找漏洞。把错题解析读一遍，再重做本组或只练错题。'; }
+    else { title = '别急，先把错题弄懂。'; copy = '先看错题解析，再回原来的学习卡补印象；这套老师题随时可以重新开始。'; }
+    const wrong = TEACHER.items.map(function (q, i) {
+      const a = TEACHER.answers[i];
+      return a && !a.correct ? { q: q, a: a } : null;
+    }).filter(Boolean);
+    const wrongHtml = wrong.length ? '<div class="wrong-list"><div class="wrong-head"><h2>这几道，再看一眼解析</h2><span>老师题里的错题，不混入原小测错题</span></div>' + wrong.map(function (item) {
+      const q = item.q;
+      return '<article class="wrong-item">' +
+        '<h3>' + esc(q.stem) + '</h3>' +
+        '<p><span class="wrong-label">你的答案：</span>' + esc(item.a.response) + '</p>' +
+        '<p><span class="right-label">参考答案：</span>' + esc(teacherReference(q)) + '</p>' +
+        '<p>' + esc(q.explain) + '</p>' +
+        (q.note ? '<p class="teacher-note"><strong>口径提示：</strong>' + esc(q.note) + '</p>' : '') +
+      '</article>';
+    }).join('') + '</div>' : '';
+    return '' +
+      '<section class="quiz-shell view-enter">' +
+        '<header class="view-head"><p class="eyebrow">Final exercise · 本轮结果</p><h1>老师这套题，练完了。</h1></header>' +
+        '<div class="quiz-result">' +
+          '<div class="result-layout">' +
+            '<div class="score-ring" style="--score:' + pct + ';--ring-color:' + (pct >= 60 ? 'var(--green)' : 'var(--red)') + '" role="img" aria-label="正确率 ' + pct + '%"><div class="score-ring__inside"><strong>' + pct + '<small>%</small></strong><span>本轮正确率</span></div></div>' +
+            '<div class="result-copy"><h1>' + title + '</h1><p>你答对了 <strong>' + score + ' / ' + total + '</strong> 题，得分 <strong>' + points + ' / ' + totalPoints + '</strong> 分。' + copy + '</p></div>' +
+          '</div>' +
+          '<div class="result-actions">' +
+            (wrong.length ? '<button class="btn btn-primary" type="button" data-teacher-start="wrong">只重做错题 · ' + wrong.length + ' 题<span class="arrow" aria-hidden="true">→</span></button>' : '') +
+            '<button class="btn ' + (wrong.length ? 'btn-secondary' : 'btn-primary') + '" type="button" data-teacher-start="' + esc(TEACHER.baseScope) + '">重做本组</button>' +
+            '<button class="btn btn-secondary" type="button" data-teacher-home>重新选范围</button>' +
+            '<button class="btn btn-secondary" type="button" data-nav="quiz">返回记忆小测</button>' +
+          '</div>' +
+          wrongHtml +
+        '</div>' +
+      '</section>';
+  }
+
+  function renderTeacherPage() {
+    if (!EXERCISE_QUESTIONS.length) return renderQuizWelcome();
+    if (TEACHER.stage === 'active' && TEACHER.items.length) return renderTeacherActive();
+    if (TEACHER.stage === 'result') return renderTeacherResult();
+    return renderTeacherWelcome();
+  }
+
+  function paintTeacher(scrollTop) {
+    main.innerHTML = renderTeacherPage() + footerHtml();
+    updateHeader();
+    updateNav('quiz');
+    if (scrollTop) window.scrollTo(0, 0);
+  }
+
   /* ---------------- router ---------------- */
   let lastRenderedKey = null;
 
@@ -961,8 +1281,13 @@
       html = renderTimeline();
       docTitle = ((UI.timeline || {}).docTitle || '课程地图') + ' · ' + DATA.meta.title;
     } else if (route.view === 'quiz') {
-      html = renderQuizPage();
-      docTitle = '记忆小测 · ' + DATA.meta.title;
+      if (route.a === 'teacher') {
+        html = renderTeacherPage();
+        docTitle = '期末练习题 · ' + DATA.meta.title;
+      } else {
+        html = renderQuizPage();
+        docTitle = '记忆小测 · ' + DATA.meta.title;
+      }
     } else {
       html = renderHome();
       docTitle = DATA.meta.title;
@@ -987,6 +1312,7 @@
     state = freshState();
     try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* ignore */ }
     QUIZ.stage = 'welcome'; QUIZ.era = null; QUIZ.items = []; QUIZ.answers = []; QUIZ.wrongIds = []; QUIZ.index = 0; QUIZ.selected = null;
+    resetTeacher();
     resetAtlasFilters();
     updateHeader();
     showToast('学习进度已清空。');
@@ -1062,6 +1388,32 @@
       return;
     }
 
+    const teacherOpen = target.closest('[data-teacher-open]');
+    if (teacherOpen) {
+      resetTeacher();
+      go('quiz/teacher');
+      return;
+    }
+
+    const teacherStart = target.closest('[data-teacher-start]');
+    if (teacherStart) {
+      startTeacher(teacherStart.getAttribute('data-teacher-start'));
+      return;
+    }
+
+    const teacherChoice = target.closest('[data-teacher-choice]');
+    if (teacherChoice) {
+      answerTeacherChoice(teacherChoice.getAttribute('data-teacher-choice'));
+      return;
+    }
+
+    const teacherHome = target.closest('[data-teacher-home]');
+    if (teacherHome) {
+      resetTeacher();
+      go('quiz/teacher');
+      return;
+    }
+
     const action = target.closest('[data-action]');
     if (!action) return;
     const name = action.getAttribute('data-action');
@@ -1072,6 +1424,10 @@
       skipCard(action.getAttribute('data-deck'), action.getAttribute('data-card'));
     } else if (name === 'quiz-next') {
       nextQuiz();
+    } else if (name === 'teacher-submit') {
+      submitTeacher();
+    } else if (name === 'teacher-next') {
+      nextTeacher();
     } else if (name === 'atlas-reset') {
       resetAtlasFilters();
       const input = document.getElementById('atlas-search');
@@ -1092,6 +1448,17 @@
     if (target instanceof HTMLInputElement && target.id === 'atlas-search') {
       ui.atlas.query = target.value;
       refreshAtlas();
+    } else if (target instanceof HTMLInputElement && target.id === 'teacher-fill-input') {
+      TEACHER.response = target.value;
+      const btn = document.querySelector('[data-action="teacher-submit"]');
+      if (btn) btn.disabled = !target.value.trim() || !!TEACHER.answered;
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' && event.target instanceof HTMLInputElement && event.target.id === 'teacher-fill-input') {
+      event.preventDefault();
+      submitTeacher();
     }
   });
 

@@ -1,0 +1,3616 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#27335f">
+  <meta name="description" content="中国现代文学作品选练习题（开卷）50题离线题库：自由选题、自测、查看参考答案与解析。">
+  <title>中国现代文学作品选 · 自由选题练习本</title>
+  <style>
+:root {
+  --paper: #f4efe5;
+  --paper-deep: #e9dfcf;
+  --surface: #fffdf8;
+  --surface-soft: #faf7f0;
+  --ink: #24211c;
+  --muted: #6e675d;
+  --faint: #938a7c;
+  --line: #dcd2c2;
+  --line-strong: #c7baa6;
+  --accent: #3f4f8a;
+  --accent-deep: #27335f;
+  --accent-ink: #1f294b;
+  --accent-soft: #e9ecf6;
+  --accent-faint: #f3f4fa;
+  --gold: #b58a45;
+  --green: #2d6a53;
+  --green-soft: #e5f1ea;
+  --red: #9b4034;
+  --red-soft: #f8e8e3;
+  --amber: #8a5c24;
+  --amber-soft: #f8eedb;
+  --shadow-sm: 0 1px 2px rgba(36, 30, 20, .05), 0 5px 16px rgba(36, 30, 20, .04);
+  --shadow-md: 0 2px 4px rgba(36, 30, 20, .05), 0 14px 36px rgba(36, 30, 20, .08);
+  --shadow-lg: 0 24px 60px rgba(15, 20, 40, .22);
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  background:
+    radial-gradient(circle at 8% 18%, rgba(255, 252, 243, .92) 0, rgba(255, 252, 243, 0) 34%),
+    radial-gradient(circle at 94% 58%, rgba(220, 209, 188, .35) 0, rgba(220, 209, 188, 0) 32%),
+    linear-gradient(180deg, #f3eee3 0%, #eee7da 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .32;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(64, 48, 25, .035) 0, rgba(64, 48, 25, .035) 1px, transparent 1px, transparent 4px);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button,
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid #c7984e;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.mobile-break {
+  display: none;
+}
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  color: #fff;
+  background: var(--accent-deep);
+  border-radius: 0 0 10px 10px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f9f4e9;
+  background:
+    radial-gradient(circle at 82% 14%, rgba(215, 181, 117, .22) 0, rgba(215, 181, 117, 0) 28%),
+    linear-gradient(128deg, #1d2743 0%, #26335a 44%, #3c4d85 100%);
+}
+
+.hero::before {
+  content: "文";
+  position: absolute;
+  right: 4%;
+  bottom: -24%;
+  z-index: -1;
+  color: rgba(255, 247, 229, .045);
+  font: 700 clamp(260px, 38vw, 510px)/1 var(--serif);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .2;
+  background-image:
+    linear-gradient(90deg, transparent 0, transparent 49.8%, rgba(255, 244, 221, .27) 50%, transparent 50.2%),
+    repeating-linear-gradient(0deg, transparent 0, transparent 39px, rgba(255, 247, 229, .16) 40px);
+  mask-image: linear-gradient(90deg, transparent, #000 34%, #000);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, .72fr);
+  gap: clamp(32px, 6vw, 92px);
+  align-items: center;
+  padding-block: clamp(48px, 7vw, 88px) clamp(42px, 6vw, 72px);
+}
+
+.eyebrow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 18px;
+  color: #e2c492;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.eyebrow__line {
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+
+.hero h1 {
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.hero h1 .title-book {
+  display: block;
+  margin-bottom: 9px;
+  color: #eee1cb;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.2vw, 29px);
+  letter-spacing: .16em;
+}
+
+.hero h1 .title-main {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(42px, 5.7vw, 76px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: .02em;
+  text-wrap: balance;
+  text-shadow: 0 8px 28px rgba(8, 12, 28, .26);
+}
+
+.title-main em {
+  position: relative;
+  color: #f2d59f;
+  font-style: normal;
+}
+
+.title-main em::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  height: 7px;
+  border-radius: 100%;
+  opacity: .28;
+  background: #f4cf91;
+  transform: rotate(-1.2deg);
+}
+
+.hero__lead {
+  max-width: 600px;
+  margin: 24px 0 0;
+  color: #d8d9e6;
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.9;
+}
+
+.hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.hero__chips span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 14px;
+  color: #e0e2ee;
+  font-size: 12px;
+  border: 1px solid rgba(242, 229, 206, .2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .055);
+  backdrop-filter: blur(8px);
+}
+
+.hero__chips b {
+  color: #f7e5be;
+  font: 700 17px/1 var(--serif);
+}
+
+.reading-card {
+  position: relative;
+  max-width: 330px;
+  margin-inline: auto;
+  padding: 34px 32px 30px;
+  color: #322b22;
+  border-radius: 5px 14px 14px 5px;
+  background:
+    linear-gradient(90deg, rgba(160, 123, 68, .13) 0, rgba(160, 123, 68, 0) 22px),
+    repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(103, 83, 53, .1) 32px),
+    #f8efdc;
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(126, 95, 49, .12) inset;
+  transform: rotate(2.2deg);
+}
+
+.reading-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 26px;
+  width: 24px;
+  height: 56px;
+  background: linear-gradient(180deg, #9c4035 0%, #7c2f27 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  filter: drop-shadow(0 4px 4px rgba(57, 30, 16, .22));
+}
+
+.reading-card__label {
+  margin: 0 0 18px;
+  color: #8a6b3c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .28em;
+}
+
+.reading-card__big {
+  margin: 0;
+  color: #2d2924;
+  font: 700 clamp(25px, 2.7vw, 34px)/1.55 var(--serif);
+  letter-spacing: .06em;
+}
+
+.reading-card__small {
+  margin: 24px 0 0;
+  padding-top: 15px;
+  padding-right: 72px;
+  min-height: 38px;
+  color: #7a6c59;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: .07em;
+  border-top: 1px dashed rgba(113, 87, 48, .35);
+}
+
+.reading-card .seal {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 46px;
+  height: 46px;
+  padding: 4px;
+  color: #9c4035;
+  font: 700 13px/1.2 var(--serif);
+  text-align: center;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  opacity: .85;
+  transform: rotate(-4deg);
+}
+
+/* ---------- Tabs ---------- */
+
+.tabbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 252, 245, .9);
+  border-bottom: 1px solid rgba(166, 147, 118, .28);
+  box-shadow: 0 5px 22px rgba(46, 36, 20, .07);
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.tabbar__inner {
+  display: flex;
+  gap: 4px;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabbar__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 22px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease;
+}
+
+.tab::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  bottom: 0;
+  left: 20px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform .22s ease;
+}
+
+.tab:hover {
+  color: var(--accent-deep);
+  background: rgba(63, 79, 138, .04);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--accent-deep);
+}
+
+.tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.tab__num {
+  color: var(--gold);
+  font: 700 11px/1 var(--mono);
+  letter-spacing: .05em;
+}
+
+.tab__badge {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  place-items: center;
+  color: #fff;
+  font: 700 11px/1 var(--mono);
+  border-radius: 999px;
+  background: var(--accent);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.tab__badge.is-zero {
+  opacity: .35;
+}
+
+/* ---------- Common UI ---------- */
+
+main {
+  padding-block: 30px 60px;
+}
+
+.view {
+  animation: view-in .3s ease both;
+}
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+
+.panel {
+  border: 1px solid rgba(183, 163, 131, .45);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 253, 248, .92);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-kicker {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font: 700 10px/1.2 var(--mono);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: var(--serif);
+}
+
+.panel-head {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.panel-head h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  text-wrap: balance;
+}
+
+.section-desc {
+  max-width: 680px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.quick-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 17px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease, color .16s ease;
+}
+
+.btn:hover:not(:disabled) {
+  color: var(--accent-deep);
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(45, 50, 77, .1);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: .42;
+}
+
+.btn--primary {
+  color: #fff !important;
+  border-color: var(--accent) !important;
+  background: linear-gradient(135deg, #3e4f8b, #2c3b6d) !important;
+  box-shadow: 0 8px 20px rgba(40, 54, 105, .23);
+}
+
+.btn--primary:hover:not(:disabled) {
+  color: #fff !important;
+  background: linear-gradient(135deg, #475b9d, #304177) !important;
+  box-shadow: 0 10px 25px rgba(40, 54, 105, .3);
+}
+
+.btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.btn--small {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.btn--danger-soft {
+  color: var(--red);
+  border-color: rgba(155, 64, 52, .28);
+  background: rgba(255, 250, 245, .7);
+}
+
+.text-btn {
+  padding: 5px 2px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  color: var(--accent-deep);
+  border-bottom-style: solid;
+}
+
+.pill {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  color: var(--accent-deep);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+
+.pill--fill {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.pill--ghost {
+  color: var(--muted);
+  font-weight: 500;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+/* ---------- Stats ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  position: relative;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  min-height: 82px;
+  padding: 15px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(183, 163, 131, .4);
+  border-radius: 18px;
+  background: rgba(255, 253, 248, .78);
+  box-shadow: 0 2px 10px rgba(40, 30, 15, .035);
+}
+
+.stat__icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+
+.stat__icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.stat__label {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .07em;
+}
+
+.stat__value {
+  color: var(--ink);
+  font: 700 24px/1.15 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__value small {
+  margin-left: 3px;
+  color: var(--faint);
+  font: 500 11px/1 var(--sans);
+}
+
+/* ---------- Library ---------- */
+
+.selection-panel {
+  padding: clamp(20px, 3.3vw, 38px);
+}
+
+.search-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.search-box svg {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  width: 17px;
+  height: 17px;
+  color: var(--faint);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.search-box input {
+  width: 100%;
+  height: 44px;
+  padding: 0 40px 0 43px;
+  color: var(--ink);
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  outline: none;
+  background: var(--surface-soft);
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.search-box input::placeholder {
+  color: #9a9082;
+}
+
+.search-box input:focus {
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(63, 79, 138, .09);
+}
+
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.search-clear:hover {
+  background: var(--paper-deep);
+}
+
+.segmented {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+
+.segmented button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 13px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+
+.segmented button:hover {
+  color: var(--accent-deep);
+}
+
+.segmented button[aria-pressed="true"] {
+  color: var(--accent-deep);
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(35, 28, 15, .09);
+}
+
+.segmented button span {
+  color: var(--gold);
+  font: 700 10px/1 var(--mono);
+}
+
+.list-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 2px 11px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.list-meta__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.mini-link {
+  padding: 3px 6px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mini-link:hover {
+  background: var(--accent-soft);
+}
+
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.q-pick {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  min-width: 0;
+  padding: 15px 16px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: rgba(255, 254, 251, .77);
+  transition: border-color .17s ease, background .17s ease, box-shadow .17s ease, transform .17s ease;
+}
+
+.q-pick:hover {
+  border-color: #a9afd0;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(49, 57, 100, .07);
+  transform: translateY(-1px);
+}
+
+.q-pick.is-selected {
+  border-color: rgba(63, 79, 138, .68);
+  background: linear-gradient(135deg, #fafbff 0%, #f0f3fb 100%);
+  box-shadow: 0 4px 16px rgba(44, 59, 109, .09), inset 3px 0 0 var(--accent);
+}
+
+.q-pick__check {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  margin-top: 1px;
+  place-items: center;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1.5px solid #b5a895;
+  border-radius: 6px;
+  background: #fffdf8;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+.q-pick__check:hover {
+  border-color: var(--accent);
+}
+
+.q-pick__check:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.q-pick__check:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-bottom: 2px solid #fff;
+  border-left: 2px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.q-pick__body {
+  display: block;
+  min-width: 0;
+}
+
+.q-pick__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 5px;
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.type-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 7px;
+  color: var(--accent-deep);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  border-radius: 6px;
+  background: var(--accent-soft);
+}
+
+.type-tag--fill {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.q-pick__status {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  margin-left: auto;
+  font-size: 10px;
+}
+
+.q-pick__status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.q-pick__status.is-correct {
+  color: var(--green);
+}
+
+.q-pick__status.is-wrong {
+  color: var(--red);
+}
+
+.q-pick__stem {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #302c26;
+  font: 500 14px/1.62 var(--serif);
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.empty-state {
+  padding: 54px 20px;
+  color: var(--muted);
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: 16px;
+  background: rgba(255, 253, 248, .55);
+}
+
+.empty-state strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ink);
+  font: 700 19px/1.4 var(--serif);
+}
+
+.action-dock {
+  position: static;
+  z-index: 20;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  width: min(760px, calc(100% - 24px));
+  margin: 22px auto 0;
+  padding: 13px 15px 13px 22px;
+  color: #f4f0e8;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 22px;
+  background: rgba(31, 40, 72, .95);
+  box-shadow: 0 16px 40px rgba(20, 26, 57, .28);
+  backdrop-filter: blur(16px);
+}
+
+.action-dock.is-active {
+  position: sticky;
+  bottom: 16px;
+}
+
+.action-dock__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.action-dock__label {
+  color: #aeb6d8;
+  font-size: 11px;
+  letter-spacing: .09em;
+}
+
+.action-dock__count {
+  color: #fff3d8;
+  font: 700 19px/1.3 var(--serif);
+  white-space: nowrap;
+}
+
+.action-dock__detail {
+  color: #bcc3dd;
+  font-size: 11px;
+}
+
+.action-dock .btn {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding-inline: 23px;
+  color: #263158;
+  font-size: 14px;
+  border-color: #f1d69f;
+  background: linear-gradient(135deg, #f9e5ba, #e9c98a);
+  box-shadow: 0 7px 18px rgba(8, 12, 28, .23);
+}
+
+.action-dock .btn:hover:not(:disabled) {
+  color: #1e294c !important;
+  border-color: #ffe5ad !important;
+  background: linear-gradient(135deg, #ffedc7, #f1d49a) !important;
+}
+
+.action-dock .btn:disabled {
+  opacity: .42;
+}
+
+.action-dock .btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Practice ---------- */
+
+.practice-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.practice-top__mid {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.practice-top__mid strong {
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+.practice-progress {
+  height: 5px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(150, 132, 104, .2);
+}
+
+.practice-progress__fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), #7f8bb8);
+  transition: width .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+.practice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 262px;
+  gap: 18px;
+  align-items: start;
+}
+
+.question-stage {
+  min-width: 0;
+}
+
+.question-card {
+  position: relative;
+  min-height: 492px;
+  padding: clamp(22px, 4vw, 46px);
+  overflow: hidden;
+  border: 1px solid rgba(183, 163, 131, .5);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(90deg, transparent 0, transparent 58px, rgba(170, 137, 86, .11) 59px, transparent 60px),
+    repeating-linear-gradient(0deg, transparent 0, transparent 39px, rgba(122, 103, 76, .055) 40px),
+    var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.question-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, var(--accent) 0%, #7f8bb8 58%, #d4b57e 100%);
+}
+
+.question-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.question-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.q-state {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.q-state::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b6aa97;
+}
+
+.q-state.is-correct {
+  color: var(--green);
+}
+
+.q-state.is-correct::before {
+  background: var(--green);
+}
+
+.q-state.is-wrong {
+  color: var(--red);
+}
+
+.q-state.is-wrong::before {
+  background: var(--red);
+}
+
+.q-state.is-skipped {
+  color: var(--amber);
+}
+
+.q-state.is-skipped::before {
+  background: var(--amber);
+}
+
+.q-stem {
+  margin: 23px 0 26px;
+  color: #25211c;
+  font: 700 clamp(21px, 2.4vw, 27px)/1.66 var(--serif);
+  letter-spacing: .015em;
+  text-wrap: pretty;
+}
+
+.q-stem::first-letter {
+  color: var(--accent);
+}
+
+.q-response {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 56px;
+  padding: 13px 16px;
+  color: var(--ink);
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 254, 250, .76);
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.option:hover:not(:disabled) {
+  border-color: #9da6cc;
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(48, 57, 102, .07);
+  transform: translateX(2px);
+}
+
+.option__letter {
+  display: grid;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  color: var(--accent-deep);
+  font: 700 13px/1 var(--mono);
+  border: 1px solid #c5c9df;
+  border-radius: 50%;
+  background: var(--accent-faint);
+  transition: color .16s ease, background .16s ease, border-color .16s ease;
+}
+
+.option__text {
+  padding-top: 2px;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.option.is-picked {
+  border-color: var(--accent);
+  background: var(--accent-faint);
+  box-shadow: 0 0 0 2px rgba(63, 79, 138, .09);
+}
+
+.option.is-picked .option__letter {
+  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.option.is-correct {
+  border-color: #69a28b !important;
+  background: var(--green-soft) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.option.is-correct .option__letter {
+  color: #fff;
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.option.is-wrong {
+  border-color: #c6887e !important;
+  background: var(--red-soft) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.option.is-wrong .option__letter {
+  color: #fff;
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.option.is-dimmed {
+  opacity: .58;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.fill-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.fill-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.fill-input {
+  width: 100%;
+  height: 54px;
+  padding: 0 18px;
+  color: var(--ink);
+  font: 500 18px/1.5 var(--serif);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 13px;
+  outline: none;
+  background: rgba(255, 254, 250, .86);
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.fill-input::placeholder {
+  color: #a79c8c;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.fill-input:focus {
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(63, 79, 138, .09);
+}
+
+.fill-input:disabled {
+  color: var(--ink);
+  opacity: 1;
+  background: var(--surface-soft);
+}
+
+.fill-input.is-correct {
+  border-color: var(--green);
+  background: #f5fbf7;
+}
+
+.fill-input.is-wrong {
+  border-color: var(--red);
+  background: #fff9f6;
+}
+
+.fill-hint {
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.feedback {
+  margin-top: 20px;
+  padding: 16px 19px 17px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 5px 14px 14px 5px;
+  background: #f9f7f2;
+  animation: feedback-in .24s ease both;
+}
+
+@keyframes feedback-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.feedback.is-correct {
+  border-color: #b9d9c9;
+  border-left-color: var(--green);
+  background: #f1f8f4;
+}
+
+.feedback.is-wrong {
+  border-color: #e7c6be;
+  border-left-color: var(--red);
+  background: #fdf4f1;
+}
+
+.feedback.is-revealed {
+  border-color: #e4d4b7;
+  border-left-color: var(--gold);
+  background: #fbf7ed;
+}
+
+.feedback__title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 6px;
+  color: var(--accent-deep);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.feedback.is-correct .feedback__title {
+  color: var(--green);
+}
+
+.feedback.is-wrong .feedback__title {
+  color: var(--red);
+}
+
+.feedback.is-revealed .feedback__title {
+  color: var(--amber);
+}
+
+.feedback__line {
+  margin: 4px 0 0;
+  color: #3a352e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.feedback__line strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.feedback__answer {
+  display: inline;
+  color: var(--accent-deep);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.feedback__note {
+  margin-top: 8px;
+  padding-top: 8px;
+  color: #6f542a;
+  font-size: 12px;
+  line-height: 1.75;
+  border-top: 1px dashed rgba(153, 115, 52, .26);
+}
+
+.q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(195, 178, 151, .5);
+}
+
+.q-actions .spacer {
+  flex: 1;
+}
+
+.q-actions .btn {
+  min-height: 40px;
+  padding-inline: 16px;
+  font-size: 12px;
+}
+
+.question-nav {
+  position: sticky;
+  top: 76px;
+  padding: 18px 17px;
+  border: 1px solid rgba(183, 163, 131, .46);
+  border-radius: 20px;
+  background: rgba(255, 253, 248, .82);
+  box-shadow: var(--shadow-sm);
+}
+
+.question-nav__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.question-nav__head strong {
+  font-family: var(--serif);
+  font-size: 15px;
+}
+
+.question-nav__head span {
+  color: var(--faint);
+  font-size: 10px;
+  letter-spacing: .05em;
+}
+
+.question-chips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  max-height: 294px;
+  padding: 2px 2px 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.q-chip {
+  display: grid;
+  min-width: 0;
+  height: 34px;
+  padding: 0 2px;
+  place-items: center;
+  color: var(--muted);
+  font: 600 10px/1 var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 254, 250, .9);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease, transform .15s ease;
+}
+
+.q-chip:hover {
+  color: var(--accent-deep);
+  border-color: #9ba5ca;
+  transform: translateY(-1px);
+}
+
+.q-chip.is-current {
+  color: #fff;
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+  box-shadow: 0 4px 10px rgba(39, 51, 95, .24);
+}
+
+.q-chip.is-correct {
+  color: var(--green);
+  border-color: #a9d1bc;
+  background: var(--green-soft);
+}
+
+.q-chip.is-wrong {
+  color: var(--red);
+  border-color: #e1b7ae;
+  background: var(--red-soft);
+}
+
+.q-chip.is-skipped {
+  color: var(--amber);
+  border-color: #e4cca2;
+  background: var(--amber-soft);
+}
+
+.q-chip.is-current.is-correct,
+.q-chip.is-current.is-wrong,
+.q-chip.is-current.is-skipped {
+  color: #fff;
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent);
+}
+
+.question-nav__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 11px;
+  margin-top: 14px;
+  padding-top: 12px;
+  color: var(--faint);
+  font-size: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.legend-dot {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.legend-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b9ad9a;
+}
+
+.legend-dot--correct::before {
+  background: var(--green);
+}
+
+.legend-dot--wrong::before {
+  background: var(--red);
+}
+
+.legend-dot--skipped::before {
+  background: var(--amber);
+}
+
+.question-nav__tip {
+  margin: 13px 0 0;
+  padding: 10px 11px;
+  color: #71664f;
+  font-size: 11px;
+  line-height: 1.7;
+  border-radius: 10px;
+  background: #f8f2e7;
+}
+
+.practice-empty {
+  max-width: 620px;
+  margin: 36px auto;
+  padding: 54px 30px;
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 253, 248, .7);
+}
+
+.practice-empty__mark {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 18px;
+  place-items: center;
+  color: var(--accent);
+  font: 700 29px/1 var(--serif);
+  border: 1px solid #b9c1df;
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+
+.practice-empty h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.practice-empty p {
+  margin: 0 auto 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Summary ---------- */
+
+.summary-card {
+  position: relative;
+  padding: clamp(26px, 4.2vw, 48px);
+  overflow: hidden;
+  border: 1px solid rgba(183, 163, 131, .5);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(220, 189, 131, .18), transparent 30%),
+    var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.summary-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, var(--accent) 0%, #7f8bb8 58%, #d4b57e 100%);
+}
+
+.summary-card__head {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-card h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.5vw, 40px);
+  line-height: 1.28;
+}
+
+.score-ring {
+  --pct: 0;
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  width: 118px;
+  height: 118px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--pct) * 1%), #e8e1d6 0);
+}
+
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.score-ring__inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.score-ring__num {
+  display: block;
+  color: var(--accent-deep);
+  font: 700 29px/1 var(--serif);
+}
+
+.score-ring__label {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.summary-stat {
+  padding: 15px 13px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+
+.summary-stat strong {
+  display: block;
+  color: var(--ink);
+  font: 700 26px/1.2 var(--serif);
+}
+
+.summary-stat span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.summary-stat--correct strong {
+  color: var(--green);
+}
+
+.summary-stat--wrong strong {
+  color: var(--red);
+}
+
+.summary-detail {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.summary-detail h3 {
+  margin: 0 0 9px;
+  font-family: var(--serif);
+  font-size: 16px;
+}
+
+.summary-list {
+  display: grid;
+  gap: 6px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.summary-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 11px;
+  color: var(--ink);
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf8;
+  cursor: pointer;
+}
+
+.summary-item:hover {
+  border-color: #98a3ca;
+  background: #fff;
+}
+
+.summary-item__stem {
+  overflow: hidden;
+  font: 500 12px/1.5 var(--serif);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary-item__your {
+  color: var(--red);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* ---------- Answers view ---------- */
+
+.answers-panel {
+  padding: clamp(20px, 3.3vw, 38px);
+}
+
+.answer-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 20px;
+  padding: 12px 15px;
+  color: #725629;
+  font-size: 12px;
+  line-height: 1.75;
+  border: 1px solid #e7d5b5;
+  border-radius: 12px;
+  background: var(--amber-soft);
+}
+
+.answer-note svg {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+}
+
+.answers-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.answer-item {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 254, 250, .8);
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+
+.answer-item[open] {
+  border-color: #aab1d0;
+  background: #fffefa;
+  box-shadow: 0 5px 17px rgba(45, 52, 92, .07);
+}
+
+.answer-item summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 9px;
+  align-items: center;
+  min-height: 54px;
+  padding: 10px 15px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 13px;
+}
+
+.answer-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.answer-item summary:hover {
+  background: rgba(240, 236, 226, .5);
+}
+
+.answer-item__answer {
+  color: var(--accent-deep);
+  font: 700 15px/1.4 var(--serif);
+  white-space: nowrap;
+}
+
+.answer-item__stem {
+  min-width: 0;
+  overflow: hidden;
+  color: #3a352d;
+  font: 500 13px/1.5 var(--serif);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.answer-item__chevron {
+  width: 15px;
+  height: 15px;
+  color: var(--faint);
+  transition: transform .2s ease;
+}
+
+.answer-item[open] .answer-item__chevron {
+  transform: rotate(180deg);
+}
+
+.answer-item__body {
+  padding: 0 17px 18px;
+}
+
+.answer-item__divider {
+  height: 1px;
+  margin-bottom: 15px;
+  background: var(--line);
+}
+
+.answer-item__fullstem {
+  margin: 0 0 12px;
+  color: #29251f;
+  font: 600 16px/1.75 var(--serif);
+}
+
+.answer-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 15px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.answer-options li {
+  color: #554e44;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.answer-options li.is-answer {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.answer-item__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.answer-item__key strong {
+  color: var(--accent-deep);
+  font-family: var(--serif);
+  font-size: 16px;
+}
+
+.answer-item__explain {
+  margin: 0;
+  padding: 11px 13px;
+  color: #3c372f;
+  font-size: 13px;
+  line-height: 1.85;
+  border-left: 3px solid #c9b797;
+  border-radius: 0 9px 9px 0;
+  background: #faf7ef;
+}
+
+.answer-item__explain strong {
+  color: var(--ink);
+}
+
+.answer-item__note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  color: #725629;
+  font-size: 12px;
+  line-height: 1.75;
+  border-radius: 9px;
+  background: var(--amber-soft);
+}
+
+/* ---------- Footer & toast ---------- */
+
+.site-footer {
+  padding: 26px 0 40px;
+  color: var(--faint);
+  font-size: 11px;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
+.site-footer strong {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.toast {
+  position: fixed;
+  right: 50%;
+  bottom: 96px;
+  z-index: 80;
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  color: #fff8ea;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 999px;
+  background: rgba(29, 36, 64, .95);
+  box-shadow: 0 13px 34px rgba(21, 26, 52, .28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(50%, 12px);
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.toast.is-show {
+  opacity: 1;
+  transform: translate(50%, 0);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 980px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 36px;
+  }
+
+  .reading-card {
+    padding: 30px 23px 26px;
+  }
+
+  .practice-layout {
+    grid-template-columns: minmax(0, 1fr) 230px;
+  }
+
+  .question-nav {
+    padding: 15px 13px;
+  }
+
+  .question-chips {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    padding-block: 50px 48px;
+  }
+
+  .reading-card {
+    display: none;
+  }
+
+  .hero__lead br {
+    display: none;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .question-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .question-nav {
+    position: static;
+    order: -1;
+    padding: 14px 14px 12px;
+    border-radius: 16px;
+  }
+
+  .question-nav__head {
+    margin-bottom: 9px;
+  }
+
+  .question-chips {
+    display: flex;
+    gap: 6px;
+    max-height: none;
+    padding: 2px 1px 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .q-chip {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 34px;
+  }
+
+  .question-nav__legend,
+  .question-nav__tip {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .hero__inner {
+    padding-block: 38px 36px;
+  }
+
+  .eyebrow {
+    margin-bottom: 13px;
+    font-size: 10px;
+    letter-spacing: .13em;
+  }
+
+  .hero h1 .title-book {
+    margin-bottom: 6px;
+    font-size: 18px;
+    letter-spacing: .1em;
+  }
+
+  .hero h1 .title-main {
+    font-size: clamp(38px, 11vw, 54px);
+  }
+
+  .hero__lead {
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hero__chips {
+    gap: 7px;
+    margin-top: 21px;
+  }
+
+  .hero__chips span {
+    min-height: 32px;
+    padding: 5px 10px;
+    font-size: 10px;
+  }
+
+  .hero__chips b {
+    font-size: 15px;
+  }
+
+  .tab {
+    min-height: 52px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+
+  .tab__num {
+    display: none;
+  }
+
+  .tab::after {
+    right: 12px;
+    left: 12px;
+  }
+
+  main {
+    padding-block: 17px 42px;
+  }
+
+  .panel {
+    border-radius: 22px;
+  }
+
+  .stats {
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .stat {
+    gap: 9px;
+    min-height: 71px;
+    padding: 11px 11px;
+    border-radius: 14px;
+  }
+
+  .stat__icon {
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+  }
+
+  .stat__icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .stat__label {
+    font-size: 10px;
+  }
+
+  .stat__value {
+    font-size: 20px;
+  }
+
+  .selection-panel,
+  .answers-panel {
+    padding: 19px 14px 18px;
+  }
+
+  .panel-head {
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .panel-head h2 {
+    font-size: 25px;
+  }
+
+  .mobile-break {
+    display: block;
+  }
+
+  .section-desc {
+    margin-top: 7px;
+    font-size: 12px;
+  }
+
+  .quick-actions {
+    justify-content: flex-start;
+  }
+
+  .search-row {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 17px;
+  }
+
+  .search-box {
+    flex-basis: auto;
+  }
+
+  .search-box input {
+    font-size: 16px;
+  }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .segmented button {
+    justify-content: center;
+    padding-inline: 7px;
+  }
+
+  .list-meta {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+
+  .q-pick {
+    gap: 10px;
+    padding: 12px 12px;
+  }
+
+  .q-pick__stem {
+    font-size: 13.5px;
+  }
+
+  .action-dock {
+    bottom: 10px;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 12px 13px 12px 17px;
+    border-radius: 18px;
+  }
+
+  .action-dock__info {
+    display: grid;
+    gap: 1px 10px;
+    grid-template-columns: auto auto;
+    align-items: baseline;
+  }
+
+  .action-dock__label {
+    grid-column: 1 / -1;
+  }
+
+  .action-dock__count {
+    font-size: 17px;
+  }
+
+  .action-dock__detail {
+    font-size: 10px;
+  }
+
+  .action-dock .btn {
+    flex: 1 1 100%;
+    min-height: 43px;
+  }
+
+  .practice-top {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .practice-top__mid {
+    display: none;
+  }
+
+  .practice-top .btn {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .practice-progress {
+    margin-bottom: 12px;
+  }
+
+  .question-card {
+    min-height: 0;
+    padding: 21px 15px 18px;
+    border-radius: 22px;
+    background:
+      repeating-linear-gradient(0deg, transparent 0, transparent 39px, rgba(122, 103, 76, .04) 40px),
+      var(--surface);
+  }
+
+  .question-card__head {
+    gap: 7px;
+  }
+
+  .pill {
+    min-height: 25px;
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+
+  .q-stem {
+    margin: 17px 0 20px;
+    font-size: 21px;
+    line-height: 1.58;
+  }
+
+  .q-response {
+    gap: 8px;
+  }
+
+  .option {
+    gap: 10px;
+    min-height: 52px;
+    padding: 11px 11px;
+    border-radius: 12px;
+  }
+
+  .option__letter {
+    width: 27px;
+    height: 27px;
+    font-size: 11px;
+  }
+
+  .option__text {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .fill-input {
+    height: 52px;
+    padding: 0 13px;
+    font-size: 16px;
+  }
+
+  .feedback {
+    padding: 13px 12px 14px;
+    font-size: 12px;
+  }
+
+  .feedback__title {
+    font-size: 13px;
+  }
+
+  .feedback__line {
+    font-size: 12px;
+  }
+
+  .feedback__answer {
+    font-size: 15px;
+  }
+
+  .q-actions {
+    gap: 6px;
+    margin-top: 18px;
+    padding-top: 14px;
+  }
+
+  .q-actions .spacer {
+    display: none;
+  }
+
+  .q-actions .btn {
+    flex: 1 1 auto;
+    min-height: 42px;
+    padding-inline: 12px;
+  }
+
+  #q-prev {
+    flex: 0 0 auto;
+  }
+
+  .summary-card {
+    padding: 25px 16px 20px;
+    border-radius: 22px;
+  }
+
+  .summary-card__head {
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .summary-card h2 {
+    font-size: 27px;
+  }
+
+  .score-ring {
+    width: 86px;
+    height: 86px;
+  }
+
+  .score-ring::before {
+    inset: 7px;
+  }
+
+  .score-ring__num {
+    font-size: 23px;
+  }
+
+  .summary-grid {
+    gap: 6px;
+    margin-top: 19px;
+  }
+
+  .summary-stat {
+    padding: 11px 5px;
+  }
+
+  .summary-stat strong {
+    font-size: 22px;
+  }
+
+  .summary-stat span {
+    font-size: 10px;
+  }
+
+  .summary-item {
+    gap: 6px;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .summary-item__your {
+    grid-column: 2;
+  }
+
+  .answer-item summary {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    gap: 6px;
+    padding: 9px 10px;
+  }
+
+  .answer-item__stem {
+    font-size: 12px;
+  }
+
+  .answer-item__answer {
+    font-size: 14px;
+  }
+
+  .answer-item__body {
+    padding: 0 11px 14px;
+  }
+
+  .answer-options {
+    grid-template-columns: 1fr;
+  }
+
+  .toast {
+    bottom: 152px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  body::before,
+  .hero,
+  .tabbar,
+  .practice-top,
+  .practice-progress,
+  .quick-actions,
+  .toast,
+  .site-footer {
+    display: none !important;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .panel {
+    border: 0;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .answer-item {
+    break-inside: avoid;
+  }
+
+  .answer-item__body {
+    display: block !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="hero">
+    <div class="hero__inner container">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__line"></span>学习通期末练习题 · 离线完整题库</p>
+        <h1>
+          <span class="title-book">中国现代文学作品选</span>
+          <span class="title-main">自由选题<em>练习本</em></span>
+        </h1>
+        <p class="hero__lead">把整卷 50 道题收进一本可以自由勾选的书里。<br>只选你需要的题，按自己的节奏练习、核对、记住。</p>
+        <div class="hero__chips" aria-label="题库概况">
+          <span><b>50</b> 道原题</span>
+          <span><b>30</b> 道单选</span>
+          <span><b>20</b> 道填空</span>
+          <span><b>100</b> 分满分</span>
+        </div>
+      </div>
+      <aside class="reading-card" aria-hidden="true">
+        <p class="reading-card__label">今 日 自 习</p>
+        <p class="reading-card__big">把一张卷子<br>拆成想读的<br>五十页。</p>
+        <p class="reading-card__small">逐字原题 · 自由组卷 · 离线可用</p>
+        <span class="seal">开卷有益</span>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="功能导航">
+    <div class="tabbar__inner container" role="tablist" aria-label="题库视图">
+      <button class="tab" type="button" role="tab" id="tab-library" aria-selected="true" aria-controls="view-library" data-view="library">
+        <span class="tab__num">01</span>题库选题<span class="tab__badge is-zero" id="tab-selected-badge" aria-label="已选题数">0</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-practice" aria-selected="false" aria-controls="view-practice" data-view="practice" tabindex="-1">
+        <span class="tab__num">02</span>开始练习
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-answers" aria-selected="false" aria-controls="view-answers" data-view="answers" tabindex="-1">
+        <span class="tab__num">03</span>答案速查
+      </button>
+    </div>
+  </nav>
+
+  <main id="main" class="container" tabindex="-1">
+    <!-- ================= 题库选题 ================= -->
+    <section class="view" id="view-library" role="tabpanel" aria-labelledby="tab-library">
+      <div class="stats" aria-label="学习概览">
+        <div class="stat">
+          <span class="stat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h6"/></svg>
+          </span>
+          <span><span class="stat__label">原题收录</span><span class="stat__value" id="stat-total">50<small>题</small></span></span>
+        </div>
+        <div class="stat">
+          <span class="stat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg>
+          </span>
+          <span><span class="stat__label">我的选题</span><span class="stat__value" id="stat-selected">0<small>题</small></span></span>
+        </div>
+        <div class="stat">
+          <span class="stat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v13H6.5A2.5 2.5 0 0 0 4 19.5zm0 0A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="m8 8 2 2 4-4"/></svg>
+          </span>
+          <span><span class="stat__label">累计作答</span><span class="stat__value" id="stat-answered">0<small>/ 50</small></span></span>
+        </div>
+        <div class="stat">
+          <span class="stat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="m16 16 4 4"/></svg>
+          </span>
+          <span><span class="stat__label">累计正确率</span><span class="stat__value" id="stat-accuracy">—</span></span>
+        </div>
+      </div>
+
+      <section class="panel selection-panel" aria-labelledby="library-title">
+        <div class="panel-head">
+          <div>
+            <p class="section-kicker">Question index</p>
+            <h2 id="library-title"><span class="nowrap">从 50 道题里，</span><br class="mobile-break"><span class="nowrap">勾出你的练习清单</span></h2>
+            <p class="section-desc">按题型筛选、按关键词搜索，或随机抽一组。已勾选的题目与答题记录都会自动保存在这台电脑的浏览器里。</p>
+          </div>
+          <div class="quick-actions" aria-label="快捷选题">
+            <button class="btn btn--small" type="button" id="pick-random-10">随机 10 题</button>
+            <button class="btn btn--small" type="button" id="pick-random-20">随机 20 题</button>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input type="search" id="search-input" placeholder="搜索题干、作者、作品或关键词…" aria-label="搜索题库" autocomplete="off" enterkeyhint="search">
+            <button class="search-clear" type="button" id="clear-search" aria-label="清除搜索词" hidden>×</button>
+          </div>
+          <div class="segmented" role="group" aria-label="按题型筛选">
+            <button type="button" data-filter="all" aria-pressed="true">全部 <span id="count-all">50</span></button>
+            <button type="button" data-filter="单选题" aria-pressed="false">单选 <span id="count-single">30</span></button>
+            <button type="button" data-filter="填空题" aria-pressed="false">填空 <span id="count-fill">20</span></button>
+          </div>
+        </div>
+
+        <div class="list-meta">
+          <span id="list-summary" aria-live="polite">显示 50 道题</span>
+          <div class="list-meta__actions">
+            <button class="mini-link" type="button" id="select-visible">全选当前</button>
+            <button class="mini-link" type="button" id="clear-selected">清空选题</button>
+          </div>
+        </div>
+
+        <div class="question-grid" id="question-grid" aria-label="题库列表"></div>
+        <div class="empty-state" id="library-empty" hidden>
+          <strong>没有找到匹配的题目</strong>
+          换一个关键词，或把题型筛选切回“全部”。
+        </div>
+      </section>
+
+      <div class="action-dock" id="action-dock">
+        <div class="action-dock__info">
+          <span class="action-dock__label">练习清单</span>
+          <strong class="action-dock__count" id="dock-count" aria-live="polite">已选 0 题，共 0 分</strong>
+          <span class="action-dock__detail" id="dock-detail">单选 0 道 · 填空 0 道</span>
+        </div>
+        <button class="btn" type="button" id="start-practice" disabled>
+          开始练习已选题目
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= 开始练习 ================= -->
+    <section class="view" id="view-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+      <div class="practice-top">
+        <button class="btn btn--ghost" type="button" id="back-to-library">← 返回选题</button>
+        <div class="practice-top__mid" id="practice-summary-line">还没有开始练习</div>
+        <button class="btn btn--small" type="button" id="finish-set" hidden>查看本组总结</button>
+      </div>
+      <div class="practice-progress" aria-hidden="true"><div class="practice-progress__fill" id="practice-progress-fill"></div></div>
+
+      <div class="practice-empty" id="practice-empty">
+        <div class="practice-empty__mark" aria-hidden="true">题</div>
+        <h2>选一份自己的练习清单</h2>
+        <p>回到题库勾选任意题目。单选、填空可以混选，也可以只挑还没掌握的题。</p>
+        <button class="btn btn--primary" type="button" id="empty-go-library">去选题</button>
+      </div>
+
+      <div class="practice-layout" id="practice-layout" hidden>
+        <div class="question-stage">
+          <article class="question-card" id="question-card" aria-live="polite">
+            <header class="question-card__head">
+              <div class="question-card__meta">
+                <span class="pill" id="q-type-pill">单选题</span>
+                <span class="pill pill--ghost" id="q-origin">原卷 · 单选第 1 题</span>
+              </div>
+              <span class="q-state" id="q-state">未作答</span>
+            </header>
+            <h2 class="q-stem" id="q-stem"></h2>
+            <div class="q-response" id="q-response"></div>
+            <div class="feedback" id="q-feedback" hidden aria-live="polite"></div>
+            <footer class="q-actions">
+              <button class="btn" type="button" id="q-prev">← 上一题</button>
+              <span class="spacer"></span>
+              <button class="text-btn" type="button" id="q-reveal">查看参考答案</button>
+              <button class="btn btn--danger-soft" type="button" id="q-retry" hidden>重做本题</button>
+              <button class="btn btn--primary" type="button" id="q-submit">提交答案</button>
+              <button class="btn btn--primary" type="button" id="q-next">下一题 →</button>
+            </footer>
+          </article>
+
+          <section class="summary-card" id="summary-card" aria-labelledby="summary-title" hidden>
+            <div class="summary-card__head">
+              <div>
+                <p class="section-kicker">Session review</p>
+                <h2 id="summary-title">这一组，答得怎么样？</h2>
+              </div>
+              <div class="score-ring" id="score-ring" aria-hidden="true">
+                <span class="score-ring__inner"><span class="score-ring__num" id="score-rate">—</span><span class="score-ring__label">已答正确率</span></span>
+              </div>
+            </div>
+            <div class="summary-grid">
+              <div class="summary-stat"><strong id="summary-total">0</strong><span>本组题量</span></div>
+              <div class="summary-stat"><strong id="summary-answered">0</strong><span>已作答</span></div>
+              <div class="summary-stat summary-stat--correct"><strong id="summary-correct">0</strong><span>答对</span></div>
+              <div class="summary-stat summary-stat--wrong"><strong id="summary-wrong">0</strong><span>答错 / 未答</span></div>
+            </div>
+            <div class="summary-detail" id="summary-detail" hidden>
+              <h3>需要再看一眼的题</h3>
+              <div class="summary-list" id="summary-list"></div>
+            </div>
+            <div class="summary-actions">
+              <button class="btn btn--primary" type="button" id="summary-library">返回选题继续练</button>
+              <button class="btn" type="button" id="summary-wrong-retry">只重做错题</button>
+              <button class="btn" type="button" id="summary-restart">重新开始本组</button>
+              <button class="btn btn--ghost" type="button" id="summary-answers">去答案速查</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="question-nav" aria-label="本组题号导航">
+          <div class="question-nav__head">
+            <strong>本组题号</strong>
+            <span id="nav-caption">0 / 0 已作答</span>
+          </div>
+          <div class="question-chips" id="question-chips"></div>
+          <div class="question-nav__legend" aria-hidden="true">
+            <span class="legend-dot legend-dot--correct">答对</span>
+            <span class="legend-dot legend-dot--wrong">答错</span>
+            <span class="legend-dot legend-dot--skipped">仅看答案</span>
+            <span class="legend-dot">未作答</span>
+          </div>
+          <p class="question-nav__tip">小提示：选择或填写后提交，就会立刻看到参考答案和解析。答题记录只保存在本机浏览器中。</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 答案速查 ================= -->
+    <section class="view" id="view-answers" role="tabpanel" aria-labelledby="tab-answers" hidden>
+      <section class="panel answers-panel" aria-labelledby="answers-title">
+        <div class="panel-head">
+          <div>
+            <p class="section-kicker">Answer notes</p>
+            <h2 id="answers-title">参考答案与逐题解析</h2>
+            <p class="section-desc">参考答案已逐题对照学习通结果页公布的标准答案核对，50 题全部一致。点击任意一题展开原题、答案与解析；解析为独立整理。</p>
+          </div>
+          <div class="quick-actions">
+            <button class="btn btn--small" type="button" id="toggle-all-answers">全部展开</button>
+            <button class="btn btn--small" type="button" id="print-answers">打印</button>
+          </div>
+        </div>
+        <div class="answer-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19.5h18.4z"/><path d="M12 9v5M12 17.2v.1"/></svg>
+          <div>核对提示：参考答案与平台标准答案 <strong>50/50 一致</strong>。<strong>单选第 16 题</strong>平台标准答案为 B，但 C、D 在文学史事实上也属废名的田园牧歌风格小说集，题干表述存在歧义；<strong>填空第 2 题</strong>平台标准答案写作“平民的文学”，练习同时接受常见写法“平民文学”。</div>
+        </div>
+        <div class="answers-list" id="answers-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>中国现代文学作品选练习题（开卷）· 自由选题练习本</strong></p>
+    <p>原题来自学习通桌面端“整卷预览”只读记录 · 50 题完整收录 · 无需联网 · 学习进度仅保存在本机</p>
+    <p>参考答案已对照学习通结果页标准答案核对 · 解析为独立整理</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <div style="margin:24px;padding:18px;border:1px solid #c7baa6;border-radius:12px;background:#fffdf8;color:#24211c;">这个离线练习本需要启用 JavaScript 才能选题和核对答案。也可以直接打开同目录下的 Word 题库或 Markdown 原卷记录。</div>
+  </noscript>
+
+  <script>
+window.__QUESTION_BANK__ = {"meta":{"title":"中国现代文学作品选练习题（开卷）","total":50,"score":100,"examWindow":"2026-12-24 09:11 至 2026-12-31 09:11","sections":[{"type":"单选题","count":30,"pointsEach":2,"pointsTotal":60},{"type":"填空题","count":20,"pointsEach":2,"pointsTotal":40}],"capturedFrom":"学习通桌面端 · 整卷预览 · 可访问性树只读提取","captureDate":"2026-12-24","answerNote":"参考答案已逐题对照学习通“考试详情”结果页公布的标准答案核对：50/50 题与平台标准答案一致。单选第16题平台标准答案为B，但题干表述确有歧义，解析中已注明；填空第2题平台标准答案写作“平民的文学”，练习同时接受常见写法“平民文学”。解析为独立整理。","captureNote":"题面、选项、题号、题型、分值与卷面显示的“70.”编号残留均按原卷保留；仅去除界面自动重复的题号和首尾多余空白。"},"questions":[{"id":"S01","type":"单选题","number":1,"points":2,"stem":"1917年1月，在《新青年》上发表《文学改良刍议》的是（ ）","options":[{"label":"A","text":"陈独秀"},{"label":"B","text":"胡适"},{"label":"C","text":"鲁迅"},{"label":"D","text":"周作人"}],"answer":"B","accepted":["B"],"explain":"1917年1月，胡适在《新青年》发表《文学改良刍议》，提出文学改良“八事”；陈独秀的《文学革命论》发表于同年2月。"},{"id":"S02","type":"单选题","number":2,"points":2,"stem":"1917年，陈独秀在《文学革命论》中提出的“三大主义”不包括（ ）","options":[{"label":"A","text":"推倒贵族文学，建设国民文学"},{"label":"B","text":"推倒古典文学，建设写实文学"},{"label":"C","text":"推倒通俗文学，建设精英文学"},{"label":"D","text":"推倒山林文学，建设社会文学"}],"answer":"C","accepted":["C"],"explain":"陈独秀所提“三大主义”是：推倒贵族文学、建设国民文学，推倒古典文学、建设写实文学，推倒山林文学、建设社会文学。C项把方向反转为“通俗文学→精英文学”，不属于“三大主义”。"},{"id":"S03","type":"单选题","number":3,"points":2,"stem":"1918年，周作人提出“人的文学”主张，将其理解为（ ）","options":[{"label":"A","text":"集体主义的文学"},{"label":"B","text":"国民文学"},{"label":"C","text":"平民文学"},{"label":"D","text":"个人主义的人间本位主义"}],"answer":"D","accepted":["D"],"explain":"周作人《人的文学》以人道主义为本，主张“个人主义的人间本位主义”；“平民文学”是他随后进一步提出的概念。"},{"id":"S04","type":"单选题","number":4,"points":2,"stem":"1915年9月，陈独秀在上海创办的杂志是（ ）","options":[{"label":"A","text":"《每周评论》"},{"label":"B","text":"《努力周报》"},{"label":"C","text":"《青年杂志》"},{"label":"D","text":"《新潮》"}],"answer":"C","accepted":["C"],"explain":"1915年9月，陈独秀在上海创办《青年杂志》，1916年改名《新青年》。"},{"id":"S05","type":"单选题","number":5,"points":2,"stem":"下列文章中，不属于《新青年》所刊发的是（ ）","options":[{"label":"A","text":"鲁迅《狂人日记》"},{"label":"B","text":"周作人《人的文学》"},{"label":"C","text":"林纾《致蔡鹤卿太史书》"},{"label":"D","text":"李大钊《庶民的胜利》"}],"answer":"C","accepted":["C"],"explain":"《致蔡鹤卿太史书》是林纾反对新文化运动的公开信；《狂人日记》《人的文学》《庶民的胜利》都曾在《新青年》发表。"},{"id":"S06","type":"单选题","number":6,"points":2,"stem":"1918年4月，胡适发表阐明文学革命宗旨的文章，提出建设（ ）","options":[{"label":"A","text":"“人的文学”"},{"label":"B","text":"“平民的文学”"},{"label":"C","text":"“写实文学”"},{"label":"D","text":"“国语的文学，文学的国语”"}],"answer":"D","accepted":["D"],"explain":"1918年4月，胡适发表《建设的文学革命论》，把文学革命宗旨概括为“国语的文学，文学的国语”。"},{"id":"S07","type":"单选题","number":7,"points":2,"stem":"中国新诗第一部个人专集是（ ）","options":[{"label":"A","text":"郭沫若《女神》"},{"label":"B","text":"胡适《尝试集》"},{"label":"C","text":"冰心《繁星》"},{"label":"D","text":"冯至《昨日之歌》"}],"answer":"B","accepted":["B"],"explain":"胡适《尝试集》1920年出版，是中国现代文学史上第一部个人白话新诗集。"},{"id":"S08","type":"单选题","number":8,"points":2,"stem":"中国现代文学史上第一篇白话小说是（ ）","options":[{"label":"A","text":"《药》"},{"label":"B","text":"《孔乙己》"},{"label":"C","text":"《狂人日记》"},{"label":"D","text":"《阿Q正传》"}],"answer":"C","accepted":["C"],"explain":"鲁迅1918年发表的《狂人日记》是中国现代文学史上第一篇白话小说，后收入《呐喊》。"},{"id":"S09","type":"单选题","number":9,"points":2,"stem":"文学研究会成立于（ ）","options":[{"label":"A","text":"1921年1月，北京"},{"label":"B","text":"1921年7月，东京"},{"label":"C","text":"1923年，北京"},{"label":"D","text":"1924年，上海"}],"answer":"A","accepted":["A"],"explain":"文学研究会1921年1月成立于北京，是五四新文学运动中第一个纯文学社团，主张“为人生而艺术”。"},{"id":"S10","type":"单选题","number":10,"points":2,"stem":"前期创造社的主要活动地点是（ ）","options":[{"label":"A","text":"北京"},{"label":"B","text":"日本东京"},{"label":"C","text":"广州"},{"label":"D","text":"上海"}],"answer":"B","accepted":["B"],"explain":"前期创造社由留日学生在日本东京成立并展开活动，1921年7月成立；后期转向无产阶级革命文学。"},{"id":"S11","type":"单选题","number":11,"points":2,"stem":"冰心在《超人》中塑造的主人公是（ ）","options":[{"label":"A","text":"露莎"},{"label":"B","text":"莲姑"},{"label":"C","text":"萧涧秋"},{"label":"D","text":"何彬"}],"answer":"D","accepted":["D"],"explain":"冰心《超人》的主人公是何彬；小说写他由冷漠孤僻走向感受“母爱”与人间温暖。露莎是《海滨故人》的人物，萧涧秋是柔石《二月》的人物。"},{"id":"S12","type":"单选题","number":12,"points":2,"stem":"庐隐《海滨故人》的主人公是（ ）","options":[{"label":"A","text":"小团圆媳妇"},{"label":"B","text":"曹七巧"},{"label":"C","text":"露莎"},{"label":"D","text":"白梨娘"}],"answer":"C","accepted":["C"],"explain":"庐隐《海滨故人》以女大学生露沙（原题选项写作“露莎”）等为主要人物，写五四知识女性对爱情、婚姻和人生出路的苦闷探索。"},{"id":"S13","type":"单选题","number":13,"points":2,"stem":"下列作品中，不属于郁达夫创作的是（ ）","options":[{"label":"A","text":"《沉沦》"},{"label":"B","text":"《春风沉醉的晚上》"},{"label":"C","text":"《薄奠》"},{"label":"D","text":"《菊英的出嫁》"}],"answer":"D","accepted":["D"],"explain":"《菊英的出嫁》的作者是王鲁彦（鲁彦），不是郁达夫；《沉沦》《春风沉醉的晚上》《薄奠》均为郁达夫作品。"},{"id":"S14","type":"单选题","number":14,"points":2,"stem":"王鲁彦《菊英的出嫁》所描写的民俗事象是（ ）","options":[{"label":"A","text":"冲喜"},{"label":"B","text":"冥婚"},{"label":"C","text":"典妻"},{"label":"D","text":"水葬"}],"answer":"B","accepted":["B"],"explain":"《菊英的出嫁》通过母亲为早逝的女儿菊英操办冥婚，写出乡土社会冥婚习俗的排场及其背后的精神麻木。"},{"id":"S15","type":"单选题","number":15,"points":2,"stem":"以下台静农的小说集是（ ）","options":[{"label":"A","text":"《柚子》"},{"label":"B","text":"《地之子》"},{"label":"C","text":"《竹林的故事》"},{"label":"D","text":"《怂恿》"}],"answer":"B","accepted":["B"],"explain":"《地之子》是台静农的短篇小说集，写故乡安徽农村的苦难与宗法压迫，是20年代乡土小说的代表。"},{"id":"S16","type":"单选题","number":16,"points":2,"stem":"废名以田园牧歌情调著称的小说集是（ ）","options":[{"label":"A","text":"《桥》"},{"label":"B","text":"《竹林的故事》"},{"label":"C","text":"《桃园》"},{"label":"D","text":"《枣》"}],"answer":"B","accepted":["B"],"explain":"学习通结果页公布的标准答案为B。废名1925年出版的《竹林的故事》以田园牧歌情调著称，是他第一部短篇小说集。注意：C《桃园》、D《枣》也同属其田园牧歌风格的小说集，因此原题题干表述并不严谨；A《桥》为长篇小说。本练习按平台公布的B判定。","ambiguous":true,"note":"题干存在歧义：B、C、D在文学史事实上均同属废名的田园牧歌风格小说集，其中《竹林的故事》通常最先被教材列举。学习通结果页公布的标准答案为B；考试按平台口径作答，建议向老师反馈题干表述问题。"},{"id":"S17","type":"单选题","number":17,"points":2,"stem":"现代文学史上第一部短篇小说集是（ ）","options":[{"label":"A","text":"鲁迅《呐喊》"},{"label":"B","text":"郁达夫《沉沦》"},{"label":"C","text":"叶绍钧《隔膜》"},{"label":"D","text":"冰心《超人》"}],"answer":"B","accepted":["B"],"explain":"郁达夫《沉沦》1921年由上海泰东图书局出版，是中国现代文学史上第一部短篇小说集；《呐喊》1923年出版，《隔膜》1922年出版。"},{"id":"S18","type":"单选题","number":18,"points":2,"stem":"叶绍钧的长篇小说代表作是（ ）","options":[{"label":"A","text":"《倪焕之》"},{"label":"B","text":"《潘先生在难中》"},{"label":"C","text":"《多收了三五斗》"},{"label":"D","text":"《这也是一个人》"}],"answer":"A","accepted":["A"],"explain":"《倪焕之》是叶绍钧的长篇小说代表作，被沈雁冰称为初期长篇小说的“扛鼎之作”。"},{"id":"S19","type":"单选题","number":19,"points":2,"stem":"鲁迅小说集《彷徨》中，主人公名为吕纬甫的是（ ）","options":[{"label":"A","text":"《孤独者》"},{"label":"B","text":"《在酒楼上》"},{"label":"C","text":"《伤逝》"},{"label":"D","text":"《肥皂》"}],"answer":"B","accepted":["B"],"explain":"吕纬甫是鲁迅《彷徨》中《在酒楼上》的主人公，曾是有理想的新青年，后来在现实挤压下走向敷衍和消沉。"},{"id":"S20","type":"单选题","number":20,"points":2,"stem":"下列诗人中，不属于“湖畔诗派”的是（ ）","options":[{"label":"A","text":"潘漠华"},{"label":"B","text":"冯至"},{"label":"C","text":"应修人"},{"label":"D","text":"冯雪峰"}],"answer":"B","accepted":["B"],"explain":"湖畔诗派的四位主要诗人是应修人、冯雪峰、潘漠华、汪静之；冯至是浅草社——沉钟社的代表诗人，不属于湖畔诗派。"},{"id":"S21","type":"单选题","number":21,"points":2,"stem":"早期象征诗派的代表诗人是（ ）","options":[{"label":"A","text":"李金发"},{"label":"B","text":"穆木天"},{"label":"C","text":"戴望舒"},{"label":"D","text":"卞之琳"}],"answer":"A","accepted":["A"],"explain":"李金发是早期象征诗派最有代表性的诗人，诗集有《微雨》《为幸福而歌》《食客与凶年》，被称为“诗怪”。"},{"id":"S22","type":"单选题","number":22,"points":2,"stem":"郭沫若第一部诗集《女神》出版于（ ）","options":[{"label":"A","text":"1919年"},{"label":"B","text":"1920年"},{"label":"C","text":"1921年"},{"label":"D","text":"1923年"}],"answer":"C","accepted":["C"],"explain":"郭沫若第一部诗集《女神》1921年由上海泰东图书局出版，是五四时期自由体新诗的里程碑。"},{"id":"S23","type":"单选题","number":23,"points":2,"stem":"丁西林1923年创作的第一部独幕喜剧是（ ）","options":[{"label":"A","text":"《压迫》"},{"label":"B","text":"《一只马蜂》"},{"label":"C","text":"《获虎之夜》"},{"label":"D","text":"《名优之死》"}],"answer":"B","accepted":["B"],"explain":"《一只马蜂》是丁西林1923年写成的第一部独幕喜剧，以轻松的误会和机智的对白表现新旧婚姻观念的碰撞。"},{"id":"S24","type":"单选题","number":24,"points":2,"stem":"被称作“中国新感觉派圣手”的作家是（ ）","options":[{"label":"A","text":"施蛰存"},{"label":"B","text":"刘呐鸥"},{"label":"C","text":"穆时英"},{"label":"D","text":"叶灵凤"}],"answer":"C","accepted":["C"],"explain":"穆时英以《南北极》《公墓》《上海的狐步舞》等写出上海都市的声色光影，被称为“中国新感觉派圣手”。"},{"id":"S25","type":"单选题","number":25,"points":2,"stem":"茅盾“农村三部曲”包括《春蚕》《秋收》和（ ）","options":[{"label":"A","text":"《残冬》"},{"label":"B","text":"《幻灭》"},{"label":"C","text":"《动摇》"},{"label":"D","text":"《子夜》"}],"answer":"A","accepted":["A"],"explain":"茅盾“农村三部曲”依次是《春蚕》《秋收》《残冬》；《幻灭》《动摇》属于《蚀》三部曲。"},{"id":"S26","type":"单选题","number":26,"points":2,"stem":"巴金“激流三部曲”中，第一部是（ ）","options":[{"label":"A","text":"《春》"},{"label":"B","text":"《秋》"},{"label":"C","text":"《家》"},{"label":"D","text":"《雾》"}],"answer":"C","accepted":["C"],"explain":"巴金“激流三部曲”依次是《家》《春》《秋》，第一部是《家》；《雾》《雨》《电》是“爱情三部曲”。"},{"id":"S27","type":"单选题","number":27,"points":2,"stem":"被胡风誉为“吹芦笛的诗人”的是（ ）","options":[{"label":"A","text":"田间"},{"label":"B","text":"艾青"},{"label":"C","text":"臧克家"},{"label":"D","text":"戴望舒"}],"answer":"B","accepted":["B"],"explain":"1936年胡风撰《吹芦笛的诗人》，评论艾青的诗集《大堰河》；艾青因此有“吹芦笛的诗人”之称。"},{"id":"S28","type":"单选题","number":28,"points":2,"stem":"曹禺1933年创作的四幕剧是（ ）","options":[{"label":"A","text":"《日出》"},{"label":"B","text":"《原野》"},{"label":"C","text":"《雷雨》"},{"label":"D","text":"《北京人》"}],"answer":"C","accepted":["C"],"explain":"曹禺1933年完成《雷雨》，1934年在《文学季刊》发表；《日出》作于1935年，《原野》作于1937年，《北京人》作于1940年。"},{"id":"S29","type":"单选题","number":29,"points":2,"stem":"张天翼1938年创作的讽刺小说代表作是（ ）","options":[{"label":"A","text":"《包氏父子》"},{"label":"B","text":"《华威先生》"},{"label":"C","text":"《淘金记》"},{"label":"D","text":"《在其香居茶馆里》"}],"answer":"B","accepted":["B"],"explain":"张天翼1938年发表《华威先生》，以夸张、讽刺写出抗战时期文化界官僚政客华威先生只尚空谈、抓权不干实事的嘴脸。"},{"id":"S30","type":"单选题","number":30,"points":2,"stem":"赵树理1943年发表的成名作是（ ）","options":[{"label":"A","text":"《李有才板话》"},{"label":"B","text":"《小二黑结婚》"},{"label":"C","text":"《邪不压正》"},{"label":"D","text":"《传家宝》"}],"answer":"B","accepted":["B"],"explain":"赵树理1943年发表《小二黑结婚》，因鲜明的大众化风格成名；《李有才板话》也作于1943年。"},{"id":"F01","type":"填空题","number":1,"points":2,"stem":"1915年9月，陈独秀在上海创办《________》，后改名《新青年》。","answer":"青年杂志","accepted":["青年杂志"],"explain":"1915年9月15日，陈独秀在上海创办《青年杂志》，1916年9月改名《新青年》。"},{"id":"F02","type":"填空题","number":2,"points":2,"stem":"1918年12月，周作人写作《________》，提出建设平民文学的主张。","answer":"平民的文学","accepted":["平民的文学","平民文学"],"explain":"学习通结果页公布的标准答案为“平民的文学”。1918年12月20日周作人写成此文（亦常题作《平民文学》），1919年1月发表于《每周评论》第5号，主张以普遍、真挚的文体写普通人的思想与事实。"},{"id":"F03","type":"填空题","number":3,"points":2,"stem":"冰心小诗集《繁星》和《________》分别于1923年1月和5月出版。","answer":"春水","accepted":["春水"],"explain":"冰心的小诗集《繁星》《春水》分别于1923年1月和5月出版，受泰戈尔《飞鸟集》影响，同属“小诗派”。"},{"id":"F04","type":"填空题","number":4,"points":2,"stem":"湖畔诗社的诗歌合集是《________》。","answer":"湖畔","accepted":["湖畔"],"explain":"湖畔诗社1922年成立于杭州，主要成员为应修人、冯雪峰、潘漠华、汪静之，出版诗歌合集《湖畔》。"},{"id":"F05","type":"填空题","number":5,"points":2,"stem":"70. _______被鲁迅誉为“中国最为杰出的抒情诗人”。","answer":"冯至","accepted":["冯至"],"explain":"冯至被鲁迅誉为“中国最为杰出的抒情诗人”，早期代表作有《我是一条小河》，1942年出版《十四行集》。"},{"id":"F06","type":"填空题","number":6,"points":2,"stem":"独幕剧《获虎之夜》（1922年）的作者是________。","answer":"田汉","accepted":["田汉"],"explain":"独幕剧《获虎之夜》创作于1922年，作者是田汉，写农村青年男女的爱情悲剧。"},{"id":"F07","type":"填空题","number":7,"points":2,"stem":"散文集《自己的园地》（1923年）和《雨天的书》（1925年）的作者是________。","answer":"周作人","accepted":["周作人"],"explain":"《自己的园地》（1923）、《雨天的书》（1925）是周作人的散文集，风格平和冲淡、闲适自如。"},{"id":"F08","type":"填空题","number":8,"points":2,"stem":"蒋光慈1927年出版的中篇小说《________》，是早期普罗文学的重要作品。","answer":"短裤党","accepted":["短裤党"],"explain":"《短裤党》是蒋光慈1927年出版的中篇小说，以上海工人武装起义为题材，是早期无产阶级革命文学的重要作品。"},{"id":"F09","type":"填空题","number":9,"points":2,"stem":"柔石1930年发表的短篇小说《________》，写的是典妻制度下的女性悲剧。","answer":"为奴隶的母亲","accepted":["为奴隶的母亲"],"explain":"柔石1930年发表的《为奴隶的母亲》写贫苦妇女春宝娘被丈夫典给地主家生子的悲剧，揭露黑暗的典妻制度。"},{"id":"F10","type":"填空题","number":10,"points":2,"stem":"1928年丁玲发表《________》，塑造了五四退潮后苦闷彷徨的女性形象。","answer":"莎菲女士的日记","accepted":["莎菲女士的日记"],"explain":"丁玲1928年发表《莎菲女士的日记》，以日记体写五四退潮后知识女性莎菲苦闷、矛盾又想掌握自己命运的内心世界。"},{"id":"F11","type":"填空题","number":11,"points":2,"stem":"作家老舍原名________，字舍予。","answer":"舒庆春","accepted":["舒庆春"],"explain":"老舍原名舒庆春，字舍予，满族，北京人，代表作有《骆驼祥子》《四世同堂》《茶馆》等。"},{"id":"F12","type":"填空题","number":12,"points":2,"stem":"戴望舒因1928年发表《________》一诗而获“雨巷诗人”称号。","answer":"雨巷","accepted":["雨巷"],"explain":"戴望舒因1928年发表象征抒情诗《雨巷》而获“雨巷诗人”之称，诗中的典型意象是“丁香一样的姑娘”。"},{"id":"F13","type":"填空题","number":13,"points":2,"stem":"夏衍1937年创作的三幕剧是《________》。","answer":"上海屋檐下","accepted":["上海屋檐下"],"explain":"夏衍1937年创作的三幕剧《上海屋檐下》以一座弄堂的五户人家展现抗战前夕上海小市民的生存境遇。"},{"id":"F14","type":"填空题","number":14,"points":2,"stem":"周朴园、繁漪是曹禺《________》的人物。","answer":"雷雨","accepted":["雷雨"],"explain":"周朴园、繁漪（通行写作“蘩漪”）是曹禺《雷雨》中的人物。"},{"id":"F15","type":"填空题","number":15,"points":2,"stem":"张爱玲《金锁记》的主人公是________。","answer":"曹七巧","accepted":["曹七巧"],"explain":"《金锁记》的主人公是曹七巧；她在金钱枷锁和不幸婚姻中被扭曲，又用同样的枷锁摧残子女。"},{"id":"F16","type":"填空题","number":16,"points":2,"stem":"钱钟书1947年出版的长篇小说《________》，主人公是方鸿渐。","answer":"围城","accepted":["围城"],"explain":"钱钟书长篇小说《围城》1947年出版，主人公方鸿渐；小说以讽刺笔法写抗战时期知识分子群像与人生困境。"},{"id":"F17","type":"填空题","number":17,"points":2,"stem":"冯至于1942年出版的诗集是《________》。","answer":"十四行集","accepted":["十四行集"],"explain":"冯至1942年出版诗集《十四行集》，共27首，以西方十四行诗格律写对生命、死亡与存在的沉静思索。"},{"id":"F18","type":"填空题","number":18,"points":2,"stem":"郭沫若抗战时期历史剧的代表作是《________》。","answer":"屈原","accepted":["屈原"],"explain":"《屈原》是郭沫若抗战时期历史剧的代表作，1942年完成并首演，借屈原的爱国斗争和悲剧命运寄托现实抗议。"},{"id":"F19","type":"填空题","number":19,"points":2,"stem":"《财主底儿女们》的作者是________。","answer":"路翎","accepted":["路翎"],"explain":"长篇小说《财主底儿女们》的作者是路翎，他是七月派的重要小说家，代表作还有《饥饿的郭素娥》。"},{"id":"F20","type":"填空题","number":20,"points":2,"stem":"《李有才板话》的作者是________。","answer":"赵树理","accepted":["赵树理"],"explain":"《李有才板话》的作者是赵树理，作品以通俗生动的农民语言写解放区农村减租减息和反对恶霸的斗争。"}]};
+  </script>
+  <script>
+(function () {
+  'use strict';
+
+  const BANK = window.__QUESTION_BANK__;
+  if (!BANK || !Array.isArray(BANK.questions)) return;
+
+  const QUESTIONS = BANK.questions;
+  const BY_ID = new Map(QUESTIONS.map(function (q) { return [q.id, q]; }));
+  const STORAGE_KEY = 'mcl-final-review-20261224-v1';
+  const TYPE_SHORT = { '单选题': '单选', '填空题': '填空' };
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function normalizeAnswer(value) {
+    return String(value == null ? '' : value)
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[\s\u3000]/g, '')
+      .replace(/[《》〈〉<>「」『』【】\[\]（）()〔〕“”"'‘’`，,。.、；;：:！!？?—–\-_~·]/g, '');
+  }
+
+  function isCorrect(q, response) {
+    if (response == null) return false;
+    if (q.type === '单选题') return q.accepted.includes(response);
+    const norm = normalizeAnswer(response);
+    return norm.length > 0 && q.accepted.some(function (a) { return normalizeAnswer(a) === norm; });
+  }
+
+  function loadSaved() {
+    let raw = null;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (err) { return { selected: [], results: {} }; }
+    if (!raw) return { selected: [], results: {} };
+    try {
+      const parsed = JSON.parse(raw);
+      const selected = Array.isArray(parsed.selected)
+        ? parsed.selected.filter(function (id) { return BY_ID.has(id); })
+        : [];
+      const results = {};
+      if (parsed.results && typeof parsed.results === 'object') {
+        Object.keys(parsed.results).forEach(function (id) {
+          const q = BY_ID.get(id);
+          const r = parsed.results[id];
+          if (!q || !r || typeof r !== 'object' || typeof r.response !== 'string') return;
+          if (q.type === '单选题' && !q.options.some(function (o) { return o.label === r.response; })) return;
+          results[id] = {
+            response: r.response,
+            correct: isCorrect(q, r.response),
+            at: typeof r.at === 'number' ? r.at : Date.now()
+          };
+        });
+      }
+      return { selected: Array.from(new Set(selected)), results: results };
+    } catch (err) {
+      return { selected: [], results: {} };
+    }
+  }
+
+  const saved = loadSaved();
+  const state = {
+    view: 'library',
+    filter: 'all',
+    search: '',
+    selected: new Set(saved.selected),
+    results: saved.results,
+    sessionIds: [],
+    index: 0,
+    pendingChoice: null,
+    revealedIds: new Set(),
+    showSummary: false
+  };
+
+  let toastTimer = null;
+
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 1,
+        selected: Array.from(state.selected),
+        results: state.results
+      }));
+    } catch (err) {
+      // Local file privacy modes may block storage; the app still works for this tab.
+    }
+  }
+
+  function toast(message) {
+    const el = $('toast');
+    el.textContent = message;
+    el.classList.add('is-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2200);
+  }
+
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function scrollToContentTop() {
+    const tabbar = document.querySelector('.tabbar');
+    const top = tabbar ? tabbar.offsetTop : 0;
+    window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  /* ------------------------------------------------------------------
+     Library: selection, search, filters, overview
+     ------------------------------------------------------------------ */
+
+  const grid = $('question-grid');
+
+  function statusFor(id) {
+    const r = state.results[id];
+    if (!r) return null;
+    return r.correct ? { cls: 'is-correct', text: '已答对' } : { cls: 'is-wrong', text: '已答错' };
+  }
+
+  function cardFor(id) {
+    return grid.querySelector('.q-pick[data-id="' + id + '"]');
+  }
+
+  function updateCardStatus(id) {
+    const card = cardFor(id);
+    if (!card) return;
+    const statusEl = card.querySelector('.q-pick__status');
+    const st = statusFor(id);
+    if (!statusEl) return;
+    if (!st) {
+      statusEl.hidden = true;
+      statusEl.className = 'q-pick__status';
+      statusEl.textContent = '';
+      return;
+    }
+    statusEl.hidden = false;
+    statusEl.className = 'q-pick__status ' + st.cls;
+    statusEl.textContent = st.text;
+  }
+
+  function renderQuestionGrid() {
+    const html = QUESTIONS.map(function (q) {
+      const fill = q.type === '填空题';
+      const st = statusFor(q.id);
+      const checked = state.selected.has(q.id);
+      return [
+        '<label class="q-pick', checked ? ' is-selected' : '', '" data-id="', q.id, '">',
+          '<input class="q-pick__check" type="checkbox" data-id="', q.id, '"',
+            checked ? ' checked' : '', ' aria-label="选择', esc(q.type), '第', q.number, '题">',
+          '<span class="q-pick__body">',
+            '<span class="q-pick__meta">',
+              '<span class="type-tag', fill ? ' type-tag--fill' : '', '">', esc(TYPE_SHORT[q.type]), '</span>',
+              '<span>', esc(q.type), ' · 第 ', q.number, ' 题</span>',
+              '<span class="q-pick__status', st ? ' ' + st.cls : '', '"', st ? '' : ' hidden', '>', st ? esc(st.text) : '', '</span>',
+            '</span>',
+            '<span class="q-pick__stem">', esc(q.stem), '</span>',
+          '</span>',
+        '</label>'
+      ].join('');
+    }).join('');
+    grid.innerHTML = html;
+  }
+
+  function setSelected(id, on) {
+    if (!BY_ID.has(id)) return;
+    const card = cardFor(id);
+    const input = card ? card.querySelector('.q-pick__check') : null;
+    if (on) state.selected.add(id); else state.selected.delete(id);
+    if (input) input.checked = !!on;
+    if (card) card.classList.toggle('is-selected', !!on);
+  }
+
+  function applyFilters() {
+    const term = state.search.trim().toLowerCase();
+    let visible = 0;
+    Array.from(grid.children).forEach(function (card) {
+      const q = BY_ID.get(card.dataset.id);
+      if (!q) return;
+      const typeOK = state.filter === 'all' || q.type === state.filter;
+      let textOK = true;
+      if (term) {
+        const hay = [q.id, q.type, String(q.number), q.stem]
+          .concat((q.options || []).map(function (o) { return o.text; }))
+          .join(' ')
+          .toLowerCase();
+        textOK = hay.includes(term);
+      }
+      const show = typeOK && textOK;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    $('library-empty').hidden = visible !== 0;
+    $('clear-search').hidden = state.search.length === 0;
+    $('list-summary').textContent = visible === QUESTIONS.length
+      ? '显示全部 ' + QUESTIONS.length + ' 道题'
+      : '找到 ' + visible + ' 道题 · 共 ' + QUESTIONS.length + ' 道';
+  }
+
+  function syncLibraryState() {
+    const selected = state.selected;
+    const ids = Object.keys(state.results);
+    const answered = ids.length;
+    const correct = ids.filter(function (id) { return state.results[id] && state.results[id].correct; }).length;
+    const rate = answered ? Math.round((correct / answered) * 100) : 0;
+
+    $('stat-total').innerHTML = QUESTIONS.length + '<small>题</small>';
+    $('stat-selected').innerHTML = selected.size + '<small>题</small>';
+    $('stat-answered').innerHTML = answered + '<small>/ ' + QUESTIONS.length + '</small>';
+    $('stat-accuracy').innerHTML = answered ? rate + '<small>%</small>' : '—';
+
+    const badge = $('tab-selected-badge');
+    badge.textContent = String(selected.size);
+    badge.classList.toggle('is-zero', selected.size === 0);
+
+    const singles = QUESTIONS.filter(function (q) { return selected.has(q.id) && q.type === '单选题'; }).length;
+    const fills = selected.size - singles;
+    $('dock-count').textContent = '已选 ' + selected.size + ' 题，共 ' + (selected.size * 2) + ' 分';
+    $('dock-detail').textContent = '单选 ' + singles + ' 道 · 填空 ' + fills + ' 道';
+    $('start-practice').disabled = selected.size === 0;
+    $('action-dock').classList.toggle('is-active', selected.size > 0);
+  }
+
+  function randomPick(n) {
+    const pool = QUESTIONS.slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    const picked = new Set(pool.slice(0, Math.min(n, pool.length)).map(function (q) { return q.id; }));
+    state.selected = picked;
+    state.filter = 'all';
+    state.search = '';
+    $('search-input').value = '';
+    document.querySelectorAll('.segmented button').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.dataset.filter === 'all' ? 'true' : 'false');
+    });
+    Array.from(grid.children).forEach(function (card) {
+      const id = card.dataset.id;
+      const on = picked.has(id);
+      const input = card.querySelector('.q-pick__check');
+      if (input) input.checked = on;
+      card.classList.toggle('is-selected', on);
+    });
+    applyFilters();
+    syncLibraryState();
+    persist();
+    toast('已随机抽取 ' + picked.size + ' 题，可继续手动调整');
+  }
+
+  function selectedIdsInExamOrder() {
+    return QUESTIONS.filter(function (q) { return state.selected.has(q.id); }).map(function (q) { return q.id; });
+  }
+
+  /* ------------------------------------------------------------------
+     Practice: session, render, grading, feedback
+     ------------------------------------------------------------------ */
+
+  function currentQuestion() {
+    return BY_ID.get(state.sessionIds[state.index]) || null;
+  }
+
+  function referenceText(q) {
+    if (q.type === '单选题') {
+      const o = q.options.find(function (opt) { return opt.label === q.answer; });
+      return q.answer + '．' + (o ? o.text : '');
+    }
+    return q.answer;
+  }
+
+  function sessionStats() {
+    const ids = state.sessionIds;
+    const answered = ids.filter(function (id) { return !!state.results[id]; }).length;
+    const correct = ids.filter(function (id) { return state.results[id] && state.results[id].correct; }).length;
+    return { total: ids.length, answered: answered, correct: correct };
+  }
+
+  function renderPractice() {
+    const hasSession = state.sessionIds.length > 0;
+    $('practice-empty').hidden = hasSession;
+    $('practice-layout').hidden = !hasSession;
+    $('finish-set').hidden = !hasSession || state.showSummary;
+    if (!hasSession) {
+      $('practice-summary-line').textContent = '还没有开始练习';
+      $('practice-progress-fill').style.width = '0%';
+      $('finish-set').hidden = true;
+      return;
+    }
+    const s = sessionStats();
+    $('practice-summary-line').innerHTML = '本组共 <strong>' + s.total + '</strong> 题 · 已作答 <strong>' + s.answered + '</strong> · 答对 <strong>' + s.correct + '</strong>';
+    $('practice-progress-fill').style.width = (s.total ? (s.answered / s.total) * 100 : 0) + '%';
+
+    if (state.showSummary) {
+      $('question-card').hidden = true;
+      $('summary-card').hidden = false;
+      renderSummary();
+    } else {
+      $('summary-card').hidden = true;
+      $('question-card').hidden = false;
+      renderQuestion();
+    }
+    renderChips();
+  }
+
+  function setOptionSelection(label) {
+    const response = $('q-response');
+    response.querySelectorAll('.option').forEach(function (btn) {
+      const on = btn.dataset.label === label;
+      btn.classList.toggle('is-picked', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function submitButtonState() {
+    const q = currentQuestion();
+    if (!q) return;
+    const res = state.results[q.id];
+    if (res || state.revealedIds.has(q.id)) return;
+    if (q.type === '单选题') {
+      $('q-submit').disabled = !state.pendingChoice;
+    } else {
+      const input = $('q-fill-input');
+      $('q-submit').disabled = !input || input.value.trim().length === 0;
+    }
+  }
+
+  function renderQuestion() {
+    const q = currentQuestion();
+    if (!q) return;
+    const result = state.results[q.id] || null;
+    const revealed = state.revealedIds.has(q.id);
+    const locked = !!result || revealed;
+
+    const typePill = $('q-type-pill');
+    typePill.textContent = q.type;
+    typePill.className = 'pill' + (q.type === '填空题' ? ' pill--fill' : '');
+    $('q-origin').textContent = '原卷 · ' + TYPE_SHORT[q.type] + '第 ' + q.number + ' 题';
+    $('q-stem').textContent = q.stem;
+
+    const stateEl = $('q-state');
+    if (result) {
+      stateEl.textContent = result.correct ? '已答对' : '已答错';
+      stateEl.className = 'q-state ' + (result.correct ? 'is-correct' : 'is-wrong');
+    } else if (revealed) {
+      stateEl.textContent = '已看答案 · 未计分';
+      stateEl.className = 'q-state is-skipped';
+    } else {
+      stateEl.textContent = '未作答';
+      stateEl.className = 'q-state';
+    }
+
+    const response = $('q-response');
+    if (q.type === '单选题') {
+      response.innerHTML = q.options.map(function (o) {
+        let cls = 'option';
+        let pressed = 'false';
+        if (locked) {
+          if (q.accepted.includes(o.label)) cls += ' is-correct';
+          if (result && result.response === o.label && !q.accepted.includes(o.label)) cls += ' is-wrong';
+          if (result && result.response !== o.label && !q.accepted.includes(o.label)) cls += ' is-dimmed';
+        } else if (state.pendingChoice === o.label) {
+          cls += ' is-picked';
+          pressed = 'true';
+        }
+        return [
+          '<button class="', cls, '" type="button" data-label="', o.label, '" aria-pressed="', pressed, '"', locked ? ' disabled' : '', '>',
+            '<span class="option__letter">', o.label, '</span>',
+            '<span class="option__text">', esc(o.text), '</span>',
+          '</button>'
+        ].join('');
+      }).join('');
+      if (!locked) {
+        response.querySelectorAll('.option').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.pendingChoice = btn.dataset.label;
+            setOptionSelection(state.pendingChoice);
+            submitButtonState();
+          });
+        });
+      }
+    } else {
+      const value = result ? result.response : '';
+      let inputCls = 'fill-input';
+      if (result) inputCls += result.correct ? ' is-correct' : ' is-wrong';
+      response.innerHTML = [
+        '<div class="fill-wrap">',
+          '<label class="fill-label" for="q-fill-input">在下面填写你的答案</label>',
+          '<input class="', inputCls, '" id="q-fill-input" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false"',
+            ' placeholder="输入书名、人名或作品名，不必加书名号"', locked ? ' disabled' : '', '>',
+          '<div class="fill-hint">只需填写空白处；书名号、空格和常见标点会被自动忽略。</div>',
+        '</div>'
+      ].join('');
+      const input = $('q-fill-input');
+      input.value = value;
+      if (!locked) {
+        input.addEventListener('input', submitButtonState);
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (!input.value.trim()) { toast('先填写你的答案，再提交'); return; }
+            submitCurrent();
+          }
+        });
+      }
+    }
+
+    const isLast = state.index === state.sessionIds.length - 1;
+    $('q-prev').disabled = state.index <= 0;
+    $('q-next').textContent = isLast ? '完成本组 →' : '下一题 →';
+    $('q-reveal').hidden = locked;
+    $('q-submit').hidden = locked;
+    $('q-retry').hidden = !locked;
+    submitButtonState();
+    renderFeedback(q, result, revealed);
+  }
+
+  function renderFeedback(q, result, revealed) {
+    const box = $('q-feedback');
+    if (!result && !revealed) {
+      box.hidden = true;
+      box.className = 'feedback';
+      box.innerHTML = '';
+      return;
+    }
+    box.hidden = false;
+    box.className = 'feedback';
+    const ref = referenceText(q);
+    let title = '';
+    let html = '';
+    if (result) {
+      if (result.correct) {
+        box.classList.add('is-correct');
+        title = q.ambiguous ? '回答正确 · 题干表述有争议，平台答案 B' : '回答正确';
+      } else {
+        box.classList.add('is-wrong');
+        title = '与参考答案不同，看看解析';
+      }
+      let your = esc(result.response);
+      if (q.type === '单选题') {
+        const chosen = q.options.find(function (o) { return o.label === result.response; });
+        your = esc(result.response + '．' + (chosen ? chosen.text : ''));
+      }
+      html += '<p class="feedback__line"><strong>你的答案：</strong>' + your + '</p>';
+      if (!result.correct) {
+        html += '<p class="feedback__line"><strong>参考答案：</strong><span class="feedback__answer">' + esc(ref) + '</span></p>';
+      }
+    } else {
+      box.classList.add('is-revealed');
+      title = '参考答案 · 仅查看，不计入答题成绩';
+      html += '<p class="feedback__line"><strong>参考答案：</strong><span class="feedback__answer">' + esc(ref) + '</span></p>';
+    }
+    html += '<p class="feedback__line"><strong>解析：</strong>' + esc(q.explain) + '</p>';
+    if (q.note) html += '<div class="feedback__note"><strong>提示：</strong>' + esc(q.note) + '</div>';
+    box.innerHTML = '<p class="feedback__title">' + esc(title) + '</p>' + html;
+  }
+
+  function renderChips() {
+    const wrap = $('question-chips');
+    const currentId = state.showSummary ? null : state.sessionIds[state.index];
+    wrap.innerHTML = state.sessionIds.map(function (id, i) {
+      const q = BY_ID.get(id);
+      const r = state.results[id];
+      let cls = 'q-chip';
+      let status = '未作答';
+      if (r) {
+        if (r.correct) { cls += ' is-correct'; status = '已答对'; }
+        else { cls += ' is-wrong'; status = '已答错'; }
+      } else if (state.revealedIds.has(id)) {
+        cls += ' is-skipped'; status = '仅看答案';
+      }
+      if (id === currentId) cls += ' is-current';
+      const label = q.type === '单选题' ? String(q.number) : '填' + q.number;
+      return '<button class="' + cls + '" type="button" data-goto="' + i + '" aria-label="' + esc(TYPE_SHORT[q.type] + '第' + q.number + '题，' + status) + '"' + (id === currentId ? ' aria-current="true"' : '') + '>' + esc(label) + '</button>';
+    }).join('');
+    wrap.querySelectorAll('.q-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () { goToIndex(Number(btn.dataset.goto)); });
+    });
+    const s = sessionStats();
+    $('nav-caption').textContent = s.answered + ' / ' + s.total + ' 已作答';
+  }
+
+  function goToIndex(i) {
+    if (!state.sessionIds.length) return;
+    state.index = Math.max(0, Math.min(state.sessionIds.length - 1, i));
+    state.pendingChoice = null;
+    state.showSummary = false;
+    renderPractice();
+    scrollToContentTop();
+  }
+
+  function startPractice() {
+    const ids = selectedIdsInExamOrder();
+    if (!ids.length) { toast('请先勾选至少一道题'); return; }
+    state.sessionIds = ids;
+    const firstUnanswered = ids.findIndex(function (id) { return !state.results[id]; });
+    state.index = firstUnanswered >= 0 ? firstUnanswered : 0;
+    state.pendingChoice = null;
+    state.showSummary = false;
+    switchView('practice');
+    const back = $('back-to-library');
+    if (back) back.focus({ preventScroll: true });
+  }
+
+  function submitCurrent() {
+    const q = currentQuestion();
+    if (!q) return;
+    if (state.results[q.id] || state.revealedIds.has(q.id)) return;
+    let response = '';
+    if (q.type === '单选题') {
+      if (!state.pendingChoice) { toast('先选择一个选项，再提交'); return; }
+      response = state.pendingChoice;
+    } else {
+      const input = $('q-fill-input');
+      response = input ? input.value.trim() : '';
+      if (!response) { toast('先填写你的答案，再提交'); return; }
+    }
+    state.results[q.id] = { response: response, correct: isCorrect(q, response), at: Date.now() };
+    state.revealedIds.delete(q.id);
+    persist();
+    updateCardStatus(q.id);
+    syncLibraryState();
+    renderPractice();
+  }
+
+  function retryCurrent() {
+    const q = currentQuestion();
+    if (!q) return;
+    delete state.results[q.id];
+    state.revealedIds.delete(q.id);
+    state.pendingChoice = null;
+    persist();
+    updateCardStatus(q.id);
+    syncLibraryState();
+    renderPractice();
+    toast('已清除本题作答记录，可以重新作答');
+  }
+
+  function revealCurrent() {
+    const q = currentQuestion();
+    if (!q || state.results[q.id]) return;
+    state.revealedIds.add(q.id);
+    state.pendingChoice = null;
+    renderPractice();
+  }
+
+  function finishSession() {
+    if (!state.sessionIds.length) return;
+    state.showSummary = true;
+    state.pendingChoice = null;
+    renderPractice();
+    scrollToContentTop();
+  }
+
+  function renderSummary() {
+    const ids = state.sessionIds;
+    const total = ids.length;
+    const answered = ids.filter(function (id) { return !!state.results[id]; });
+    const correct = answered.filter(function (id) { return state.results[id].correct; });
+    const wrong = answered.filter(function (id) { return !state.results[id].correct; });
+    const unattempted = ids.filter(function (id) { return !state.results[id]; });
+    const rate = answered.length ? Math.round((correct.length / answered.length) * 100) : 0;
+
+    $('summary-title').textContent = !answered.length
+      ? '这一组，还没有开始作答'
+      : (rate >= 85 ? '这一组，答得很稳。' : (rate >= 60 ? '这一组，再巩固一下。' : '这一组，值得再看一遍。'));
+    $('score-rate').textContent = answered.length ? rate + '%' : '—';
+    $('score-ring').style.setProperty('--pct', String(answered.length ? rate : 0));
+    $('summary-total').textContent = String(total);
+    $('summary-answered').textContent = String(answered.length);
+    $('summary-correct').textContent = String(correct.length);
+    $('summary-wrong').textContent = String(wrong.length + unattempted.length);
+
+    const review = ids.map(function (id, i) {
+      const r = state.results[id];
+      return (!r || !r.correct) ? { id: id, index: i, result: r } : null;
+    }).filter(Boolean);
+    $('summary-detail').hidden = review.length === 0;
+    const list = $('summary-list');
+    list.innerHTML = review.map(function (item) {
+      const q = BY_ID.get(item.id);
+      let your = '未作答';
+      if (item.result) {
+        your = q.type === '单选题' ? '错选 ' + item.result.response : '你填：' + item.result.response;
+      } else if (state.revealedIds.has(item.id)) {
+        your = '仅看了答案';
+      }
+      return [
+        '<button class="summary-item" type="button" data-goto-index="', item.index, '">',
+          '<span class="type-tag', q.type === '填空题' ? ' type-tag--fill' : '', '">', esc(TYPE_SHORT[q.type]), ' ', q.number, '</span>',
+          '<span class="summary-item__stem">', esc(q.stem), '</span>',
+          '<span class="summary-item__your">', esc(your), '</span>',
+        '</button>'
+      ].join('');
+    }).join('');
+    list.querySelectorAll('.summary-item').forEach(function (btn) {
+      btn.addEventListener('click', function () { goToIndex(Number(btn.dataset.gotoIndex)); });
+    });
+
+    $('summary-wrong-retry').hidden = wrong.length === 0;
+  }
+
+  function resetSessionResults(ids) {
+    ids.forEach(function (id) {
+      delete state.results[id];
+      state.revealedIds.delete(id);
+      updateCardStatus(id);
+    });
+    state.pendingChoice = null;
+    persist();
+    syncLibraryState();
+  }
+
+  function restartSession() {
+    resetSessionResults(state.sessionIds);
+    state.index = 0;
+    state.showSummary = false;
+    renderPractice();
+    scrollToContentTop();
+    toast('已清空本组答题记录，从头开始');
+  }
+
+  function retryWrongOnly() {
+    const wrongIds = state.sessionIds.filter(function (id) {
+      return state.results[id] && !state.results[id].correct;
+    });
+    if (!wrongIds.length) { toast('本组没有答错的题'); return; }
+    resetSessionResults(wrongIds);
+    state.sessionIds = wrongIds;
+    state.index = 0;
+    state.showSummary = false;
+    renderPractice();
+    scrollToContentTop();
+    toast('已进入错题重练：共 ' + wrongIds.length + ' 题');
+  }
+
+  /* ------------------------------------------------------------------
+     Answers view
+     ------------------------------------------------------------------ */
+
+  let answersRendered = false;
+
+  function renderAnswers() {
+    if (answersRendered) return;
+    const html = QUESTIONS.map(function (q) {
+      const single = q.type === '单选题';
+      const answerLabel = q.answer;
+      let opts = '';
+      if (single) {
+        opts = '<ul class="answer-options">' + q.options.map(function (o) {
+          return '<li' + (q.accepted.includes(o.label) ? ' class="is-answer"' : '') + '>' + esc(o.label) + '. ' + esc(o.text) + '</li>';
+        }).join('') + '</ul>';
+      }
+      const ref = referenceText(q);
+      return [
+        '<details class="answer-item" data-id="', q.id, '">',
+          '<summary>',
+            '<span class="type-tag', single ? '' : ' type-tag--fill', '">', esc(TYPE_SHORT[q.type]), ' ', q.number, '</span>',
+            '<span class="answer-item__stem">', esc(q.stem), '</span>',
+            '<span class="answer-item__answer">', esc(answerLabel), '</span>',
+            '<svg class="answer-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+          '</summary>',
+          '<div class="answer-item__body">',
+            '<div class="answer-item__divider"></div>',
+            '<p class="answer-item__fullstem">', esc(q.stem), '</p>',
+            opts,
+            '<p class="answer-item__key"><span>参考答案</span><strong>', esc(ref), '</strong>', q.ambiguous ? '<span>（首选；题目存在歧义）</span>' : '', '</p>',
+            '<p class="answer-item__explain"><strong>解析：</strong>', esc(q.explain), '</p>',
+            q.note ? '<p class="answer-item__note"><strong>提示：</strong>' + esc(q.note) + '</p>' : '',
+          '</div>',
+        '</details>'
+      ].join('');
+    }).join('');
+    $('answers-list').innerHTML = html;
+    answersRendered = true;
+    const all = Array.from($('answers-list').querySelectorAll('details'));
+    all.forEach(function (d) {
+      d.addEventListener('toggle', function () { syncAnswersToggleLabel(); });
+    });
+    syncAnswersToggleLabel();
+  }
+
+  function syncAnswersToggleLabel() {
+    const all = Array.from($('answers-list').querySelectorAll('details'));
+    if (!all.length) return;
+    const everyOpen = all.every(function (d) { return d.open; });
+    $('toggle-all-answers').textContent = everyOpen ? '全部收起' : '全部展开';
+  }
+
+  function toggleAllAnswers() {
+    const all = Array.from($('answers-list').querySelectorAll('details'));
+    if (!all.length) return;
+    const shouldOpen = !all.every(function (d) { return d.open; });
+    all.forEach(function (d) { d.open = shouldOpen; });
+    syncAnswersToggleLabel();
+  }
+
+  /* ------------------------------------------------------------------
+     Views and event wiring
+     ------------------------------------------------------------------ */
+
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+
+  function switchView(view, options) {
+    if (!['library', 'practice', 'answers'].includes(view)) view = 'library';
+    state.view = view;
+    $('toast').classList.remove('is-show');
+    document.querySelectorAll('.view').forEach(function (section) {
+      section.hidden = section.id !== 'view-' + view;
+    });
+    tabs.forEach(function (tab) {
+      const active = tab.dataset.view === view;
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.tabIndex = active ? 0 : -1;
+    });
+    if (view === 'library') {
+      applyFilters();
+      syncLibraryState();
+    } else if (view === 'practice') {
+      renderPractice();
+    } else if (view === 'answers') {
+      renderAnswers();
+    }
+    if (!options || options.scroll !== false) scrollToContentTop();
+  }
+
+  function bindEvents() {
+    grid.addEventListener('change', function (e) {
+      const input = e.target.closest('.q-pick__check');
+      if (!input) return;
+      setSelected(input.dataset.id, input.checked);
+      syncLibraryState();
+      persist();
+    });
+
+    $('search-input').addEventListener('input', function (e) {
+      state.search = e.target.value;
+      applyFilters();
+    });
+    $('clear-search').addEventListener('click', function () {
+      $('search-input').value = '';
+      state.search = '';
+      applyFilters();
+      $('search-input').focus();
+    });
+    document.querySelectorAll('.segmented button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll('.segmented button').forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+    });
+    $('select-visible').addEventListener('click', function () {
+      let added = 0;
+      Array.from(grid.children).forEach(function (card) {
+        if (card.hidden) return;
+        const id = card.dataset.id;
+        if (!state.selected.has(id)) added++;
+        setSelected(id, true);
+      });
+      syncLibraryState();
+      persist();
+      toast(added ? '已加入 ' + added + ' 题到练习清单' : '当前显示的题目都已经在清单里了');
+    });
+    $('clear-selected').addEventListener('click', function () {
+      if (state.selected.size === 0) { toast('练习清单已经是空的'); return; }
+      const ids = Array.from(state.selected);
+      ids.forEach(function (id) { setSelected(id, false); });
+      syncLibraryState();
+      persist();
+      toast('已清空练习清单，答题记录仍然保留');
+    });
+    $('pick-random-10').addEventListener('click', function () { randomPick(10); });
+    $('pick-random-20').addEventListener('click', function () { randomPick(20); });
+    $('start-practice').addEventListener('click', startPractice);
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { switchView(tab.dataset.view); });
+      tab.addEventListener('keydown', function (e) {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        let nextIndex = tabs.indexOf(tab);
+        if (e.key === 'ArrowRight') nextIndex = (nextIndex + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') nextIndex = (nextIndex - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') nextIndex = 0;
+        if (e.key === 'End') nextIndex = tabs.length - 1;
+        tabs[nextIndex].focus();
+        switchView(tabs[nextIndex].dataset.view);
+      });
+    });
+
+    $('back-to-library').addEventListener('click', function () { switchView('library'); });
+    $('empty-go-library').addEventListener('click', function () { switchView('library'); });
+    $('finish-set').addEventListener('click', finishSession);
+
+    $('q-prev').addEventListener('click', function () { goToIndex(state.index - 1); });
+    $('q-next').addEventListener('click', function () {
+      if (state.index >= state.sessionIds.length - 1) finishSession();
+      else goToIndex(state.index + 1);
+    });
+    $('q-submit').addEventListener('click', submitCurrent);
+    $('q-retry').addEventListener('click', retryCurrent);
+    $('q-reveal').addEventListener('click', revealCurrent);
+
+    $('summary-library').addEventListener('click', function () { switchView('library'); });
+    $('summary-restart').addEventListener('click', restartSession);
+    $('summary-wrong-retry').addEventListener('click', retryWrongOnly);
+    $('summary-answers').addEventListener('click', function () { switchView('answers'); });
+
+    $('toggle-all-answers').addEventListener('click', toggleAllAnswers);
+    $('print-answers').addEventListener('click', function () {
+      const all = $('answers-list').querySelectorAll('details');
+      all.forEach(function (d) { d.open = true; });
+      syncAnswersToggleLabel();
+      window.setTimeout(function () { window.print(); }, 60);
+    });
+
+    // Alt+Arrow jumps questions without hijacking typing in the fill input.
+    document.addEventListener('keydown', function (e) {
+      if (state.view !== 'practice' || state.showSummary || e.altKey === false) return;
+      const active = document.activeElement;
+      if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goToIndex(state.index - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goToIndex(state.index + 1); }
+      if (e.key === 'Enter' && active && active.id !== 'q-submit') { e.preventDefault(); finishSession(); }
+    });
+  }
+
+  renderQuestionGrid();
+  bindEvents();
+  syncLibraryState();
+  applyFilters();
+  switchView('library', { scroll: false });
+})();
+
+  </script>
+</body>
+</html>

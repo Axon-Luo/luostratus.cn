@@ -1,0 +1,1006 @@
+{
+  "meta": {
+    "title": "中国现代文学作品选练习题（开卷）",
+    "total": 50,
+    "score": 100,
+    "examWindow": "2026-12-24 09:11 至 2026-12-31 09:11",
+    "sections": [
+      {
+        "type": "单选题",
+        "count": 30,
+        "pointsEach": 2,
+        "pointsTotal": 60
+      },
+      {
+        "type": "填空题",
+        "count": 20,
+        "pointsEach": 2,
+        "pointsTotal": 40
+      }
+    ],
+    "capturedFrom": "学习通桌面端 · 整卷预览 · 可访问性树只读提取",
+    "captureDate": "2026-12-24"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "1917年1月，在《新青年》上发表《文学改良刍议》的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "陈独秀",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "胡适",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "鲁迅",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "周作人",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "1917年，陈独秀在《文学革命论》中提出的“三大主义”不包括（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "推倒贵族文学，建设国民文学",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "推倒古典文学，建设写实文学",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "推倒通俗文学，建设精英文学",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "推倒山林文学，建设社会文学",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "1918年，周作人提出“人的文学”主张，将其理解为（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "集体主义的文学",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "国民文学",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "平民文学",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "个人主义的人间本位主义",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "1915年9月，陈独秀在上海创办的杂志是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《每周评论》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《努力周报》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《青年杂志》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《新潮》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "下列文章中，不属于《新青年》所刊发的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "鲁迅《狂人日记》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "周作人《人的文学》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "林纾《致蔡鹤卿太史书》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "李大钊《庶民的胜利》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "1918年4月，胡适发表阐明文学革命宗旨的文章，提出建设（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "“人的文学”",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "“平民的文学”",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "“写实文学”",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "“国语的文学，文学的国语”",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "中国新诗第一部个人专集是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "郭沫若《女神》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "胡适《尝试集》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "冰心《繁星》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "冯至《昨日之歌》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "中国现代文学史上第一篇白话小说是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《药》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《孔乙己》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《狂人日记》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《阿Q正传》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "文学研究会成立于（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "1921年1月，北京",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "1921年7月，东京",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "1923年，北京",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "1924年，上海",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "前期创造社的主要活动地点是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "北京",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "日本东京",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "广州",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "上海",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "冰心在《超人》中塑造的主人公是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "露莎",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "莲姑",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "萧涧秋",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "何彬",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "庐隐《海滨故人》的主人公是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "小团圆媳妇",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "曹七巧",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "露莎",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "白梨娘",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "下列作品中，不属于郁达夫创作的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《沉沦》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《春风沉醉的晚上》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《薄奠》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《菊英的出嫁》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "王鲁彦《菊英的出嫁》所描写的民俗事象是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "冲喜",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "冥婚",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "典妻",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "水葬",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "以下台静农的小说集是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《柚子》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《地之子》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《竹林的故事》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《怂恿》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "废名以田园牧歌情调著称的小说集是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《桥》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《竹林的故事》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《桃园》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《枣》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "现代文学史上第一部短篇小说集是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "鲁迅《呐喊》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "郁达夫《沉沦》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "叶绍钧《隔膜》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "冰心《超人》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "叶绍钧的长篇小说代表作是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《倪焕之》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《潘先生在难中》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《多收了三五斗》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《这也是一个人》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "鲁迅小说集《彷徨》中，主人公名为吕纬甫的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《孤独者》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《在酒楼上》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《伤逝》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《肥皂》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "下列诗人中，不属于“湖畔诗派”的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "潘漠华",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "冯至",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "应修人",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "冯雪峰",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "早期象征诗派的代表诗人是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "李金发",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "穆木天",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "戴望舒",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "卞之琳",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "郭沫若第一部诗集《女神》出版于（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "1919年",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "1920年",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "1921年",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "1923年",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "丁西林1923年创作的第一部独幕喜剧是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《压迫》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《一只马蜂》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《获虎之夜》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《名优之死》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "被称作“中国新感觉派圣手”的作家是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "施蛰存",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "刘呐鸥",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "穆时英",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "叶灵凤",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "茅盾“农村三部曲”包括《春蚕》《秋收》和（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《残冬》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《幻灭》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《动摇》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《子夜》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "巴金“激流三部曲”中，第一部是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《春》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《秋》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《家》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《雾》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "被胡风誉为“吹芦笛的诗人”的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "田间",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "艾青",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "臧克家",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "戴望舒",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "曹禺1933年创作的四幕剧是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《日出》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《原野》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《雷雨》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《北京人》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "张天翼1938年创作的讽刺小说代表作是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《包氏父子》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《华威先生》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《淘金记》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《在其香居茶馆里》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "type": "单选题",
+      "section": "单选题",
+      "stem": "赵树理1943年发表的成名作是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《李有才板话》",
+          "selected": false
+        },
+        {
+          "label": "B",
+          "text": "《小二黑结婚》",
+          "selected": false
+        },
+        {
+          "label": "C",
+          "text": "《邪不压正》",
+          "selected": false
+        },
+        {
+          "label": "D",
+          "text": "《传家宝》",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "number": 1,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "1915年9月，陈独秀在上海创办《________》，后改名《新青年》。",
+      "options": []
+    },
+    {
+      "number": 2,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "1918年12月，周作人写作《________》，提出建设平民文学的主张。",
+      "options": []
+    },
+    {
+      "number": 3,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "冰心小诗集《繁星》和《________》分别于1923年1月和5月出版。",
+      "options": []
+    },
+    {
+      "number": 4,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "湖畔诗社的诗歌合集是《________》。",
+      "options": []
+    },
+    {
+      "number": 5,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "70. _______被鲁迅誉为“中国最为杰出的抒情诗人”。",
+      "options": []
+    },
+    {
+      "number": 6,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "独幕剧《获虎之夜》（1922年）的作者是________。",
+      "options": []
+    },
+    {
+      "number": 7,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "散文集《自己的园地》（1923年）和《雨天的书》（1925年）的作者是________。",
+      "options": []
+    },
+    {
+      "number": 8,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "蒋光慈1927年出版的中篇小说《________》，是早期普罗文学的重要作品。",
+      "options": []
+    },
+    {
+      "number": 9,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "柔石1930年发表的短篇小说《________》，写的是典妻制度下的女性悲剧。",
+      "options": []
+    },
+    {
+      "number": 10,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "1928年丁玲发表《________》，塑造了五四退潮后苦闷彷徨的女性形象。",
+      "options": []
+    },
+    {
+      "number": 11,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "作家老舍原名________，字舍予。",
+      "options": []
+    },
+    {
+      "number": 12,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "戴望舒因1928年发表《________》一诗而获“雨巷诗人”称号。",
+      "options": []
+    },
+    {
+      "number": 13,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "夏衍1937年创作的三幕剧是《________》。",
+      "options": []
+    },
+    {
+      "number": 14,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "周朴园、繁漪是曹禺《________》的人物。",
+      "options": []
+    },
+    {
+      "number": 15,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "张爱玲《金锁记》的主人公是________。",
+      "options": []
+    },
+    {
+      "number": 16,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "钱钟书1947年出版的长篇小说《________》，主人公是方鸿渐。",
+      "options": []
+    },
+    {
+      "number": 17,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "冯至于1942年出版的诗集是《________》。",
+      "options": []
+    },
+    {
+      "number": 18,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "郭沫若抗战时期历史剧的代表作是《________》。",
+      "options": []
+    },
+    {
+      "number": 19,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "《财主底儿女们》的作者是________。",
+      "options": []
+    },
+    {
+      "number": 20,
+      "type": "填空题",
+      "section": "填空题",
+      "stem": "《李有才板话》的作者是________。",
+      "options": []
+    }
+  ]
+}

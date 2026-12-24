@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#27335f">
+  <meta name="description" content="中国现代文学作品选练习题（开卷）50题离线题库：自由选题、自测、查看参考答案与解析。">
+  <title>中国现代文学作品选 · 自由选题练习本</title>
+  <style>
+/*__CSS__*/
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="hero">
+    <div class="hero__inner container">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__line"></span>学习通期末练习题 · 离线完整题库</p>
+        <h1>
+          <span class="title-book">中国现代文学作品选</span>
+          <span class="title-main">自由选题<em>练习本</em></span>
+        </h1>
+        <p class="hero__lead">把整卷 50 道题收进一本可以自由勾选的书里。<br>只选你需要的题，按自己的节奏练习、核对、记住。</p>
+        <div class="hero__chips" aria-label="题库概况">
+          <span><b>50</b> 道原题</span>
+          <span><b>30</b> 道单选</span>
+          <span><b>20</b> 道填空</span>
+          <span><b>100</b> 分满分</span>
+        </div>
+      </div>
+      <aside class="reading-card" aria-hidden="true">
+        <p class="reading-card__label">今 日 自 习</p>
+        <p class="reading-card__big">把一张卷子<br>拆成想读的<br>五十页。</p>
+        <p class="reading-card__small">逐字原题 · 自由组卷 · 离线可用</p>
+        <span class="seal">开卷有益</span>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="功能导航">
+    <div class="tabbar__inner container" role="tablist" aria-label="题库视图">
+      <button class="tab" type="button" role="tab" id="tab-library" aria-selected="true" aria-controls="view-library" data-view="library">
+        <span class="tab__num">01</span>题库选题<span class="tab__badge is-zero" id="tab-selected-badge" aria-label="已选题数">0</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-practice" aria-selected="false" aria-controls="view-practice" data-view="practice" tabindex="-1">
+        <span class="tab__num">02</span>开始练习
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-answers" aria-selected="false" aria-controls="view-answers" data-view="answers" tabindex="-1">
+        <span class="tab__num">03</span>答案速查
+      </button>
+    </div>
+  </nav>
+
+  <main id="main" class="container" tabindex="-1">
+    <!-- ================= 题库选题 ================= -->
+    <section class="view" id="view-library" role="tabpanel" aria-labelledby="tab-library">
+      <div class="stats" aria-label="学习概览">
+        <div class="stat">
+          <span class="stat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h6"/></svg>
+          </span>
+          <span><span class="stat__label">原题收录</span><span class="stat__value" id="stat-total">50<small>题</small></span></span>
+        </div>
+        <div class="stat">
+          <span class="stat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg>
+          </span>
+          <span><span class="stat__label">我的选题</span><span class="stat__value" id="stat-selected">0<small>题</small></span></span>
+        </div>
+        <div class="stat">
+          <span class="stat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v13H6.5A2.5 2.5 0 0 0 4 19.5zm0 0A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="m8 8 2 2 4-4"/></svg>
+          </span>
+          <span><span class="stat__label">累计作答</span><span class="stat__value" id="stat-answered">0<small>/ 50</small></span></span>
+        </div>
+        <div class="stat">
+          <span class="stat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="m16 16 4 4"/></svg>
+          </span>
+          <span><span class="stat__label">累计正确率</span><span class="stat__value" id="stat-accuracy">—</span></span>
+        </div>
+      </div>
+
+      <section class="panel selection-panel" aria-labelledby="library-title">
+        <div class="panel-head">
+          <div>
+            <p class="section-kicker">Question index</p>
+            <h2 id="library-title"><span class="nowrap">从 50 道题里，</span><br class="mobile-break"><span class="nowrap">勾出你的练习清单</span></h2>
+            <p class="section-desc">按题型筛选、按关键词搜索，或随机抽一组。已勾选的题目与答题记录都会自动保存在这台电脑的浏览器里。</p>
+          </div>
+          <div class="quick-actions" aria-label="快捷选题">
+            <button class="btn btn--small" type="button" id="pick-random-10">随机 10 题</button>
+            <button class="btn btn--small" type="button" id="pick-random-20">随机 20 题</button>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input type="search" id="search-input" placeholder="搜索题干、作者、作品或关键词…" aria-label="搜索题库" autocomplete="off" enterkeyhint="search">
+            <button class="search-clear" type="button" id="clear-search" aria-label="清除搜索词" hidden>×</button>
+          </div>
+          <div class="segmented" role="group" aria-label="按题型筛选">
+            <button type="button" data-filter="all" aria-pressed="true">全部 <span id="count-all">50</span></button>
+            <button type="button" data-filter="单选题" aria-pressed="false">单选 <span id="count-single">30</span></button>
+            <button type="button" data-filter="填空题" aria-pressed="false">填空 <span id="count-fill">20</span></button>
+          </div>
+        </div>
+
+        <div class="list-meta">
+          <span id="list-summary" aria-live="polite">显示 50 道题</span>
+          <div class="list-meta__actions">
+            <button class="mini-link" type="button" id="select-visible">全选当前</button>
+            <button class="mini-link" type="button" id="clear-selected">清空选题</button>
+          </div>
+        </div>
+
+        <div class="question-grid" id="question-grid" aria-label="题库列表"></div>
+        <div class="empty-state" id="library-empty" hidden>
+          <strong>没有找到匹配的题目</strong>
+          换一个关键词，或把题型筛选切回“全部”。
+        </div>
+      </section>
+
+      <div class="action-dock" id="action-dock">
+        <div class="action-dock__info">
+          <span class="action-dock__label">练习清单</span>
+          <strong class="action-dock__count" id="dock-count" aria-live="polite">已选 0 题，共 0 分</strong>
+          <span class="action-dock__detail" id="dock-detail">单选 0 道 · 填空 0 道</span>
+        </div>
+        <button class="btn" type="button" id="start-practice" disabled>
+          开始练习已选题目
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= 开始练习 ================= -->
+    <section class="view" id="view-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+      <div class="practice-top">
+        <button class="btn btn--ghost" type="button" id="back-to-library">← 返回选题</button>
+        <div class="practice-top__mid" id="practice-summary-line">还没有开始练习</div>
+        <button class="btn btn--small" type="button" id="finish-set" hidden>查看本组总结</button>
+      </div>
+      <div class="practice-progress" aria-hidden="true"><div class="practice-progress__fill" id="practice-progress-fill"></div></div>
+
+      <div class="practice-empty" id="practice-empty">
+        <div class="practice-empty__mark" aria-hidden="true">题</div>
+        <h2>选一份自己的练习清单</h2>
+        <p>回到题库勾选任意题目。单选、填空可以混选，也可以只挑还没掌握的题。</p>
+        <button class="btn btn--primary" type="button" id="empty-go-library">去选题</button>
+      </div>
+
+      <div class="practice-layout" id="practice-layout" hidden>
+        <div class="question-stage">
+          <article class="question-card" id="question-card" aria-live="polite">
+            <header class="question-card__head">
+              <div class="question-card__meta">
+                <span class="pill" id="q-type-pill">单选题</span>
+                <span class="pill pill--ghost" id="q-origin">原卷 · 单选第 1 题</span>
+              </div>
+              <span class="q-state" id="q-state">未作答</span>
+            </header>
+            <h2 class="q-stem" id="q-stem"></h2>
+            <div class="q-response" id="q-response"></div>
+            <div class="feedback" id="q-feedback" hidden aria-live="polite"></div>
+            <footer class="q-actions">
+              <button class="btn" type="button" id="q-prev">← 上一题</button>
+              <span class="spacer"></span>
+              <button class="text-btn" type="button" id="q-reveal">查看参考答案</button>
+              <button class="btn btn--danger-soft" type="button" id="q-retry" hidden>重做本题</button>
+              <button class="btn btn--primary" type="button" id="q-submit">提交答案</button>
+              <button class="btn btn--primary" type="button" id="q-next">下一题 →</button>
+            </footer>
+          </article>
+
+          <section class="summary-card" id="summary-card" aria-labelledby="summary-title" hidden>
+            <div class="summary-card__head">
+              <div>
+                <p class="section-kicker">Session review</p>
+                <h2 id="summary-title">这一组，答得怎么样？</h2>
+              </div>
+              <div class="score-ring" id="score-ring" aria-hidden="true">
+                <span class="score-ring__inner"><span class="score-ring__num" id="score-rate">—</span><span class="score-ring__label">已答正确率</span></span>
+              </div>
+            </div>
+            <div class="summary-grid">
+              <div class="summary-stat"><strong id="summary-total">0</strong><span>本组题量</span></div>
+              <div class="summary-stat"><strong id="summary-answered">0</strong><span>已作答</span></div>
+              <div class="summary-stat summary-stat--correct"><strong id="summary-correct">0</strong><span>答对</span></div>
+              <div class="summary-stat summary-stat--wrong"><strong id="summary-wrong">0</strong><span>答错 / 未答</span></div>
+            </div>
+            <div class="summary-detail" id="summary-detail" hidden>
+              <h3>需要再看一眼的题</h3>
+              <div class="summary-list" id="summary-list"></div>
+            </div>
+            <div class="summary-actions">
+              <button class="btn btn--primary" type="button" id="summary-library">返回选题继续练</button>
+              <button class="btn" type="button" id="summary-wrong-retry">只重做错题</button>
+              <button class="btn" type="button" id="summary-restart">重新开始本组</button>
+              <button class="btn btn--ghost" type="button" id="summary-answers">去答案速查</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="question-nav" aria-label="本组题号导航">
+          <div class="question-nav__head">
+            <strong>本组题号</strong>
+            <span id="nav-caption">0 / 0 已作答</span>
+          </div>
+          <div class="question-chips" id="question-chips"></div>
+          <div class="question-nav__legend" aria-hidden="true">
+            <span class="legend-dot legend-dot--correct">答对</span>
+            <span class="legend-dot legend-dot--wrong">答错</span>
+            <span class="legend-dot legend-dot--skipped">仅看答案</span>
+            <span class="legend-dot">未作答</span>
+          </div>
+          <p class="question-nav__tip">小提示：选择或填写后提交，就会立刻看到参考答案和解析。答题记录只保存在本机浏览器中。</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 答案速查 ================= -->
+    <section class="view" id="view-answers" role="tabpanel" aria-labelledby="tab-answers" hidden>
+      <section class="panel answers-panel" aria-labelledby="answers-title">
+        <div class="panel-head">
+          <div>
+            <p class="section-kicker">Answer notes</p>
+            <h2 id="answers-title">参考答案与逐题解析</h2>
+            <p class="section-desc">参考答案已逐题对照学习通结果页公布的标准答案核对，50 题全部一致。点击任意一题展开原题、答案与解析；解析为独立整理。</p>
+          </div>
+          <div class="quick-actions">
+            <button class="btn btn--small" type="button" id="toggle-all-answers">全部展开</button>
+            <button class="btn btn--small" type="button" id="print-answers">打印</button>
+          </div>
+        </div>
+        <div class="answer-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19.5h18.4z"/><path d="M12 9v5M12 17.2v.1"/></svg>
+          <div>核对提示：参考答案与平台标准答案 <strong>50/50 一致</strong>。<strong>单选第 16 题</strong>平台标准答案为 B，但 C、D 在文学史事实上也属废名的田园牧歌风格小说集，题干表述存在歧义；<strong>填空第 2 题</strong>平台标准答案写作“平民的文学”，练习同时接受常见写法“平民文学”。</div>
+        </div>
+        <div class="answers-list" id="answers-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>中国现代文学作品选练习题（开卷）· 自由选题练习本</strong></p>
+    <p>原题来自学习通桌面端“整卷预览”只读记录 · 50 题完整收录 · 无需联网 · 学习进度仅保存在本机</p>
+    <p>参考答案已对照学习通结果页标准答案核对 · 解析为独立整理</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <div style="margin:24px;padding:18px;border:1px solid #c7baa6;border-radius:12px;background:#fffdf8;color:#24211c;">这个离线练习本需要启用 JavaScript 才能选题和核对答案。也可以直接打开同目录下的 Word 题库或 Markdown 原卷记录。</div>
+  </noscript>
+
+  <script>
+window.__QUESTION_BANK__ = /*__DATA__*/;
+  </script>
+  <script>
+/*__JS__*/
+  </script>
+</body>
+</html>

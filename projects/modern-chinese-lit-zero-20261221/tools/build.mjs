@@ -14,6 +14,8 @@ const expandPath = path.join(src, 'expand.js');
 const expand = fs.existsSync(expandPath) ? fs.readFileSync(expandPath, 'utf8') : '';
 const uiPath = path.join(src, 'ui.js');
 const ui = fs.existsSync(uiPath) ? fs.readFileSync(uiPath, 'utf8') : '';
+const exercisePath = path.join(src, 'teacher-exercise.js');
+const exercise = fs.existsSync(exercisePath) ? fs.readFileSync(exercisePath, 'utf8') : '';
 const app = fs.readFileSync(path.join(src, 'app.js'), 'utf8');
 const fontPath = path.join(root, 'assets', 'JHSong-subset.ttf');
 
@@ -32,7 +34,7 @@ if (fs.existsSync(fontPath)) {
 }
 
 const safeCss = css.replace('/*__FONT_FACE__*/', () => fontFace);
-const safeData = (data + '\n' + expand + '\n' + ui).replace(/<\/script/gi, '<\\/script');
+const safeData = (data + '\n' + expand + '\n' + ui + '\n' + exercise).replace(/<\/script/gi, '<\\/script');
 const safeApp = app.replace(/<\/script/gi, '<\\/script');
 const iconPath = path.join(root, 'assets', 'apple-touch-icon.png');
 const appleIconTag = fs.existsSync(iconPath)

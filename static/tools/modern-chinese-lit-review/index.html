@@ -502,6 +502,26 @@ main { min-height: calc(100vh - 76px); outline: none; }
 .quiz-era-no { flex: 0 0 auto; color: var(--accent); font-family: var(--serif); font-size: 15px; font-weight: 700; }
 .quiz-era-name { flex: 1; font-family: var(--serif); font-size: 16.5px; font-weight: 700; line-height: 1.35; }
 .quiz-era-btn small { flex: 0 0 auto; color: var(--accent); font-size: 10.8px; font-weight: 700; white-space: nowrap; }
+.quiz-final-entry { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 19px; padding: 22px 25px; background: linear-gradient(135deg, #eaf0fb 0%, #f7f4ec 62%, #fbf7ee 100%); border: 1px solid rgba(63, 79, 138, 0.34); border-left: 5px solid var(--red); border-radius: 6px; box-shadow: 0 12px 30px rgba(58, 42, 24, 0.065); }
+.quiz-final-entry__body { flex: 1 1 440px; min-width: 0; }
+.quiz-final-entry .eyebrow { margin: 0 0 5px; color: var(--red); }
+.quiz-final-entry h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 23px; line-height: 1.4; font-weight: 700; }
+.quiz-final-entry p { margin: 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.8; }
+.quiz-final-entry p strong { color: var(--ink); }
+.quiz-final-entry__side { flex: 0 0 auto; display: flex; align-items: center; gap: 14px; }
+.quiz-final-entry__count { display: inline-flex; align-items: baseline; gap: 4px; color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+.quiz-final-entry__count b { font-family: var(--serif); font-size: 27px; line-height: 1; color: var(--red); }
+.teacher-fill { margin-top: 4px; }
+.teacher-fill > label { display: block; margin-bottom: 7px; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.teacher-fill__row { display: flex; align-items: stretch; gap: 9px; }
+.teacher-fill__input { flex: 1; min-width: 0; height: 44px; padding: 0 13px; border: 1px solid var(--line-strong); border-radius: 4px; background: #fbf9f2; color: var(--ink); font-size: 16px; }
+.teacher-fill__input:focus { outline: none; border-color: var(--red); background: #fffefb; box-shadow: 0 0 0 3px rgba(63, 79, 138, 0.13); }
+.teacher-fill__input.is-correct { border-color: #4b8b6a; background: #eef6f0; }
+.teacher-fill__input.is-wrong { border-color: #c45a42; background: #fbede7; }
+.teacher-fill__input:disabled { opacity: 1; color: var(--ink); }
+.teacher-fill__submit { flex: 0 0 auto; }
+.teacher-fill__hint { margin: 7px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+.teacher-note { margin-top: 2px !important; padding-top: 8px; border-top: 1px dashed var(--line); }
 .quiz-emblem {
   position: relative; z-index: 1; display: grid; place-items: center; justify-self: center; width: 190px; height: 190px; border-radius: 50%;
   background: #f2e5d6; border: 1px solid rgba(63, 79, 138, 0.27); color: var(--red);
@@ -560,6 +580,17 @@ main { min-height: calc(100vh - 76px); outline: none; }
 .wrong-item .wrong-label { color: var(--red-deep); font-weight: 700; }
 .wrong-item .right-label { color: var(--green); font-weight: 700; }
 .wrong-item button { margin-top: 8px; padding: 5px 0; border: 0; background: transparent; color: var(--red-deep); font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 720px) {
+  .quiz-final-entry { padding: 20px 19px; }
+  .quiz-final-entry__side { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 480px) {
+  .teacher-fill__row { flex-wrap: wrap; }
+  .teacher-fill__input { flex-basis: 100%; }
+  .teacher-fill__submit { width: 100%; }
+  .quiz-final-entry__side { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .quiz-final-entry__side .btn { width: 100%; }
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 1120px) {
@@ -769,7 +800,7 @@ main { min-height: calc(100vh - 76px); outline: none; }
 <style id="site-back-style">
 .site-back-strip{background:#f6f1e7;border-bottom:1px solid rgba(29,30,27,.14);padding:8px 28px;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.4}
 .site-back-strip a{display:inline-flex;align-items:center;gap:5px;color:#766b5c;text-decoration:none;font-size:12px;letter-spacing:.02em}
-.site-back-strip a:hover{color:#a63828}
+.site-back-strip a:hover{color:#4f4a8a}
 @media(max-width:600px){.site-back-strip{padding:7px 17px}}
 </style>
 </head>
@@ -2115,6 +2146,1179 @@ window.COURSE_UI = {
   }
 };
 
+/* 老师期末练习题独立题库（来源：final-review-20261224/src/questions.json） */
+window.TEACHER_EXERCISE = {
+  "meta": {
+    "title": "中国现代文学作品选练习题（开卷）",
+    "total": 50,
+    "score": 100,
+    "examWindow": "2026-12-24 09:11 至 2026-12-31 09:11",
+    "sections": [
+      {
+        "type": "单选题",
+        "count": 30,
+        "pointsEach": 2,
+        "pointsTotal": 60
+      },
+      {
+        "type": "填空题",
+        "count": 20,
+        "pointsEach": 2,
+        "pointsTotal": 40
+      }
+    ],
+    "capturedFrom": "学习通桌面端 · 整卷预览 · 可访问性树只读提取",
+    "captureDate": "2026-12-24",
+    "answerNote": "参考答案已逐题对照学习通“考试详情”结果页公布的标准答案核对：50/50 题与平台标准答案一致。单选第16题平台标准答案为B，但题干表述确有歧义，解析中已注明；填空第2题平台标准答案写作“平民的文学”，练习同时接受常见写法“平民文学”。解析为独立整理。",
+    "captureNote": "题面、选项、题号、题型、分值与卷面显示的“70.”编号残留均按原卷保留；仅去除界面自动重复的题号和首尾多余空白。"
+  },
+  "questions": [
+    {
+      "id": "S01",
+      "type": "单选题",
+      "number": 1,
+      "points": 2,
+      "stem": "1917年1月，在《新青年》上发表《文学改良刍议》的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "陈独秀"
+        },
+        {
+          "label": "B",
+          "text": "胡适"
+        },
+        {
+          "label": "C",
+          "text": "鲁迅"
+        },
+        {
+          "label": "D",
+          "text": "周作人"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "1917年1月，胡适在《新青年》发表《文学改良刍议》，提出文学改良“八事”；陈独秀的《文学革命论》发表于同年2月。"
+    },
+    {
+      "id": "S02",
+      "type": "单选题",
+      "number": 2,
+      "points": 2,
+      "stem": "1917年，陈独秀在《文学革命论》中提出的“三大主义”不包括（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "推倒贵族文学，建设国民文学"
+        },
+        {
+          "label": "B",
+          "text": "推倒古典文学，建设写实文学"
+        },
+        {
+          "label": "C",
+          "text": "推倒通俗文学，建设精英文学"
+        },
+        {
+          "label": "D",
+          "text": "推倒山林文学，建设社会文学"
+        }
+      ],
+      "answer": "C",
+      "accepted": [
+        "C"
+      ],
+      "explain": "陈独秀所提“三大主义”是：推倒贵族文学、建设国民文学，推倒古典文学、建设写实文学，推倒山林文学、建设社会文学。C项把方向反转为“通俗文学→精英文学”，不属于“三大主义”。"
+    },
+    {
+      "id": "S03",
+      "type": "单选题",
+      "number": 3,
+      "points": 2,
+      "stem": "1918年，周作人提出“人的文学”主张，将其理解为（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "集体主义的文学"
+        },
+        {
+          "label": "B",
+          "text": "国民文学"
+        },
+        {
+          "label": "C",
+          "text": "平民文学"
+        },
+        {
+          "label": "D",
+          "text": "个人主义的人间本位主义"
+        }
+      ],
+      "answer": "D",
+      "accepted": [
+        "D"
+      ],
+      "explain": "周作人《人的文学》以人道主义为本，主张“个人主义的人间本位主义”；“平民文学”是他随后进一步提出的概念。"
+    },
+    {
+      "id": "S04",
+      "type": "单选题",
+      "number": 4,
+      "points": 2,
+      "stem": "1915年9月，陈独秀在上海创办的杂志是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《每周评论》"
+        },
+        {
+          "label": "B",
+          "text": "《努力周报》"
+        },
+        {
+          "label": "C",
+          "text": "《青年杂志》"
+        },
+        {
+          "label": "D",
+          "text": "《新潮》"
+        }
+      ],
+      "answer": "C",
+      "accepted": [
+        "C"
+      ],
+      "explain": "1915年9月，陈独秀在上海创办《青年杂志》，1916年改名《新青年》。"
+    },
+    {
+      "id": "S05",
+      "type": "单选题",
+      "number": 5,
+      "points": 2,
+      "stem": "下列文章中，不属于《新青年》所刊发的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "鲁迅《狂人日记》"
+        },
+        {
+          "label": "B",
+          "text": "周作人《人的文学》"
+        },
+        {
+          "label": "C",
+          "text": "林纾《致蔡鹤卿太史书》"
+        },
+        {
+          "label": "D",
+          "text": "李大钊《庶民的胜利》"
+        }
+      ],
+      "answer": "C",
+      "accepted": [
+        "C"
+      ],
+      "explain": "《致蔡鹤卿太史书》是林纾反对新文化运动的公开信；《狂人日记》《人的文学》《庶民的胜利》都曾在《新青年》发表。"
+    },
+    {
+      "id": "S06",
+      "type": "单选题",
+      "number": 6,
+      "points": 2,
+      "stem": "1918年4月，胡适发表阐明文学革命宗旨的文章，提出建设（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "“人的文学”"
+        },
+        {
+          "label": "B",
+          "text": "“平民的文学”"
+        },
+        {
+          "label": "C",
+          "text": "“写实文学”"
+        },
+        {
+          "label": "D",
+          "text": "“国语的文学，文学的国语”"
+        }
+      ],
+      "answer": "D",
+      "accepted": [
+        "D"
+      ],
+      "explain": "1918年4月，胡适发表《建设的文学革命论》，把文学革命宗旨概括为“国语的文学，文学的国语”。"
+    },
+    {
+      "id": "S07",
+      "type": "单选题",
+      "number": 7,
+      "points": 2,
+      "stem": "中国新诗第一部个人专集是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "郭沫若《女神》"
+        },
+        {
+          "label": "B",
+          "text": "胡适《尝试集》"
+        },
+        {
+          "label": "C",
+          "text": "冰心《繁星》"
+        },
+        {
+          "label": "D",
+          "text": "冯至《昨日之歌》"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "胡适《尝试集》1920年出版，是中国现代文学史上第一部个人白话新诗集。"
+    },
+    {
+      "id": "S08",
+      "type": "单选题",
+      "number": 8,
+      "points": 2,
+      "stem": "中国现代文学史上第一篇白话小说是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《药》"
+        },
+        {
+          "label": "B",
+          "text": "《孔乙己》"
+        },
+        {
+          "label": "C",
+          "text": "《狂人日记》"
+        },
+        {
+          "label": "D",
+          "text": "《阿Q正传》"
+        }
+      ],
+      "answer": "C",
+      "accepted": [
+        "C"
+      ],
+      "explain": "鲁迅1918年发表的《狂人日记》是中国现代文学史上第一篇白话小说，后收入《呐喊》。"
+    },
+    {
+      "id": "S09",
+      "type": "单选题",
+      "number": 9,
+      "points": 2,
+      "stem": "文学研究会成立于（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "1921年1月，北京"
+        },
+        {
+          "label": "B",
+          "text": "1921年7月，东京"
+        },
+        {
+          "label": "C",
+          "text": "1923年，北京"
+        },
+        {
+          "label": "D",
+          "text": "1924年，上海"
+        }
+      ],
+      "answer": "A",
+      "accepted": [
+        "A"
+      ],
+      "explain": "文学研究会1921年1月成立于北京，是五四新文学运动中第一个纯文学社团，主张“为人生而艺术”。"
+    },
+    {
+      "id": "S10",
+      "type": "单选题",
+      "number": 10,
+      "points": 2,
+      "stem": "前期创造社的主要活动地点是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "北京"
+        },
+        {
+          "label": "B",
+          "text": "日本东京"
+        },
+        {
+          "label": "C",
+          "text": "广州"
+        },
+        {
+          "label": "D",
+          "text": "上海"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "前期创造社由留日学生在日本东京成立并展开活动，1921年7月成立；后期转向无产阶级革命文学。"
+    },
+    {
+      "id": "S11",
+      "type": "单选题",
+      "number": 11,
+      "points": 2,
+      "stem": "冰心在《超人》中塑造的主人公是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "露莎"
+        },
+        {
+          "label": "B",
+          "text": "莲姑"
+        },
+        {
+          "label": "C",
+          "text": "萧涧秋"
+        },
+        {
+          "label": "D",
+          "text": "何彬"
+        }
+      ],
+      "answer": "D",
+      "accepted": [
+        "D"
+      ],
+      "explain": "冰心《超人》的主人公是何彬；小说写他由冷漠孤僻走向感受“母爱”与人间温暖。露莎是《海滨故人》的人物，萧涧秋是柔石《二月》的人物。"
+    },
+    {
+      "id": "S12",
+      "type": "单选题",
+      "number": 12,
+      "points": 2,
+      "stem": "庐隐《海滨故人》的主人公是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "小团圆媳妇"
+        },
+        {
+          "label": "B",
+          "text": "曹七巧"
+        },
+        {
+          "label": "C",
+          "text": "露莎"
+        },
+        {
+          "label": "D",
+          "text": "白梨娘"
+        }
+      ],
+      "answer": "C",
+      "accepted": [
+        "C"
+      ],
+      "explain": "庐隐《海滨故人》以女大学生露沙（原题选项写作“露莎”）等为主要人物，写五四知识女性对爱情、婚姻和人生出路的苦闷探索。"
+    },
+    {
+      "id": "S13",
+      "type": "单选题",
+      "number": 13,
+      "points": 2,
+      "stem": "下列作品中，不属于郁达夫创作的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《沉沦》"
+        },
+        {
+          "label": "B",
+          "text": "《春风沉醉的晚上》"
+        },
+        {
+          "label": "C",
+          "text": "《薄奠》"
+        },
+        {
+          "label": "D",
+          "text": "《菊英的出嫁》"
+        }
+      ],
+      "answer": "D",
+      "accepted": [
+        "D"
+      ],
+      "explain": "《菊英的出嫁》的作者是王鲁彦（鲁彦），不是郁达夫；《沉沦》《春风沉醉的晚上》《薄奠》均为郁达夫作品。"
+    },
+    {
+      "id": "S14",
+      "type": "单选题",
+      "number": 14,
+      "points": 2,
+      "stem": "王鲁彦《菊英的出嫁》所描写的民俗事象是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "冲喜"
+        },
+        {
+          "label": "B",
+          "text": "冥婚"
+        },
+        {
+          "label": "C",
+          "text": "典妻"
+        },
+        {
+          "label": "D",
+          "text": "水葬"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "《菊英的出嫁》通过母亲为早逝的女儿菊英操办冥婚，写出乡土社会冥婚习俗的排场及其背后的精神麻木。"
+    },
+    {
+      "id": "S15",
+      "type": "单选题",
+      "number": 15,
+      "points": 2,
+      "stem": "以下台静农的小说集是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《柚子》"
+        },
+        {
+          "label": "B",
+          "text": "《地之子》"
+        },
+        {
+          "label": "C",
+          "text": "《竹林的故事》"
+        },
+        {
+          "label": "D",
+          "text": "《怂恿》"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "《地之子》是台静农的短篇小说集，写故乡安徽农村的苦难与宗法压迫，是20年代乡土小说的代表。"
+    },
+    {
+      "id": "S16",
+      "type": "单选题",
+      "number": 16,
+      "points": 2,
+      "stem": "废名以田园牧歌情调著称的小说集是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《桥》"
+        },
+        {
+          "label": "B",
+          "text": "《竹林的故事》"
+        },
+        {
+          "label": "C",
+          "text": "《桃园》"
+        },
+        {
+          "label": "D",
+          "text": "《枣》"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "学习通结果页公布的标准答案为B。废名1925年出版的《竹林的故事》以田园牧歌情调著称，是他第一部短篇小说集。注意：C《桃园》、D《枣》也同属其田园牧歌风格的小说集，因此原题题干表述并不严谨；A《桥》为长篇小说。本练习按平台公布的B判定。",
+      "ambiguous": true,
+      "note": "题干存在歧义：B、C、D在文学史事实上均同属废名的田园牧歌风格小说集，其中《竹林的故事》通常最先被教材列举。学习通结果页公布的标准答案为B；考试按平台口径作答，建议向老师反馈题干表述问题。"
+    },
+    {
+      "id": "S17",
+      "type": "单选题",
+      "number": 17,
+      "points": 2,
+      "stem": "现代文学史上第一部短篇小说集是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "鲁迅《呐喊》"
+        },
+        {
+          "label": "B",
+          "text": "郁达夫《沉沦》"
+        },
+        {
+          "label": "C",
+          "text": "叶绍钧《隔膜》"
+        },
+        {
+          "label": "D",
+          "text": "冰心《超人》"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "郁达夫《沉沦》1921年由上海泰东图书局出版，是中国现代文学史上第一部短篇小说集；《呐喊》1923年出版，《隔膜》1922年出版。"
+    },
+    {
+      "id": "S18",
+      "type": "单选题",
+      "number": 18,
+      "points": 2,
+      "stem": "叶绍钧的长篇小说代表作是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《倪焕之》"
+        },
+        {
+          "label": "B",
+          "text": "《潘先生在难中》"
+        },
+        {
+          "label": "C",
+          "text": "《多收了三五斗》"
+        },
+        {
+          "label": "D",
+          "text": "《这也是一个人》"
+        }
+      ],
+      "answer": "A",
+      "accepted": [
+        "A"
+      ],
+      "explain": "《倪焕之》是叶绍钧的长篇小说代表作，被沈雁冰称为初期长篇小说的“扛鼎之作”。"
+    },
+    {
+      "id": "S19",
+      "type": "单选题",
+      "number": 19,
+      "points": 2,
+      "stem": "鲁迅小说集《彷徨》中，主人公名为吕纬甫的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《孤独者》"
+        },
+        {
+          "label": "B",
+          "text": "《在酒楼上》"
+        },
+        {
+          "label": "C",
+          "text": "《伤逝》"
+        },
+        {
+          "label": "D",
+          "text": "《肥皂》"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "吕纬甫是鲁迅《彷徨》中《在酒楼上》的主人公，曾是有理想的新青年，后来在现实挤压下走向敷衍和消沉。"
+    },
+    {
+      "id": "S20",
+      "type": "单选题",
+      "number": 20,
+      "points": 2,
+      "stem": "下列诗人中，不属于“湖畔诗派”的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "潘漠华"
+        },
+        {
+          "label": "B",
+          "text": "冯至"
+        },
+        {
+          "label": "C",
+          "text": "应修人"
+        },
+        {
+          "label": "D",
+          "text": "冯雪峰"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "湖畔诗派的四位主要诗人是应修人、冯雪峰、潘漠华、汪静之；冯至是浅草社——沉钟社的代表诗人，不属于湖畔诗派。"
+    },
+    {
+      "id": "S21",
+      "type": "单选题",
+      "number": 21,
+      "points": 2,
+      "stem": "早期象征诗派的代表诗人是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "李金发"
+        },
+        {
+          "label": "B",
+          "text": "穆木天"
+        },
+        {
+          "label": "C",
+          "text": "戴望舒"
+        },
+        {
+          "label": "D",
+          "text": "卞之琳"
+        }
+      ],
+      "answer": "A",
+      "accepted": [
+        "A"
+      ],
+      "explain": "李金发是早期象征诗派最有代表性的诗人，诗集有《微雨》《为幸福而歌》《食客与凶年》，被称为“诗怪”。"
+    },
+    {
+      "id": "S22",
+      "type": "单选题",
+      "number": 22,
+      "points": 2,
+      "stem": "郭沫若第一部诗集《女神》出版于（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "1919年"
+        },
+        {
+          "label": "B",
+          "text": "1920年"
+        },
+        {
+          "label": "C",
+          "text": "1921年"
+        },
+        {
+          "label": "D",
+          "text": "1923年"
+        }
+      ],
+      "answer": "C",
+      "accepted": [
+        "C"
+      ],
+      "explain": "郭沫若第一部诗集《女神》1921年由上海泰东图书局出版，是五四时期自由体新诗的里程碑。"
+    },
+    {
+      "id": "S23",
+      "type": "单选题",
+      "number": 23,
+      "points": 2,
+      "stem": "丁西林1923年创作的第一部独幕喜剧是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《压迫》"
+        },
+        {
+          "label": "B",
+          "text": "《一只马蜂》"
+        },
+        {
+          "label": "C",
+          "text": "《获虎之夜》"
+        },
+        {
+          "label": "D",
+          "text": "《名优之死》"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "《一只马蜂》是丁西林1923年写成的第一部独幕喜剧，以轻松的误会和机智的对白表现新旧婚姻观念的碰撞。"
+    },
+    {
+      "id": "S24",
+      "type": "单选题",
+      "number": 24,
+      "points": 2,
+      "stem": "被称作“中国新感觉派圣手”的作家是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "施蛰存"
+        },
+        {
+          "label": "B",
+          "text": "刘呐鸥"
+        },
+        {
+          "label": "C",
+          "text": "穆时英"
+        },
+        {
+          "label": "D",
+          "text": "叶灵凤"
+        }
+      ],
+      "answer": "C",
+      "accepted": [
+        "C"
+      ],
+      "explain": "穆时英以《南北极》《公墓》《上海的狐步舞》等写出上海都市的声色光影，被称为“中国新感觉派圣手”。"
+    },
+    {
+      "id": "S25",
+      "type": "单选题",
+      "number": 25,
+      "points": 2,
+      "stem": "茅盾“农村三部曲”包括《春蚕》《秋收》和（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《残冬》"
+        },
+        {
+          "label": "B",
+          "text": "《幻灭》"
+        },
+        {
+          "label": "C",
+          "text": "《动摇》"
+        },
+        {
+          "label": "D",
+          "text": "《子夜》"
+        }
+      ],
+      "answer": "A",
+      "accepted": [
+        "A"
+      ],
+      "explain": "茅盾“农村三部曲”依次是《春蚕》《秋收》《残冬》；《幻灭》《动摇》属于《蚀》三部曲。"
+    },
+    {
+      "id": "S26",
+      "type": "单选题",
+      "number": 26,
+      "points": 2,
+      "stem": "巴金“激流三部曲”中，第一部是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《春》"
+        },
+        {
+          "label": "B",
+          "text": "《秋》"
+        },
+        {
+          "label": "C",
+          "text": "《家》"
+        },
+        {
+          "label": "D",
+          "text": "《雾》"
+        }
+      ],
+      "answer": "C",
+      "accepted": [
+        "C"
+      ],
+      "explain": "巴金“激流三部曲”依次是《家》《春》《秋》，第一部是《家》；《雾》《雨》《电》是“爱情三部曲”。"
+    },
+    {
+      "id": "S27",
+      "type": "单选题",
+      "number": 27,
+      "points": 2,
+      "stem": "被胡风誉为“吹芦笛的诗人”的是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "田间"
+        },
+        {
+          "label": "B",
+          "text": "艾青"
+        },
+        {
+          "label": "C",
+          "text": "臧克家"
+        },
+        {
+          "label": "D",
+          "text": "戴望舒"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "1936年胡风撰《吹芦笛的诗人》，评论艾青的诗集《大堰河》；艾青因此有“吹芦笛的诗人”之称。"
+    },
+    {
+      "id": "S28",
+      "type": "单选题",
+      "number": 28,
+      "points": 2,
+      "stem": "曹禺1933年创作的四幕剧是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《日出》"
+        },
+        {
+          "label": "B",
+          "text": "《原野》"
+        },
+        {
+          "label": "C",
+          "text": "《雷雨》"
+        },
+        {
+          "label": "D",
+          "text": "《北京人》"
+        }
+      ],
+      "answer": "C",
+      "accepted": [
+        "C"
+      ],
+      "explain": "曹禺1933年完成《雷雨》，1934年在《文学季刊》发表；《日出》作于1935年，《原野》作于1937年，《北京人》作于1940年。"
+    },
+    {
+      "id": "S29",
+      "type": "单选题",
+      "number": 29,
+      "points": 2,
+      "stem": "张天翼1938年创作的讽刺小说代表作是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《包氏父子》"
+        },
+        {
+          "label": "B",
+          "text": "《华威先生》"
+        },
+        {
+          "label": "C",
+          "text": "《淘金记》"
+        },
+        {
+          "label": "D",
+          "text": "《在其香居茶馆里》"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "张天翼1938年发表《华威先生》，以夸张、讽刺写出抗战时期文化界官僚政客华威先生只尚空谈、抓权不干实事的嘴脸。"
+    },
+    {
+      "id": "S30",
+      "type": "单选题",
+      "number": 30,
+      "points": 2,
+      "stem": "赵树理1943年发表的成名作是（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "《李有才板话》"
+        },
+        {
+          "label": "B",
+          "text": "《小二黑结婚》"
+        },
+        {
+          "label": "C",
+          "text": "《邪不压正》"
+        },
+        {
+          "label": "D",
+          "text": "《传家宝》"
+        }
+      ],
+      "answer": "B",
+      "accepted": [
+        "B"
+      ],
+      "explain": "赵树理1943年发表《小二黑结婚》，因鲜明的大众化风格成名；《李有才板话》也作于1943年。"
+    },
+    {
+      "id": "F01",
+      "type": "填空题",
+      "number": 1,
+      "points": 2,
+      "stem": "1915年9月，陈独秀在上海创办《________》，后改名《新青年》。",
+      "answer": "青年杂志",
+      "accepted": [
+        "青年杂志"
+      ],
+      "explain": "1915年9月15日，陈独秀在上海创办《青年杂志》，1916年9月改名《新青年》。"
+    },
+    {
+      "id": "F02",
+      "type": "填空题",
+      "number": 2,
+      "points": 2,
+      "stem": "1918年12月，周作人写作《________》，提出建设平民文学的主张。",
+      "answer": "平民的文学",
+      "accepted": [
+        "平民的文学",
+        "平民文学"
+      ],
+      "explain": "学习通结果页公布的标准答案为“平民的文学”。1918年12月20日周作人写成此文（亦常题作《平民文学》），1919年1月发表于《每周评论》第5号，主张以普遍、真挚的文体写普通人的思想与事实。"
+    },
+    {
+      "id": "F03",
+      "type": "填空题",
+      "number": 3,
+      "points": 2,
+      "stem": "冰心小诗集《繁星》和《________》分别于1923年1月和5月出版。",
+      "answer": "春水",
+      "accepted": [
+        "春水"
+      ],
+      "explain": "冰心的小诗集《繁星》《春水》分别于1923年1月和5月出版，受泰戈尔《飞鸟集》影响，同属“小诗派”。"
+    },
+    {
+      "id": "F04",
+      "type": "填空题",
+      "number": 4,
+      "points": 2,
+      "stem": "湖畔诗社的诗歌合集是《________》。",
+      "answer": "湖畔",
+      "accepted": [
+        "湖畔"
+      ],
+      "explain": "湖畔诗社1922年成立于杭州，主要成员为应修人、冯雪峰、潘漠华、汪静之，出版诗歌合集《湖畔》。"
+    },
+    {
+      "id": "F05",
+      "type": "填空题",
+      "number": 5,
+      "points": 2,
+      "stem": "70. _______被鲁迅誉为“中国最为杰出的抒情诗人”。",
+      "answer": "冯至",
+      "accepted": [
+        "冯至"
+      ],
+      "explain": "冯至被鲁迅誉为“中国最为杰出的抒情诗人”，早期代表作有《我是一条小河》，1942年出版《十四行集》。"
+    },
+    {
+      "id": "F06",
+      "type": "填空题",
+      "number": 6,
+      "points": 2,
+      "stem": "独幕剧《获虎之夜》（1922年）的作者是________。",
+      "answer": "田汉",
+      "accepted": [
+        "田汉"
+      ],
+      "explain": "独幕剧《获虎之夜》创作于1922年，作者是田汉，写农村青年男女的爱情悲剧。"
+    },
+    {
+      "id": "F07",
+      "type": "填空题",
+      "number": 7,
+      "points": 2,
+      "stem": "散文集《自己的园地》（1923年）和《雨天的书》（1925年）的作者是________。",
+      "answer": "周作人",
+      "accepted": [
+        "周作人"
+      ],
+      "explain": "《自己的园地》（1923）、《雨天的书》（1925）是周作人的散文集，风格平和冲淡、闲适自如。"
+    },
+    {
+      "id": "F08",
+      "type": "填空题",
+      "number": 8,
+      "points": 2,
+      "stem": "蒋光慈1927年出版的中篇小说《________》，是早期普罗文学的重要作品。",
+      "answer": "短裤党",
+      "accepted": [
+        "短裤党"
+      ],
+      "explain": "《短裤党》是蒋光慈1927年出版的中篇小说，以上海工人武装起义为题材，是早期无产阶级革命文学的重要作品。"
+    },
+    {
+      "id": "F09",
+      "type": "填空题",
+      "number": 9,
+      "points": 2,
+      "stem": "柔石1930年发表的短篇小说《________》，写的是典妻制度下的女性悲剧。",
+      "answer": "为奴隶的母亲",
+      "accepted": [
+        "为奴隶的母亲"
+      ],
+      "explain": "柔石1930年发表的《为奴隶的母亲》写贫苦妇女春宝娘被丈夫典给地主家生子的悲剧，揭露黑暗的典妻制度。"
+    },
+    {
+      "id": "F10",
+      "type": "填空题",
+      "number": 10,
+      "points": 2,
+      "stem": "1928年丁玲发表《________》，塑造了五四退潮后苦闷彷徨的女性形象。",
+      "answer": "莎菲女士的日记",
+      "accepted": [
+        "莎菲女士的日记"
+      ],
+      "explain": "丁玲1928年发表《莎菲女士的日记》，以日记体写五四退潮后知识女性莎菲苦闷、矛盾又想掌握自己命运的内心世界。"
+    },
+    {
+      "id": "F11",
+      "type": "填空题",
+      "number": 11,
+      "points": 2,
+      "stem": "作家老舍原名________，字舍予。",
+      "answer": "舒庆春",
+      "accepted": [
+        "舒庆春"
+      ],
+      "explain": "老舍原名舒庆春，字舍予，满族，北京人，代表作有《骆驼祥子》《四世同堂》《茶馆》等。"
+    },
+    {
+      "id": "F12",
+      "type": "填空题",
+      "number": 12,
+      "points": 2,
+      "stem": "戴望舒因1928年发表《________》一诗而获“雨巷诗人”称号。",
+      "answer": "雨巷",
+      "accepted": [
+        "雨巷"
+      ],
+      "explain": "戴望舒因1928年发表象征抒情诗《雨巷》而获“雨巷诗人”之称，诗中的典型意象是“丁香一样的姑娘”。"
+    },
+    {
+      "id": "F13",
+      "type": "填空题",
+      "number": 13,
+      "points": 2,
+      "stem": "夏衍1937年创作的三幕剧是《________》。",
+      "answer": "上海屋檐下",
+      "accepted": [
+        "上海屋檐下"
+      ],
+      "explain": "夏衍1937年创作的三幕剧《上海屋檐下》以一座弄堂的五户人家展现抗战前夕上海小市民的生存境遇。"
+    },
+    {
+      "id": "F14",
+      "type": "填空题",
+      "number": 14,
+      "points": 2,
+      "stem": "周朴园、繁漪是曹禺《________》的人物。",
+      "answer": "雷雨",
+      "accepted": [
+        "雷雨"
+      ],
+      "explain": "周朴园、繁漪（通行写作“蘩漪”）是曹禺《雷雨》中的人物。"
+    },
+    {
+      "id": "F15",
+      "type": "填空题",
+      "number": 15,
+      "points": 2,
+      "stem": "张爱玲《金锁记》的主人公是________。",
+      "answer": "曹七巧",
+      "accepted": [
+        "曹七巧"
+      ],
+      "explain": "《金锁记》的主人公是曹七巧；她在金钱枷锁和不幸婚姻中被扭曲，又用同样的枷锁摧残子女。"
+    },
+    {
+      "id": "F16",
+      "type": "填空题",
+      "number": 16,
+      "points": 2,
+      "stem": "钱钟书1947年出版的长篇小说《________》，主人公是方鸿渐。",
+      "answer": "围城",
+      "accepted": [
+        "围城"
+      ],
+      "explain": "钱钟书长篇小说《围城》1947年出版，主人公方鸿渐；小说以讽刺笔法写抗战时期知识分子群像与人生困境。"
+    },
+    {
+      "id": "F17",
+      "type": "填空题",
+      "number": 17,
+      "points": 2,
+      "stem": "冯至于1942年出版的诗集是《________》。",
+      "answer": "十四行集",
+      "accepted": [
+        "十四行集"
+      ],
+      "explain": "冯至1942年出版诗集《十四行集》，共27首，以西方十四行诗格律写对生命、死亡与存在的沉静思索。"
+    },
+    {
+      "id": "F18",
+      "type": "填空题",
+      "number": 18,
+      "points": 2,
+      "stem": "郭沫若抗战时期历史剧的代表作是《________》。",
+      "answer": "屈原",
+      "accepted": [
+        "屈原"
+      ],
+      "explain": "《屈原》是郭沫若抗战时期历史剧的代表作，1942年完成并首演，借屈原的爱国斗争和悲剧命运寄托现实抗议。"
+    },
+    {
+      "id": "F19",
+      "type": "填空题",
+      "number": 19,
+      "points": 2,
+      "stem": "《财主底儿女们》的作者是________。",
+      "answer": "路翎",
+      "accepted": [
+        "路翎"
+      ],
+      "explain": "长篇小说《财主底儿女们》的作者是路翎，他是七月派的重要小说家，代表作还有《饥饿的郭素娥》。"
+    },
+    {
+      "id": "F20",
+      "type": "填空题",
+      "number": 20,
+      "points": 2,
+      "stem": "《李有才板话》的作者是________。",
+      "answer": "赵树理",
+      "accepted": [
+        "赵树理"
+      ],
+      "explain": "《李有才板话》的作者是赵树理，作品以通俗生动的农民语言写解放区农村减租减息和反对恶霸的斗争。"
+    }
+  ]
+};
+
   </script>
   <script>
 (function () {
@@ -2128,6 +3332,9 @@ window.COURSE_UI = {
   const CARD_BY_ID = new Map(CARDS.map(function (c) { return [c.id, c]; }));
   const ERA_BY_ID = new Map(DATA.eras.map(function (e) { return [e.id, e]; }));
   const STORAGE_KEY = UI.storageKey || 'study-course-zero-2026-v1';
+  const EXERCISE = window.TEACHER_EXERCISE || null;
+  const EXERCISE_QUESTIONS = EXERCISE && Array.isArray(EXERCISE.questions) ? EXERCISE.questions : [];
+  const EXERCISE_BY_ID = new Map(EXERCISE_QUESTIONS.map(function (q) { return [q.id, q]; }));
 
   const main = document.getElementById('main');
   const toast = document.getElementById('toast');
@@ -2178,6 +3385,22 @@ window.COURSE_UI = {
     wrongIds: [],
     lastScore: 0,
     lastTotal: 0
+  };
+
+  const TEACHER = {
+    stage: 'welcome',
+    scope: 'all',
+    baseScope: 'all',
+    items: [],
+    index: 0,
+    answered: null,
+    response: '',
+    answers: [],
+    wrongIds: [],
+    lastScore: 0,
+    lastTotal: 0,
+    lastPoints: 0,
+    lastTotalPoints: 0
   };
 
   const KIND_LABEL = Object.assign({ person: '人物', group: '群像', event: '事件 · 报刊' }, DATA.meta.kindLabels || {}, UI.kindLabels || {});
@@ -2907,6 +4130,24 @@ window.COURSE_UI = {
     paintQuiz(true);
   }
 
+  function renderTeacherEntry() {
+    if (!EXERCISE_QUESTIONS.length) return '';
+    const singles = EXERCISE_QUESTIONS.filter(function (q) { return q.type === '单选题'; }).length;
+    const fills = EXERCISE_QUESTIONS.filter(function (q) { return q.type === '填空题'; }).length;
+    return '' +
+      '<section class="quiz-final-entry" aria-labelledby="final-entry-title">' +
+        '<div class="quiz-final-entry__body">' +
+          '<p class="eyebrow">Final exercise · 老师给的期末题</p>' +
+          '<h3 id="final-entry-title">期末练习题 · 独立 50 题</h3>' +
+          '<p>老师给的《中国现代文学作品选练习题（开卷）》单列一套：' + singles + ' 道单选 + ' + fills + ' 道填空，共 100 分。只在这里作答，<strong>不混入原来的 ' + DATA.quiz.length + ' 题</strong>，也不占用原来的随机、专项和错题。</p>' +
+        '</div>' +
+        '<div class="quiz-final-entry__side">' +
+          '<span class="quiz-final-entry__count"><b>' + EXERCISE_QUESTIONS.length + '</b> 题</span>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-teacher-open>进入老师习题<span class="arrow" aria-hidden="true">→</span></button>' +
+        '</div>' +
+      '</section>';
+  }
+
   function renderQuizWelcome() {
     const quizCopy = UI.quiz || {};
     const quizTitle = quizCopy.title || '不考默写，只认认脸。';
@@ -2939,6 +4180,7 @@ window.COURSE_UI = {
           '</div>' +
           '<div class="quiz-emblem" aria-hidden="true"><b>？</b><span>CLUE · THINK · PICK</span></div>' +
         '</div>' +
+        renderTeacherEntry() +
         '<div class="quiz-era-panel">' +
           '<div class="quiz-era-head"><h3>' + esc(quizCopy.eraHeading || '按板块专项练习') + '</h3><span>' + CARDS.length + ' 张学习卡，每张都有对应题目</span></div>' +
           '<div class="quiz-era-grid">' + eraButtons + '</div>' +
@@ -3056,6 +4298,288 @@ window.COURSE_UI = {
     if (scrollTop) window.scrollTo(0, 0);
   }
 
+  /* ---------------- 老师期末练习题（独立题库） ---------------- */
+  function normalizeTeacherAnswer(value) {
+    return String(value == null ? '' : value)
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[\s\u3000]/g, '')
+      .replace(/[《》〈〉<>「」『』【】\[\]（）()〔〕“”"'‘’`，,。.、；;：:！!？?—–\-_~·]/g, '');
+  }
+
+  function teacherScopeLabel(scope) {
+    if (scope === 'single') return '只练单选';
+    if (scope === 'fill') return '只练填空';
+    if (scope === 'wrong') return '只重做错题';
+    return '整套 50 题';
+  }
+
+  function teacherOptionText(q, label) {
+    const opt = (q.options || []).find(function (o) { return o.label === label; });
+    return opt ? opt.text : '';
+  }
+
+  function teacherReference(q) {
+    if (q.type === '单选题') return q.answer + '. ' + teacherOptionText(q, q.answer);
+    const extra = (q.accepted || []).filter(function (a) { return a !== q.answer; });
+    return q.answer + (extra.length ? '（也接受：' + extra.join('、') + '）' : '');
+  }
+
+  function resetTeacher() {
+    TEACHER.stage = 'welcome';
+    TEACHER.scope = 'all';
+    TEACHER.baseScope = 'all';
+    TEACHER.items = [];
+    TEACHER.index = 0;
+    TEACHER.answered = null;
+    TEACHER.response = '';
+    TEACHER.answers = [];
+    TEACHER.wrongIds = [];
+    TEACHER.lastScore = 0;
+    TEACHER.lastTotal = 0;
+    TEACHER.lastPoints = 0;
+    TEACHER.lastTotalPoints = 0;
+  }
+
+  function teacherPoolFor(scope) {
+    if (scope === 'single') return EXERCISE_QUESTIONS.filter(function (q) { return q.type === '单选题'; });
+    if (scope === 'fill') return EXERCISE_QUESTIONS.filter(function (q) { return q.type === '填空题'; });
+    return EXERCISE_QUESTIONS.slice();
+  }
+
+  function startTeacher(scope) {
+    if (!EXERCISE_QUESTIONS.length) return;
+    const previousWrong = TEACHER.wrongIds.slice();
+    let mode = scope || 'all';
+    let chosenBase = TEACHER.baseScope || 'all';
+    let pool = [];
+    if (mode === 'wrong') {
+      pool = EXERCISE_QUESTIONS.filter(function (q) { return previousWrong.indexOf(q.id) !== -1; });
+      if (!pool.length) {
+        mode = chosenBase;
+        pool = teacherPoolFor(mode);
+        if (!pool.length) { mode = 'all'; chosenBase = 'all'; pool = teacherPoolFor('all'); }
+      }
+    } else {
+      if (mode !== 'single' && mode !== 'fill') mode = 'all';
+      chosenBase = mode;
+      pool = teacherPoolFor(mode);
+    }
+    TEACHER.scope = mode;
+    TEACHER.baseScope = chosenBase;
+    TEACHER.items = pool.slice();
+    TEACHER.index = 0;
+    TEACHER.answered = null;
+    TEACHER.response = '';
+    TEACHER.answers = [];
+    TEACHER.wrongIds = [];
+    TEACHER.stage = 'active';
+    paintTeacher(true);
+  }
+
+  function answerTeacherChoice(label) {
+    if (TEACHER.stage !== 'active' || TEACHER.answered) return;
+    const q = TEACHER.items[TEACHER.index];
+    if (!q || q.type !== '单选题') return;
+    if (!(q.options || []).some(function (o) { return o.label === label; })) return;
+    const correct = (q.accepted || [q.answer]).indexOf(label) !== -1;
+    TEACHER.answered = { qid: q.id, response: label, correct: correct };
+    TEACHER.answers[TEACHER.index] = TEACHER.answered;
+    if (!correct) TEACHER.wrongIds.push(q.id);
+    paintTeacher(false);
+  }
+
+  function submitTeacher() {
+    if (TEACHER.stage !== 'active' || TEACHER.answered) return;
+    const q = TEACHER.items[TEACHER.index];
+    if (!q || q.type !== '填空题') return;
+    const value = String(TEACHER.response || '').trim();
+    if (!value) return;
+    const norm = normalizeTeacherAnswer(value);
+    const correct = norm.length > 0 && (q.accepted || [q.answer]).some(function (a) {
+      return normalizeTeacherAnswer(a) === norm;
+    });
+    TEACHER.answered = { qid: q.id, response: value, correct: correct };
+    TEACHER.answers[TEACHER.index] = TEACHER.answered;
+    if (!correct) TEACHER.wrongIds.push(q.id);
+    paintTeacher(false);
+  }
+
+  function nextTeacher() {
+    if (TEACHER.stage !== 'active' || !TEACHER.answered) return;
+    if (TEACHER.index < TEACHER.items.length - 1) {
+      TEACHER.index += 1;
+      TEACHER.answered = null;
+      TEACHER.response = '';
+      paintTeacher(true);
+      return;
+    }
+    const total = TEACHER.items.length;
+    const score = TEACHER.answers.filter(function (a) { return a && a.correct; }).length;
+    let totalPoints = 0;
+    let points = 0;
+    TEACHER.items.forEach(function (q, i) {
+      const p = Number(q.points) || 0;
+      totalPoints += p;
+      if (TEACHER.answers[i] && TEACHER.answers[i].correct) points += p;
+    });
+    TEACHER.lastScore = score;
+    TEACHER.lastTotal = total;
+    TEACHER.lastPoints = points;
+    TEACHER.lastTotalPoints = totalPoints;
+    TEACHER.stage = 'result';
+    paintTeacher(true);
+  }
+
+  function renderTeacherWelcome() {
+    const singles = EXERCISE_QUESTIONS.filter(function (q) { return q.type === '单选题'; }).length;
+    const fills = EXERCISE_QUESTIONS.filter(function (q) { return q.type === '填空题'; }).length;
+    return '' +
+      '<section class="quiz-shell view-enter">' +
+        '<header class="view-head"><p class="eyebrow">Final exercise · 独立题库</p><h1>老师这套题，单独练。</h1></header>' +
+        '<div class="quiz-intro">' +
+          '<div class="quiz-intro__copy">' +
+            '<h2>期末练习题 · ' + EXERCISE_QUESTIONS.length + ' 题</h2>' +
+            '<p>《中国现代文学作品选练习题（开卷）》单列一套：' + singles + ' 道单选 + ' + fills + ' 道填空，共 100 分。它不与原来的 ' + DATA.quiz.length + ' 题混在一起。</p>' +
+            '<ul class="quiz-bullets">' +
+              '<li>只在这套题内计分和看错题，不改变原来小测的随机、专项与错题。</li>' +
+              '<li>填空题只需填写空白处；书名号、空格和常见标点会自动忽略。</li>' +
+              '<li>参考答案已按学习通结果页标准答案核对；有争议的第 16 题在解析里说明。</li>' +
+            '</ul>' +
+            '<div class="quiz-start-actions">' +
+              '<button class="btn btn-primary" type="button" data-teacher-start="all">整套 ' + EXERCISE_QUESTIONS.length + ' 题<span class="arrow" aria-hidden="true">→</span></button>' +
+              '<button class="btn btn-secondary" type="button" data-teacher-start="single">只练单选 ' + singles + ' 题</button>' +
+              '<button class="btn btn-secondary" type="button" data-teacher-start="fill">只练填空 ' + fills + ' 题</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="quiz-emblem" aria-hidden="true"><b>50</b><span>FINAL · SET</span></div>' +
+        '</div>' +
+        '<p class="key-tip" style="margin-top:22px">这套题与原小测分开；退出后可随时回来按整套或题型重新开始。</p>' +
+        '<div style="margin-top:18px"><button class="btn btn-secondary" type="button" data-nav="quiz">← 返回记忆小测</button></div>' +
+      '</section>';
+  }
+
+  function renderTeacherActive() {
+    const q = TEACHER.items[TEACHER.index];
+    const n = TEACHER.items.length;
+    const pct = Math.round(((TEACHER.index + 1) / n) * 100);
+    const answered = TEACHER.answered;
+    const isSingle = q.type === '单选题';
+    const isCorrect = answered && answered.correct;
+    const selected = answered ? answered.response : null;
+    let body = '';
+    if (isSingle) {
+      const opts = (q.options || []).map(function (opt) {
+        let cls = 'quiz-option';
+        if (answered) {
+          if (opt.label === q.answer) cls += ' is-correct';
+          else if (opt.label === selected) cls += ' is-wrong';
+          else cls += ' is-dim';
+        }
+        return '<button class="' + cls + '" type="button" data-teacher-choice="' + esc(opt.label) + '"' + (answered ? ' disabled' : '') + '>' +
+          '<span class="opt-letter" aria-hidden="true">' + esc(opt.label) + '</span><span>' + esc(opt.text) + '</span></button>';
+      }).join('');
+      body = '<div class="quiz-options" role="group" aria-label="单选题选项">' + opts + '</div>';
+    } else {
+      const val = answered ? answered.response : TEACHER.response;
+      const cls = 'teacher-fill__input' + (answered ? (isCorrect ? ' is-correct' : ' is-wrong') : '');
+      body = '<div class="teacher-fill">' +
+        '<label for="teacher-fill-input">在下面填写你的答案</label>' +
+        '<div class="teacher-fill__row">' +
+          '<input class="' + cls + '" id="teacher-fill-input" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(val) + '"' + (answered ? ' disabled' : '') + '>' +
+          '<button class="btn btn-primary btn-sm teacher-fill__submit" type="button" data-action="teacher-submit"' + (answered ? ' hidden' : ' disabled') + '>提交答案</button>' +
+        '</div>' +
+        '<p class="teacher-fill__hint">只需填写空白处；书名号、空格和常见标点会自动忽略。</p>' +
+      '</div>';
+    }
+    let feedback = '';
+    if (answered) {
+      const your = isSingle ? (selected + '. ' + teacherOptionText(q, selected)) : answered.response;
+      feedback = '<div class="quiz-feedback' + (isCorrect ? '' : ' is-wrong') + '" role="status">' +
+        '<strong>' + (isCorrect ? '答对了，这个印象留住了。' : '答错了，看看解析再记一次。') + '</strong>' +
+        '<p><strong>你的答案：</strong>' + esc(your) + '</p>' +
+        '<p><strong>参考答案：</strong>' + esc(teacherReference(q)) + '</p>' +
+        '<p>' + esc(q.explain) + '</p>' +
+        (q.note ? '<p class="teacher-note"><strong>口径提示：</strong>' + esc(q.note) + '</p>' : '') +
+        '<div class="quiz-feedback__actions">' +
+          '<button class="feedback-card-link" type="button" data-teacher-home>退出这套题</button>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-action="teacher-next">' + (TEACHER.index === n - 1 ? '查看结果' : '下一题') + '<span class="arrow" aria-hidden="true">→</span></button>' +
+        '</div>' +
+      '</div>';
+    }
+    return '' +
+      '<section class="quiz-shell view-enter">' +
+        '<header class="view-head"><p class="eyebrow">Final exercise · 老师期末练习题</p><h1>期末练习题</h1></header>' +
+        '<div class="quiz-progress-row"><span>第 <b>' + (TEACHER.index + 1) + '</b> / ' + n + ' 题</span><span>独立题库 · ' + esc(teacherScopeLabel(TEACHER.scope)) + '</span></div>' +
+        '<div class="quiz-progress-track" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+        '<article class="quiz-card">' +
+          '<div class="quiz-question-meta"><span>' + esc(q.type) + ' · ' + (q.points || 0) + ' 分</span><span>不混入原来的 ' + DATA.quiz.length + ' 题</span></div>' +
+          '<h2 class="quiz-prompt">' + esc(q.stem) + '</h2>' +
+          body + feedback +
+        '</article>' +
+        '<p class="key-tip" style="margin-top:22px">只在这套题内计分，不改变原来的记忆小测。</p>' +
+      '</section>';
+  }
+
+  function renderTeacherResult() {
+    const total = TEACHER.lastTotal || TEACHER.items.length || 1;
+    const score = TEACHER.lastScore || 0;
+    const points = TEACHER.lastPoints || 0;
+    const totalPoints = TEACHER.lastTotalPoints || 0;
+    const pct = Math.round((score / total) * 100);
+    let title;
+    let copy;
+    if (pct >= 90) { title = '老师这套题，答得很稳。'; copy = '大部分题都对上了。把错的几道再读一遍解析，整套就收下了。'; }
+    else if (pct >= 70) { title = '已经很有印象了。'; copy = '大部分题都答对了。看一眼错题解析，再回对应的学习卡读一遍，会更稳。'; }
+    else if (pct >= 50) { title = '先混个脸熟，再走一圈。'; copy = '这套题单列练习就是为了找漏洞。把错题解析读一遍，再重做本组或只练错题。'; }
+    else { title = '别急，先把错题弄懂。'; copy = '先看错题解析，再回原来的学习卡补印象；这套老师题随时可以重新开始。'; }
+    const wrong = TEACHER.items.map(function (q, i) {
+      const a = TEACHER.answers[i];
+      return a && !a.correct ? { q: q, a: a } : null;
+    }).filter(Boolean);
+    const wrongHtml = wrong.length ? '<div class="wrong-list"><div class="wrong-head"><h2>这几道，再看一眼解析</h2><span>老师题里的错题，不混入原小测错题</span></div>' + wrong.map(function (item) {
+      const q = item.q;
+      return '<article class="wrong-item">' +
+        '<h3>' + esc(q.stem) + '</h3>' +
+        '<p><span class="wrong-label">你的答案：</span>' + esc(item.a.response) + '</p>' +
+        '<p><span class="right-label">参考答案：</span>' + esc(teacherReference(q)) + '</p>' +
+        '<p>' + esc(q.explain) + '</p>' +
+        (q.note ? '<p class="teacher-note"><strong>口径提示：</strong>' + esc(q.note) + '</p>' : '') +
+      '</article>';
+    }).join('') + '</div>' : '';
+    return '' +
+      '<section class="quiz-shell view-enter">' +
+        '<header class="view-head"><p class="eyebrow">Final exercise · 本轮结果</p><h1>老师这套题，练完了。</h1></header>' +
+        '<div class="quiz-result">' +
+          '<div class="result-layout">' +
+            '<div class="score-ring" style="--score:' + pct + ';--ring-color:' + (pct >= 60 ? 'var(--green)' : 'var(--red)') + '" role="img" aria-label="正确率 ' + pct + '%"><div class="score-ring__inside"><strong>' + pct + '<small>%</small></strong><span>本轮正确率</span></div></div>' +
+            '<div class="result-copy"><h1>' + title + '</h1><p>你答对了 <strong>' + score + ' / ' + total + '</strong> 题，得分 <strong>' + points + ' / ' + totalPoints + '</strong> 分。' + copy + '</p></div>' +
+          '</div>' +
+          '<div class="result-actions">' +
+            (wrong.length ? '<button class="btn btn-primary" type="button" data-teacher-start="wrong">只重做错题 · ' + wrong.length + ' 题<span class="arrow" aria-hidden="true">→</span></button>' : '') +
+            '<button class="btn ' + (wrong.length ? 'btn-secondary' : 'btn-primary') + '" type="button" data-teacher-start="' + esc(TEACHER.baseScope) + '">重做本组</button>' +
+            '<button class="btn btn-secondary" type="button" data-teacher-home>重新选范围</button>' +
+            '<button class="btn btn-secondary" type="button" data-nav="quiz">返回记忆小测</button>' +
+          '</div>' +
+          wrongHtml +
+        '</div>' +
+      '</section>';
+  }
+
+  function renderTeacherPage() {
+    if (!EXERCISE_QUESTIONS.length) return renderQuizWelcome();
+    if (TEACHER.stage === 'active' && TEACHER.items.length) return renderTeacherActive();
+    if (TEACHER.stage === 'result') return renderTeacherResult();
+    return renderTeacherWelcome();
+  }
+
+  function paintTeacher(scrollTop) {
+    main.innerHTML = renderTeacherPage() + footerHtml();
+    updateHeader();
+    updateNav('quiz');
+    if (scrollTop) window.scrollTo(0, 0);
+  }
+
   /* ---------------- router ---------------- */
   let lastRenderedKey = null;
 
@@ -3080,8 +4604,13 @@ window.COURSE_UI = {
       html = renderTimeline();
       docTitle = ((UI.timeline || {}).docTitle || '课程地图') + ' · ' + DATA.meta.title;
     } else if (route.view === 'quiz') {
-      html = renderQuizPage();
-      docTitle = '记忆小测 · ' + DATA.meta.title;
+      if (route.a === 'teacher') {
+        html = renderTeacherPage();
+        docTitle = '期末练习题 · ' + DATA.meta.title;
+      } else {
+        html = renderQuizPage();
+        docTitle = '记忆小测 · ' + DATA.meta.title;
+      }
     } else {
       html = renderHome();
       docTitle = DATA.meta.title;
@@ -3106,6 +4635,7 @@ window.COURSE_UI = {
     state = freshState();
     try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* ignore */ }
     QUIZ.stage = 'welcome'; QUIZ.era = null; QUIZ.items = []; QUIZ.answers = []; QUIZ.wrongIds = []; QUIZ.index = 0; QUIZ.selected = null;
+    resetTeacher();
     resetAtlasFilters();
     updateHeader();
     showToast('学习进度已清空。');
@@ -3181,6 +4711,32 @@ window.COURSE_UI = {
       return;
     }
 
+    const teacherOpen = target.closest('[data-teacher-open]');
+    if (teacherOpen) {
+      resetTeacher();
+      go('quiz/teacher');
+      return;
+    }
+
+    const teacherStart = target.closest('[data-teacher-start]');
+    if (teacherStart) {
+      startTeacher(teacherStart.getAttribute('data-teacher-start'));
+      return;
+    }
+
+    const teacherChoice = target.closest('[data-teacher-choice]');
+    if (teacherChoice) {
+      answerTeacherChoice(teacherChoice.getAttribute('data-teacher-choice'));
+      return;
+    }
+
+    const teacherHome = target.closest('[data-teacher-home]');
+    if (teacherHome) {
+      resetTeacher();
+      go('quiz/teacher');
+      return;
+    }
+
     const action = target.closest('[data-action]');
     if (!action) return;
     const name = action.getAttribute('data-action');
@@ -3191,6 +4747,10 @@ window.COURSE_UI = {
       skipCard(action.getAttribute('data-deck'), action.getAttribute('data-card'));
     } else if (name === 'quiz-next') {
       nextQuiz();
+    } else if (name === 'teacher-submit') {
+      submitTeacher();
+    } else if (name === 'teacher-next') {
+      nextTeacher();
     } else if (name === 'atlas-reset') {
       resetAtlasFilters();
       const input = document.getElementById('atlas-search');
@@ -3211,6 +4771,17 @@ window.COURSE_UI = {
     if (target instanceof HTMLInputElement && target.id === 'atlas-search') {
       ui.atlas.query = target.value;
       refreshAtlas();
+    } else if (target instanceof HTMLInputElement && target.id === 'teacher-fill-input') {
+      TEACHER.response = target.value;
+      const btn = document.querySelector('[data-action="teacher-submit"]');
+      if (btn) btn.disabled = !target.value.trim() || !!TEACHER.answered;
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' && event.target instanceof HTMLInputElement && event.target.id === 'teacher-fill-input') {
+      event.preventDefault();
+      submitTeacher();
     }
   });
 

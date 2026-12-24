@@ -1,0 +1,215 @@
+{
+  "source": "学习通桌面端“考试详情”结果页只读提取；该页面由外部交互进入，原记录环节未提交。",
+  "observedAt": "2026-12-24T11:19:08.950Z",
+  "observedTotalScore": "0.0",
+  "answers": {
+    "single": [
+      {
+        "number": 1,
+        "answer": "B"
+      },
+      {
+        "number": 2,
+        "answer": "C"
+      },
+      {
+        "number": 3,
+        "answer": "D"
+      },
+      {
+        "number": 4,
+        "answer": "C"
+      },
+      {
+        "number": 5,
+        "answer": "C"
+      },
+      {
+        "number": 6,
+        "answer": "D"
+      },
+      {
+        "number": 7,
+        "answer": "B"
+      },
+      {
+        "number": 8,
+        "answer": "C"
+      },
+      {
+        "number": 9,
+        "answer": "A"
+      },
+      {
+        "number": 10,
+        "answer": "B"
+      },
+      {
+        "number": 11,
+        "answer": "D"
+      },
+      {
+        "number": 12,
+        "answer": "C"
+      },
+      {
+        "number": 13,
+        "answer": "D"
+      },
+      {
+        "number": 14,
+        "answer": "B"
+      },
+      {
+        "number": 15,
+        "answer": "B"
+      },
+      {
+        "number": 16,
+        "answer": "B"
+      },
+      {
+        "number": 17,
+        "answer": "B"
+      },
+      {
+        "number": 18,
+        "answer": "A"
+      },
+      {
+        "number": 19,
+        "answer": "B"
+      },
+      {
+        "number": 20,
+        "answer": "B"
+      },
+      {
+        "number": 21,
+        "answer": "A"
+      },
+      {
+        "number": 22,
+        "answer": "C"
+      },
+      {
+        "number": 23,
+        "answer": "B"
+      },
+      {
+        "number": 24,
+        "answer": "C"
+      },
+      {
+        "number": 25,
+        "answer": "A"
+      },
+      {
+        "number": 26,
+        "answer": "C"
+      },
+      {
+        "number": 27,
+        "answer": "B"
+      },
+      {
+        "number": 28,
+        "answer": "C"
+      },
+      {
+        "number": 29,
+        "answer": "B"
+      },
+      {
+        "number": 30,
+        "answer": "B"
+      }
+    ],
+    "fill": [
+      {
+        "number": 1,
+        "answer": "青年杂志"
+      },
+      {
+        "number": 2,
+        "answer": "平民的文学"
+      },
+      {
+        "number": 3,
+        "answer": "春水"
+      },
+      {
+        "number": 4,
+        "answer": "湖畔"
+      },
+      {
+        "number": 5,
+        "answer": "冯至"
+      },
+      {
+        "number": 6,
+        "answer": "田汉"
+      },
+      {
+        "number": 7,
+        "answer": "周作人"
+      },
+      {
+        "number": 8,
+        "answer": "短裤党"
+      },
+      {
+        "number": 9,
+        "answer": "为奴隶的母亲"
+      },
+      {
+        "number": 10,
+        "answer": "莎菲女士的日记"
+      },
+      {
+        "number": 11,
+        "answer": "舒庆春"
+      },
+      {
+        "number": 12,
+        "answer": "雨巷"
+      },
+      {
+        "number": 13,
+        "answer": "上海屋檐下"
+      },
+      {
+        "number": 14,
+        "answer": "雷雨"
+      },
+      {
+        "number": 15,
+        "answer": "曹七巧"
+      },
+      {
+        "number": 16,
+        "answer": "围城"
+      },
+      {
+        "number": 17,
+        "answer": "十四行集"
+      },
+      {
+        "number": 18,
+        "answer": "屈原"
+      },
+      {
+        "number": 19,
+        "answer": "路翎"
+      },
+      {
+        "number": 20,
+        "answer": "赵树理"
+      }
+    ]
+  },
+  "compare": {
+    "mismatches": [],
+    "exactMatchCount": 50
+  }
+}

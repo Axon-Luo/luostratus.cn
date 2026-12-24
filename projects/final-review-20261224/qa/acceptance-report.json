@@ -1,0 +1,440 @@
+{
+  "url": "file:///D:/dsh%20save/projects/final-review-20261224/dist/%E4%B8%AD%E5%9B%BD%E7%8E%B0%E4%BB%A3%E6%96%87%E5%AD%A6%E4%BD%9C%E5%93%81%E9%80%89-%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98-%E8%87%AA%E7%94%B1%E9%80%89%E9%A2%98%E7%BB%83%E4%B9%A0.html",
+  "startedAt": "2026-12-24T11:19:13.136Z",
+  "checks": [
+    {
+      "name": "data: 50 questions",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "data: 30 single + 20 fill",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "data: unique IDs",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "data: all single-choice have four unique options",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "data: every answer key exists",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "answers: 50/50 exact match with official result-page answer key",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "answers: S16 official B only; F02 official 平民的文学 with variant accepted",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "desktop: title and bank loaded",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "desktop: initial selected 0 / disabled start",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "desktop: no horizontal overflow at 1440px",
+      "status": "passed",
+      "detail": "{\"inner\":1440,\"screen\":1440,\"doc\":1440,\"body\":1440}"
+    },
+    {
+      "name": "quick pick: random 10 selected = 10 questions / 20 points",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "quick pick: dock becomes active once selection is non-empty",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "quick pick: random 20 selected = 20 questions / 40 points",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "quick pick: clear empties the list and disables start",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "selection: mixed six questions and 12 points",
+      "status": "passed",
+      "detail": "已选 6 题，共 12 分"
+    },
+    {
+      "name": "selection: detail count",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "selection: start enabled and badge updated",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "filter: single shows 30 cards",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "search: 胡适 finds relevant single-choice questions",
+      "status": "passed",
+      "detail": "visible=3"
+    },
+    {
+      "name": "search: every match includes keyword in stem or options",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "select visible: only current filtered/search results are selected",
+      "status": "passed",
+      "detail": "selected=3"
+    },
+    {
+      "name": "select visible: clear returns to empty list",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "filter: back to all 50 visible",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: starts on first selected question S01",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: no option preselected / submit disabled",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: selecting option enables submit",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "grade: S01 B marked correct",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: progress bar and chip reflect first correct answer",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "desktop: practice state no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"inner\":1440,\"screen\":1440,\"doc\":1440,\"body\":1440}"
+    },
+    {
+      "name": "practice: second is S16",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "grade: S16 follows official B, marks C wrong, shows reference and issue note",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "grade: S16 visually marks official B correct and chosen C wrong",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: third is S30",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "grade: wrong option shows reference and explanation",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: wrong option visually marked",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: chip reflects wrong answer",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: fourth is fill F01",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "fill: empty submit disabled",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "fill: typed answer enables submit",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "fill: wrong answer gets feedback",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: fifth is fill F02",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "fill: Enter submits; title variant + brackets accepted",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: sixth is fill F05",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "fill: whitespace trimmed; correct",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: last button says finish",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "summary: visible and counts 6/6/3",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "summary: accuracy 50% and three review items",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "desktop: summary state no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"inner\":1440,\"screen\":1440,\"doc\":1440,\"body\":1440}"
+    },
+    {
+      "name": "retry: wrong-only session has S16, S30 and F01",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "retry: S16 with official B now correct and flagged as disputed stem",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "retry: second wrong-only is S30",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "retry: third wrong-only is F01",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "retry: three-question retry group is now 100% correct",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "answers: 50 details rendered",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "answers: initially collapsed",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "answers: expand all 50",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "answers: S16 ambiguity note visible",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "desktop: answers state no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"inner\":1440,\"screen\":1440,\"doc\":1440,\"body\":1440}"
+    },
+    {
+      "name": "answers: collapse all",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "persistence: selected count and answered stats survive reload",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "persistence: answer statuses restored on cards",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: tab without reloaded session shows empty prompt",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "practice: resumes at S02 (new first unanswered)",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "reveal: answer visible but marked ungraded",
+      "status": "passed",
+      "detail": "参考答案 · 仅查看，不计入答题成绩\n\n参考答案：C．推倒通俗文学，建设精英文学\n\n解析：陈独秀所提“三大主义”是：推倒贵族文学、建设国民文"
+    },
+    {
+      "name": "reveal: state label says ungraded",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "reveal: does not increase answered count",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "reveal: chip shown as skipped in session",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "reveal: skipped chip persists in session",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "desktop: zero console/page errors",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "desktop: zero external network requests",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "restart: fixture answer recorded wrong",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "restart: clears this group results and returns to first question",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "restart: library status badges removed",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "mobile 390: library no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"inner\":390,\"screen\":390,\"doc\":390,\"body\":390}"
+    },
+    {
+      "name": "mobile 390: library grid no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"inner\":390,\"screen\":390,\"doc\":390,\"body\":390}"
+    },
+    {
+      "name": "mobile 390: practice no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"inner\":390,\"screen\":390,\"doc\":390,\"body\":390}"
+    },
+    {
+      "name": "mobile 390: feedback state no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"inner\":390,\"screen\":390,\"doc\":390,\"body\":390}"
+    },
+    {
+      "name": "mobile 390: fill question no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"inner\":390,\"screen\":390,\"doc\":390,\"body\":390}"
+    },
+    {
+      "name": "mobile 390: fill feedback no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"inner\":390,\"screen\":390,\"doc\":390,\"body\":390}"
+    },
+    {
+      "name": "mobile 390: answers expanded no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"inner\":390,\"screen\":390,\"doc\":390,\"body\":390}"
+    },
+    {
+      "name": "mobile: zero runtime errors",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "mobile: zero external network requests",
+      "status": "passed",
+      "detail": ""
+    }
+  ],
+  "contexts": {
+    "desktop": {
+      "errors": [],
+      "requests": [
+        "file:///D:/dsh%20save/projects/final-review-20261224/dist/%E4%B8%AD%E5%9B%BD%E7%8E%B0%E4%BB%A3%E6%96%87%E5%AD%A6%E4%BD%9C%E5%93%81%E9%80%89-%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98-%E8%87%AA%E7%94%B1%E9%80%89%E9%A2%98%E7%BB%83%E4%B9%A0.html"
+      ],
+      "checks": 70
+    },
+    "mobile": {
+      "overflow": {
+        "inner": 390,
+        "screen": 390,
+        "doc": 390,
+        "body": 390
+      },
+      "errors": [],
+      "requests": [
+        "file:///D:/dsh%20save/projects/final-review-20261224/dist/%E4%B8%AD%E5%9B%BD%E7%8E%B0%E4%BB%A3%E6%96%87%E5%AD%A6%E4%BD%9C%E5%93%81%E9%80%89-%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98-%E8%87%AA%E7%94%B1%E9%80%89%E9%A2%98%E7%BB%83%E4%B9%A0.html"
+      ]
+    }
+  },
+  "finishedAt": "2026-12-24T11:19:20.803Z",
+  "passed": 82,
+  "failed": 0
+}
