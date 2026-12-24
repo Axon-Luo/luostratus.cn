@@ -56,7 +56,7 @@ await test('内容校验：卡片、题库、答案与覆盖关系', async () =>
     assert.ok(card.title && card.short && card.lead && card.source, '字段完整：' + card.id);
     assert.ok(DATA.eras.some(e => e.id === card.era), 'era 有效：' + card.id);
     assert.ok(DATA.meta.kindLabels && DATA.meta.kindLabels[card.kind], 'kind 有效：' + card.id);
-    assert.ok(DATA.quiz.some(q => q.card === card.id), '每张卡至少一道题：' + card.id);
+    assert.ok(DATA.quiz.some(q => q.card === card.id) || card.era === 'exam' || card.kind === 'exam', '除课程介绍卡外每张卡至少一道题：' + card.id);
     for (const rel of card.related || []) assert.ok(DATA.cards.some(c => c.id === rel), 'related 有效：' + card.id + '→' + rel);
   }
   for (const q of DATA.quiz) {

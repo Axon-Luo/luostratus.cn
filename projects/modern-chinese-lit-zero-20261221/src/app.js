@@ -859,7 +859,7 @@
         '</div>' +
         renderTeacherEntry() +
         '<div class="quiz-era-panel">' +
-          '<div class="quiz-era-head"><h3>' + esc(quizCopy.eraHeading || '按板块专项练习') + '</h3><span>' + CARDS.length + ' 张学习卡，每张都有对应题目</span></div>' +
+  '<div class="quiz-era-head"><h3>' + esc(quizCopy.eraHeading || '按板块专项练习') + '</h3><span>' + CARDS.length + ' 张学习卡 · 题目只考课程知识</span></div>' +
           '<div class="quiz-era-grid">' + eraButtons + '</div>' +
         '</div>' +
         '<p class="key-tip" style="margin-top:22px">' + esc(quizCopy.keyTip || '小测不是正式考试，只是帮你把知识对上号。') + '</p>' +
