@@ -82,7 +82,7 @@
 
 {{ $sectionNav := slice
   (dict "id" "tools-utils" "num" "01" "label" "实用工具" "count" (len $utils))
-  (dict "id" "tools-review" "num" "02" "label" "复习站" "count" (len $review))
+  (dict "id" "tools-review" "num" "02" "label" "学习站" "count" (len $review))
   (dict "id" "tools-games" "num" "03" "label" "游戏" "count" (len $games))
   (dict "id" "tools-virtual" "num" "04" "label" "虚拟信息生成器" "count" (len $virtual))
 }}
@@ -93,7 +93,7 @@
   {{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}
   <div class="f-stat-row">
     <div class="f-stat"><b>{{ len $utils }}</b><span>实用工具</span></div>
-    <div class="f-stat"><b>{{ len $review }}</b><span>复习站</span></div>
+            <div class="f-stat"><b>{{ len $review }}</b><span>学习站</span></div>
     <div class="f-stat"><b>{{ len $games }}</b><span>游戏</span></div>
     <div class="f-stat"><b>{{ len $virtual }}</b><span>虚拟生成器</span></div>
   </div>
@@ -483,7 +483,7 @@
 
 <section class="tools-section review-section" id="tools-review">
   <div class="review-heading">
-    <h2>复习站</h2>
+        <h2>学习站</h2>
     <span class="section-hint">把课程重点拆成卡片和小测，先混个脸熟，再慢慢记住。</span>
   </div>
   <div class="tools-grid review-grid">

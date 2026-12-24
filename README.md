@@ -88,9 +88,9 @@
 
 ### 小功能（Playground）
 
-入口在 `content/tools/`；除**配色工坊**和**复习站**的四套课程复习页为独立静态页（`static/tools/color-palette/`、`static/tools/news-history-review/`、`static/tools/basic-writing-review/`、`static/tools/modern-chinese-lit-review/`、`static/tools/ideology-law-review/`，内容页用 `build.render: never` 让位）外，页面实现统一放在 `layouts/partials/tools/`，列表页在 `layouts/tools/list.html`。
+入口在 `content/tools/`；除**配色工坊**和**学习站**的四套课程复习页为独立静态页（`static/tools/color-palette/`、`static/tools/news-history-review/`、`static/tools/basic-writing-review/`、`static/tools/modern-chinese-lit-review/`、`static/tools/ideology-law-review/`，内容页用 `build.render: never` 让位）外，页面实现统一放在 `layouts/partials/tools/`，列表页在 `layouts/tools/list.html`。
 
-列表页统计：**25 个游戏 + 24 个实用工具 + 4 个复习站工具 + 13 个虚拟生成器 = 66 个工具**（`_index.md` 不计入）。页面顶部提供吸顶的分区导航（宽度自适应内容，不显示额外文字），可一键跳到实用工具、复习站、游戏和虚拟信息生成器；当前分区以滑动胶囊高亮，切换时平滑过渡，并随滚动更新。所有非虚拟生成器工具页都提供「返回小功能」按钮（普通工具在页头，配色工坊在页顶左侧，复习站工具在页首返回条）。实用工具板块顶部用两张 FEATURED 卡重点展示法律查阅与配色工坊，其余工具接排并延续 03 起的序号。
+列表页统计：**25 个游戏 + 24 个实用工具 + 4 个学习站工具 + 13 个虚拟生成器 = 66 个工具**（`_index.md` 不计入）。页面顶部提供吸顶的分区导航（宽度自适应内容，不显示额外文字），可一键跳到实用工具、学习站、游戏和虚拟信息生成器；当前分区以滑动胶囊高亮，切换时平滑过渡，并随滚动更新。所有非虚拟生成器工具页都提供「返回小功能」按钮（普通工具在页头，配色工坊在页顶左侧，学习站工具在页首返回条）。实用工具板块顶部用两张 FEATURED 卡重点展示法律查阅与配色工坊，其余工具接排并延续 03 起的序号。
 
 #### 实用工具（24）
 
@@ -110,10 +110,10 @@
 - **配色工坊**：v2.0.0 独立静态 SPA，源码构建产物在 `static/tools/color-palette/`（Vite + Preact + signals），线上路由仍为 `/tools/color-palette/`。独立源码快照备份在 `projects/color-palette/`（来源提交 `7a1f681`），只作备份与查阅，不参与 Hugo 构建。26 个功能、16 个 hash 路由、PWA 离线；取材支持图片 / 屏幕吸管 / 摄像头 / 情绪板，生活任务覆盖穿搭、房间、贺卡、打印，专业工具覆盖色阶、渐变、主题、对比度（WCAG 2.2 + APCA）与 CMYK 近似；支持 3:4 / 9:16 / 16:9 分享卡、CSS/JSON/SVG/PNG 导出、链接分享，所有数据只留本地。
 - **摩斯电码**：文字与电码双向转换，支持播放摩斯音、调节 WPM。
 - **中文电码**：基于 Unicode Unihan 的 `kMainlandTelegraph`，覆盖 7,078 个汉字，与四位数字双向互译；输入后自动转换，支持标点保留、清空、复制与未收录提示；数据由 `scripts/build-telegraph-code.py` 生成，产物为 `static/tools/chinese-telegraph-code/telegraph-code.json`。
-- **复习站**：把课程重点拆成学习卡与线索小测的独立静态页；四套均为全面版，支持零基础路线、全图鉴筛选搜索、时间线、再看一眼、错题重练，进度存入浏览器 `localStorage`。部署页分别为 `static/tools/news-history-review/`、`static/tools/basic-writing-review/`、`static/tools/modern-chinese-lit-review/`、`static/tools/ideology-law-review/`，顶部统一带「← 返回小功能」；完整源码、构建、QA 与旧版归档分别同步在 `projects/news-history-zero-20261221/`、`projects/basic-writing-zero-20261221/`、`projects/modern-chinese-lit-zero-20261221/`、`projects/ideology-law-zero-20261223/`。其中《现代中国文学作品选评》的小测另设「期末练习题」独立题库：50 题（30 单选 + 20 填空，满分 100 分），从「记忆小测」页的独立入口进入，不与原 121 题混合；原始题库项目保存在 `projects/final-review-20261224/`。四套复习页的小测只保留课程知识题，已剔除分数构成、期末题型、复习路线等课程介绍与考试说明题；四套均支持**明亮 / 黑暗**双主题：采用「墨夜纸灯」暗色设计并保留各课程强调色，默认跟随站点 `pref-theme`（未设置时深色、auto 跟随系统），应用标题栏右侧的主题按钮与网站总控制按键通过同一 `localStorage` 键双向联动；主题源码在 `projects/review-theme/`，构建时内联进各单文件 HTML。
+- **学习站**：把课程重点拆成学习卡与线索小测的独立静态页；四套均为全面版，支持零基础路线、全图鉴筛选搜索、时间线、再看一眼、错题重练，进度存入浏览器 `localStorage`。部署页分别为 `static/tools/news-history-review/`、`static/tools/basic-writing-review/`、`static/tools/modern-chinese-lit-review/`、`static/tools/ideology-law-review/`，顶部统一带「← 返回小功能」；完整源码、构建、QA 与旧版归档分别同步在 `projects/news-history-zero-20261221/`、`projects/basic-writing-zero-20261221/`、`projects/modern-chinese-lit-zero-20261221/`、`projects/ideology-law-zero-20261223/`。其中《现代中国文学作品选评》的小测另设「期末练习题」独立题库：50 题（30 单选 + 20 填空，满分 100 分），从「记忆小测」页的独立入口进入，不与原 121 题混合；原始题库项目保存在 `projects/final-review-20261224/`。四套复习页的小测只保留课程知识题，已剔除分数构成、期末题型、复习路线等课程介绍与考试说明题；四套均支持**明亮 / 黑暗**双主题：采用「墨夜纸灯」暗色设计并保留各课程强调色，默认跟随站点 `pref-theme`（未设置时深色、auto 跟随系统），应用标题栏右侧的主题按钮与网站总控制按键通过同一 `localStorage` 键双向联动；主题源码在 `projects/review-theme/`，构建时内联进各单文件 HTML。
 - **番茄钟 / 秒表 / 节拍器 / 白噪音**：使用 Web Audio 或计时器 API，无外部音频文件依赖（白噪音为程序化生成）。
 
-#### 复习站（4）
+#### 学习站（4）
 
 | 课程 | 内容 | 说明 |
 | --- | --- | --- |
@@ -299,12 +299,12 @@
 | --- | --- |
 | 文章 | 7 篇 |
 | 画廊图片 | 35 张 |
-| 小功能 | 66 个（25 游戏 + 24 实用工具 + 4 复习站工具 + 13 虚拟生成器） |
+| 小功能 | 66 个（25 游戏 + 24 实用工具 + 4 学习站工具 + 13 虚拟生成器） |
 | 配色工坊 | 26 个功能 · 16 个 hash 路由 · PWA 离线 |
 | 放映作品 | 7 部 |
 | 法律数据 | 520 个文件（517 个 JSON 分片 + 前端） |
 | 自托管字体 | 2 个文件（Pacifico + OFL） |
-| 页面构建 | 137 pages（0 ERROR 基准；配色工坊与复习站四套静态页不计入 Hugo 页面数） |
+| 页面构建 | 137 pages（0 ERROR 基准；配色工坊与学习站四套静态页不计入 Hugo 页面数） |
 
 ---
 
@@ -456,10 +456,10 @@ Windows 本地 Hugo 可执行文件示例：
 ```yaml
 year: 26
 major: 16
-patch: 9
+patch: 10
 ```
 
-页脚显示 `Version v26.16.9`。
+页脚显示 `Version v26.16.10`。
 
 | 位 | 规则 |
 | --- | --- |
@@ -469,7 +469,7 @@ patch: 9
 
 - 版号变更与改动放在**同一个提交**里。
 - merge 提交若自身无文件变更，不单独计数，随被合并的提交计算。
-- 历史节点：`V26.14.0` 为 2026-10-24 F 整站改版（用户指定的重大更新）；`V26.14.11` 为回滚渐变网点背景后的版本；`V26.16.0` 为 2026-12-21「复习站」与三套课程复习功能上线（用户指定的重要更新）。
+- 历史节点：`V26.14.0` 为 2026-10-24 F 整站改版（用户指定的重大更新）；`V26.14.11` 为回滚渐变网点背景后的版本；`V26.16.0` 为 2026-12-21「学习站」与三套课程复习功能上线（用户指定的重要更新）。
 
 > [!WARNING]
 > 不要自行提升 major。这是用户明确下达的规则，优先级高于任何“本次改动看起来很大”的判断。
