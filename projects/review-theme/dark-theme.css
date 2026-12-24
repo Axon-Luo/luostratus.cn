@@ -1,0 +1,211 @@
+/* ============================================================
+   复习站暗色主题 · 跟随站点 pref-theme
+   结构沿用「墨夜纸灯」：深墨蓝底、暖白字、课程强调色提亮，
+   书页插画保留暖纸质感作为暗色里的视觉焦点。
+   __DARK_ACCENT__ / __DARK_ACCENT_DEEP__ 由各课程主题填入。
+   ============================================================ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #11131a;
+  --paper-deep: #191c25;
+  --card: #1c202a;
+  --ink: #f2eee3;
+  --ink-2: #cfc9bb;
+  --muted: #969182;
+  --line: rgba(242, 238, 227, 0.12);
+  --line-strong: rgba(242, 238, 227, 0.25);
+  --red: __DARK_ACCENT__;
+  --red-deep: __DARK_ACCENT_DEEP__;
+  --gold: #d8b87d;
+  --green: #8ed4b0;
+  --shadow-soft: 0 18px 55px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 26px 72px rgba(0, 0, 0, 0.44);
+}
+html[data-theme="dark"] body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--red) 10%, transparent), transparent 31rem),
+    radial-gradient(circle at 92% 18%, rgba(216, 184, 125, 0.065), transparent 32rem),
+    radial-gradient(rgba(255, 255, 255, 0.035) 0.55px, transparent 0.7px);
+}
+html[data-theme="dark"] body::after {
+  box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.32);
+  mix-blend-mode: normal;
+}
+html[data-theme="dark"] ::selection { background: var(--red); color: #12141a; }
+html[data-theme="dark"] .site-header {
+  background: rgba(17, 19, 26, 0.88);
+  border-bottom-color: var(--line);
+}
+html[data-theme="dark"] .top-nav button:hover { background: rgba(255, 255, 255, 0.075); color: var(--ink); }
+html[data-theme="dark"] .top-progress { background: rgba(255, 255, 255, 0.055); }
+html[data-theme="dark"] .top-progress__track { background: rgba(255, 255, 255, 0.14); }
+html[data-theme="dark"] .skip-link { background: var(--ink); color: #17191f; }
+html[data-theme="dark"] .brand-seal { color: #17191f; }
+html[data-theme="dark"] .btn-primary {
+  background: var(--ink);
+  color: #17191f;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+html[data-theme="dark"] .btn-primary:hover { background: var(--red); color: #12141a; }
+html[data-theme="dark"] .btn-secondary { background: rgba(255, 255, 255, 0.055); border-color: var(--line-strong); color: var(--ink); }
+html[data-theme="dark"] .btn-secondary:hover { background: var(--card); border-color: var(--ink); }
+html[data-theme="dark"] .btn-danger-soft { background: rgba(255, 255, 255, 0.05); border-color: var(--line); color: var(--red-deep); }
+html[data-theme="dark"] .btn-danger-soft:hover { background: rgba(255, 255, 255, 0.09); }
+html[data-theme="dark"] .chip.is-active,
+html[data-theme="dark"] .chip[aria-pressed="true"],
+html[data-theme="dark"] .level-tag--core,
+html[data-theme="dark"] .deck-tab.is-active,
+html[data-theme="dark"] .badge--core,
+html[data-theme="dark"] .tag-b { color: #17191f; }
+html[data-theme="dark"] .chip:hover { border-color: var(--ink); color: var(--ink); }
+html[data-theme="dark"] .sheet { border-color: rgba(255, 255, 255, 0.14); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+html[data-theme="dark"] .feature-card {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 32px 68px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+html[data-theme="dark"] .float-tag {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .tag-a { background: #f5dfbe; color: #51402b; }
+html[data-theme="dark"] .hero-art::after { background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.18), transparent); }
+html[data-theme="dark"] .hero-art .mini-seal { background: rgba(255, 255, 255, 0.06); }
+html[data-theme="dark"] .hero-art::before { background: radial-gradient(circle, color-mix(in srgb, var(--red) 17%, transparent), rgba(216, 184, 125, 0.08) 46%, transparent 70%); }
+html[data-theme="dark"] .era-item {
+  background: color-mix(in srgb, var(--tint) 15%, var(--card));
+  border-color: var(--line);
+}
+html[data-theme="dark"] .era-item:hover { box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3); }
+html[data-theme="dark"] .era-item__foot { border-top-color: var(--line); }
+html[data-theme="dark"] .mini-bar { background: rgba(255, 255, 255, 0.13); }
+html[data-theme="dark"] .atlas-card { border-color: var(--line); }
+html[data-theme="dark"] .atlas-card:hover { box-shadow: 0 17px 38px rgba(0, 0, 0, 0.35); }
+html[data-theme="dark"] .search-input,
+html[data-theme="dark"] .quiz-option,
+html[data-theme="dark"] .teacher-fill__input,
+html[data-theme="dark"] .wrong-item { background: #161922; }
+html[data-theme="dark"] .search-input { color: var(--ink); }
+html[data-theme="dark"] .search-input::placeholder { color: #8d887b; }
+html[data-theme="dark"] .search-input:focus,
+html[data-theme="dark"] .quiz-option:not(:disabled):hover,
+html[data-theme="dark"] .teacher-fill__input:focus {
+  background: #1e222d;
+  border-color: var(--line-strong);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.07);
+}
+html[data-theme="dark"] .empty-state,
+html[data-theme="dark"] .deck-tabs,
+html[data-theme="dark"] .tl-jump button { background: rgba(255, 255, 255, 0.05); }
+html[data-theme="dark"] .deck-tab:hover { background: rgba(255, 255, 255, 0.09); }
+html[data-theme="dark"] .learn-line { background: rgba(255, 255, 255, 0.12); }
+html[data-theme="dark"] .study-card { border-color: var(--line); }
+html[data-theme="dark"] .study-rule { background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04) 70%, transparent); }
+html[data-theme="dark"] .point { border-bottom-color: var(--line); }
+html[data-theme="dark"] .study-foot { border-top-color: var(--line); }
+html[data-theme="dark"] .related-chip { background: rgba(255, 255, 255, 0.06); }
+html[data-theme="dark"] .related-chip:hover { background: rgba(255, 255, 255, 0.11); }
+html[data-theme="dark"] .memory-box { background: color-mix(in srgb, var(--tint) 15%, var(--card)); }
+html[data-theme="dark"] .kind-tag,
+html[data-theme="dark"] .badge--kind { background: color-mix(in srgb, var(--tint) 15%, var(--card)); }
+html[data-theme="dark"] .status::before { background: var(--muted); }
+html[data-theme="dark"] .tl-list { border-left-color: var(--line-strong); }
+html[data-theme="dark"] .tl-card { border-color: var(--line); }
+html[data-theme="dark"] .tl-card:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); }
+html[data-theme="dark"] .tl-jump button:hover { background: var(--card); }
+html[data-theme="dark"] .finish-card { border-color: var(--line); }
+html[data-theme="dark"] .quiz-era-btn { background: color-mix(in srgb, var(--tint) 15%, var(--card)); }
+html[data-theme="dark"] .quiz-era-btn:hover { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3); }
+html[data-theme="dark"] .quiz-emblem {
+  background: color-mix(in srgb, var(--red) 13%, var(--card));
+  border-color: color-mix(in srgb, var(--red) 42%, transparent);
+  box-shadow: inset 0 0 0 7px var(--card), inset 0 0 0 8px color-mix(in srgb, var(--red) 24%, transparent);
+}
+html[data-theme="dark"] .quiz-emblem span { color: var(--muted); }
+html[data-theme="dark"] .quiz-progress-track { background: rgba(255, 255, 255, 0.12); }
+html[data-theme="dark"] .quiz-option.is-correct { border-color: #4b8b6a; background: #15271f; color: #c8efdb; }
+html[data-theme="dark"] .quiz-option.is-wrong { border-color: #b85a4c; background: #2a191b; color: #ffc4ba; }
+html[data-theme="dark"] .quiz-option.is-correct .opt-letter,
+html[data-theme="dark"] .quiz-option.is-wrong .opt-letter { color: #12141a; }
+html[data-theme="dark"] .quiz-feedback { background: #15251d; border-left-color: #4b8b6a; }
+html[data-theme="dark"] .quiz-feedback.is-wrong { background: #2a191b; border-left-color: #c45a42; }
+html[data-theme="dark"] .wrong-item { border-color: var(--line); border-left-color: color-mix(in srgb, var(--red) 65%, transparent); }
+html[data-theme="dark"] .wrong-item .right-label { color: var(--green); }
+html[data-theme="dark"] .score-ring { background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), rgba(255, 255, 255, 0.12) 0); }
+html[data-theme="dark"] .teacher-fill__input.is-correct { background: #15271f; border-color: #4b8b6a; }
+html[data-theme="dark"] .teacher-fill__input.is-wrong { background: #2a191b; border-color: #b85a4c; }
+html[data-theme="dark"] .teacher-note { border-top-color: var(--line); }
+html[data-theme="dark"] .quiz-final-entry {
+  background: linear-gradient(135deg, #192132 0%, #1b1f29 62%, #1c2029 100%);
+  border-color: color-mix(in srgb, var(--red) 36%, var(--line));
+  border-left-color: var(--red);
+}
+html[data-theme="dark"] .bottom-nav {
+  background: rgba(17, 19, 26, 0.94);
+  border-top-color: var(--line);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .bottom-nav button { color: #989284; }
+html[data-theme="dark"] .bottom-nav button.is-active { color: var(--red-deep); background: color-mix(in srgb, var(--red) 14%, transparent); }
+html[data-theme="dark"] .site-footer { border-top-color: var(--line); }
+
+/* 每张卡片自带的 --accent（数据里的深色课程色）在暗底上提亮，保留各自色相 */
+html[data-theme="dark"] .era-item__top,
+html[data-theme="dark"] .pick-meta,
+html[data-theme="dark"] .pick-cta,
+html[data-theme="dark"] .kind-tag,
+html[data-theme="dark"] .atlas-card__era,
+html[data-theme="dark"] .open-hint,
+html[data-theme="dark"] .badge--kind,
+html[data-theme="dark"] .badge--era,
+html[data-theme="dark"] .study-short,
+html[data-theme="dark"] .point-no,
+html[data-theme="dark"] .point-label,
+html[data-theme="dark"] .memory-head,
+html[data-theme="dark"] .tl-jump b,
+html[data-theme="dark"] .tl-era-no,
+html[data-theme="dark"] .tl-era-q,
+html[data-theme="dark"] .tl-card__meta,
+html[data-theme="dark"] .quiz-era-no,
+html[data-theme="dark"] .quiz-era-btn small,
+html[data-theme="dark"] .pick:hover,
+html[data-theme="dark"] .quiz-era-btn:hover,
+html[data-theme="dark"] .related-chip:hover,
+html[data-theme="dark"] .tl-jump button:hover { color: color-mix(in srgb, var(--accent) 58%, #fff); }
+
+/* 主题切换按钮（部署页放在返回条右侧；单文件独立打开时固定在右下） */
+.site-back-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+html[data-theme="dark"] .site-back-strip { background: #12141a; border-bottom-color: rgba(255, 255, 255, 0.12); }
+html[data-theme="dark"] .site-back-strip a { color: #a8a295; }
+html[data-theme="dark"] .site-back-strip a:hover { color: var(--red); }
+.site-theme-switch,
+.site-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font: 600 12px/1.2 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.site-theme-switch:hover,
+.site-theme-toggle:hover { color: var(--red); border-color: var(--red); }
+.site-theme-switch .theme-ico,
+.site-theme-toggle .theme-ico { font-size: 14px; line-height: 1; font-family: var(--sans); }
+.site-theme-toggle { position: fixed; right: 16px; bottom: 20px; z-index: 70; box-shadow: var(--shadow-soft); }
+@media (max-width: 900px) {
+  .site-theme-toggle { bottom: 78px; }
+}
+@media (max-width: 600px) {
+  .site-back-strip { padding: 7px 17px; }
+  .site-theme-switch { min-height: 28px; padding: 3px 9px; font-size: 11.5px; }
+}
+@media print {
+  .site-theme-switch, .site-theme-toggle { display: none !important; }
+}

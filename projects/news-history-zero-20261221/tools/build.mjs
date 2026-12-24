@@ -7,7 +7,7 @@ const src = path.join(root, 'src');
 const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, { recursive: true });
 
-const template = fs.readFileSync(path.join(src, 'index.html'), 'utf8');
+let template = fs.readFileSync(path.join(src, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(src, 'styles.css'), 'utf8');
 const data = fs.readFileSync(path.join(src, 'data.js'), 'utf8');
 const expandPath = path.join(src, 'expand.js');
@@ -29,13 +29,18 @@ if (fs.existsSync(fontPath)) {
   ].join('\n');
 }
 
-const safeCss = css.replace('/*__FONT_FACE__*/', () => fontFace);
+const themeCss = fs.readFileSync(path.join(src, 'theme.css'), 'utf8');
+const safeCss = (css + '\n' + themeCss).replace('/*__FONT_FACE__*/', () => fontFace);
 const safeData = (data + '\n' + expand).replace(/<\/script/gi, '<\\/script');
-const safeApp = app.replace(/<\/script/gi, '<\\/script');
+const themeJs = fs.readFileSync(path.join(src, 'theme.js'), 'utf8');
+const safeApp = (app + '\n' + themeJs).replace(/<\/script/gi, '<\\/script');
 const iconPath = path.join(root, 'assets', 'apple-touch-icon.png');
 const appleIconTag = fs.existsSync(iconPath)
   ? '<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,' + fs.readFileSync(iconPath).toString('base64') + '">'
   : '';
+
+const themeHead = fs.readFileSync(path.join(src, 'theme-head.js'), 'utf8');
+template = template.replace('</head>', '<script>\n' + themeHead.replace(/<\/script/gi, '<\\/script') + '\n</script>\n</head>');
 
 let html = template
   .replace('<!--__APPLE_ICON__-->', () => appleIconTag)
@@ -43,7 +48,7 @@ let html = template
   .replace('/*__DATA__*/', () => safeData)
   .replace('/*__APP__*/', () => safeApp);
 
-const outName = '中国新闻史-手机离线版.html';
+const outName = process.env.OUT_NAME || '中国新闻史-手机离线版.html';
 const outPath = path.join(dist, outName);
 fs.writeFileSync(outPath, html, 'utf8');
 const stat = fs.statSync(outPath);
