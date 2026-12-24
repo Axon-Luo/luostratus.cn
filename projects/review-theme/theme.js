@@ -1,7 +1,7 @@
-/* 复习站亮暗主题桥：与站点共用 localStorage 的 pref-theme（light/dark/auto） */
+/* 学习页亮暗主题桥：每个功能页使用自己的 localStorage 键，独立于站点主题 */
 (function () {
   'use strict';
-  var KEY = 'pref-theme';
+  var KEY = window.__STUDY_THEME_KEY || 'study-theme';
   var root = document.documentElement;
   var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   var button = null;

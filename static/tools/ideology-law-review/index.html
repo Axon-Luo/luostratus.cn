@@ -766,7 +766,7 @@ main { min-height: calc(100vh - 76px); outline: none; }
 }
 
 /* ============================================================
-   复习站暗色主题 · 跟随站点 pref-theme
+   学习站暗色主题 · 独立亮暗设置
    结构沿用「墨夜纸灯」：深墨蓝底、暖白字、课程强调色提亮，
    书页插画保留暖纸质感作为暗色里的视觉焦点。
    #f29aa5 / #ffc0c7 由各课程主题填入。
@@ -989,12 +989,14 @@ html[data-theme="dark"] .site-back-strip a:hover { color: var(--red); }
   </style>
 <script>
 (function () {
+  var KEY = 'study-theme:ideology-law';
+  window.__STUDY_THEME_KEY = KEY;
   var theme = 'dark';
   try {
-    var mode = localStorage.getItem('pref-theme');
+    var mode = localStorage.getItem(KEY);
     if (mode === 'light' || mode === 'dark') theme = mode;
     else if (mode === 'auto') theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  } catch (e) { /* 默认跟随站点：未设置时为深色 */ }
+  } catch (e) { /* 默认深色，仅读取本功能自己的主题键 */ }
   document.documentElement.dataset.theme = theme;
 })();
 
@@ -3574,10 +3576,10 @@ window.COURSE_UI = {
   renderRoute();
 })();
 
-/* 复习站亮暗主题桥：与站点共用 localStorage 的 pref-theme（light/dark/auto） */
+/* 学习页亮暗主题桥：每个功能页使用自己的 localStorage 键，独立于站点主题 */
 (function () {
   'use strict';
-  var KEY = 'pref-theme';
+  var KEY = window.__STUDY_THEME_KEY || 'study-theme';
   var root = document.documentElement;
   var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   var button = null;
