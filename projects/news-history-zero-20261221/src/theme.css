@@ -173,8 +173,10 @@ html[data-theme="dark"] .quiz-era-btn:hover,
 html[data-theme="dark"] .related-chip:hover,
 html[data-theme="dark"] .tl-jump button:hover { color: color-mix(in srgb, var(--accent) 58%, #fff); }
 
-/* 主题切换按钮（部署页放在返回条右侧；单文件独立打开时固定在右下） */
+/* 主题切换按钮（放进应用标题栏右侧；无标题栏时退回返回条或右下角） */
 .site-back-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.header-inner.has-theme-switch { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 14px; }
+.header-inner.has-theme-switch .site-theme-switch { justify-self: end; flex: 0 0 auto; }
 html[data-theme="dark"] .site-back-strip { background: #12141a; border-bottom-color: rgba(255, 255, 255, 0.12); }
 html[data-theme="dark"] .site-back-strip a { color: #a8a295; }
 html[data-theme="dark"] .site-back-strip a:hover { color: var(--red); }
@@ -201,10 +203,17 @@ html[data-theme="dark"] .site-back-strip a:hover { color: var(--red); }
 .site-theme-toggle { position: fixed; right: 16px; bottom: 20px; z-index: 70; box-shadow: var(--shadow-soft); }
 @media (max-width: 900px) {
   .site-theme-toggle { bottom: 78px; }
+  .header-inner.has-theme-switch { grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; }
+}
+@media (max-width: 720px) {
+  .header-inner.has-theme-switch { gap: 7px; }
+  .header-inner.has-theme-switch .site-theme-switch { min-height: 32px; padding: 4px 7px; }
+  .header-inner.has-theme-switch .site-theme-switch .theme-txt { display: none; }
 }
 @media (max-width: 600px) {
   .site-back-strip { padding: 7px 17px; }
   .site-theme-switch { min-height: 28px; padding: 3px 9px; font-size: 11.5px; }
+  .header-inner.has-theme-switch .site-theme-switch { min-height: 32px; padding: 4px 7px; }
 }
 @media print {
   .site-theme-switch, .site-theme-toggle { display: none !important; }

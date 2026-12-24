@@ -50,6 +50,16 @@
     return node;
   }
   function ensureButton() {
+    var header = document.querySelector('.site-header .header-inner') || document.querySelector('.header-inner');
+    if (header) {
+      button = header.querySelector('.site-theme-switch');
+      if (!button) {
+        button = createButton('site-theme-switch');
+        header.appendChild(button);
+      }
+      header.classList.add('has-theme-switch');
+      return;
+    }
     var strip = document.querySelector('.site-back-strip');
     if (strip) {
       button = strip.querySelector('.site-theme-switch');
