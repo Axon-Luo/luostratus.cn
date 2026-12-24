@@ -14,7 +14,7 @@
     var mode = storedMode();
     if (mode === 'light' || mode === 'dark') return mode;
     if (mode === 'auto') return systemDark() ? 'dark' : 'light';
-    return 'dark';
+    return 'light';
   }
   function updateButton(theme) {
     if (!button) return;
