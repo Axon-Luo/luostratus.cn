@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-27T02:52:34.848Z",
+  "files": [
+    {
+      "file": "中国新闻史-零基础识人识事-全面版-老师手记重点版.html",
+      "sourceBytes": 2049849,
+      "offline": true,
+      "fontLoaded": true,
+      "teacherNoteRendered": true,
+      "importantCount": 24,
+      "remoteRequests": [],
+      "browserErrors": []
+    },
+    {
+      "file": "中国新闻史-手机离线版-老师手记重点版.html",
+      "sourceBytes": 2056760,
+      "offline": true,
+      "fontLoaded": true,
+      "teacherNoteRendered": true,
+      "importantCount": 24,
+      "remoteRequests": [],
+      "browserErrors": []
+    }
+  ]
+}

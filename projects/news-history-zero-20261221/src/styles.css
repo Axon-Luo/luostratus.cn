@@ -741,3 +741,22 @@ main { min-height: calc(100vh - 76px); outline: none; }
   .study-card, .atlas-card, .finish-card { box-shadow: none; break-inside: avoid; }
   body::after { display: none; }
 }
+
+/* 2026-12-27 老师手记重点标记 */
+.important-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 7px; border-radius: 2px; background: var(--red); color: #fff8ed; font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; white-space: nowrap; }
+.badge--important { color: #fff8ed; background: var(--red); border-color: var(--red); }
+.key-tip--teacher { color: var(--red-deep); font-size: 12px; margin: 18px 0 0; line-height: 1.8; }
+.teacher-note { margin: 22px 0 0; padding: 17px 22px 16px; border: 1px solid rgba(174, 61, 43, 0.28); border-left: 4px solid var(--red); background: linear-gradient(100deg, rgba(174, 61, 43, 0.075), rgba(246, 238, 220, 0.45)); border-radius: 3px; }
+.teacher-note__head { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 16px; font-weight: 800; color: var(--red-deep); letter-spacing: 0.04em; }
+.teacher-note__star { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff8ed; font-size: 13px; }
+.teacher-note ul { margin: 10px 0 0; padding-left: 20px; list-style: disc; }
+.teacher-note li { margin: 6px 0; font-size: 14px; line-height: 1.85; color: var(--ink-2); }
+.teacher-note li::marker { color: var(--red); }
+.tl-star, .mini-star { display: inline-flex; align-items: center; padding: 1px 5px; border-radius: 2px; background: rgba(174, 61, 43, 0.10); color: var(--red-deep); font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }
+.tl-star { margin-left: 2px; }
+.pick-meta .mini-star { font-size: 10px; }
+@media (max-width: 600px) {
+  .teacher-note { padding: 14px 15px; }
+  .teacher-note__head { font-size: 15px; }
+  .teacher-note li { font-size: 13.5px; }
+}

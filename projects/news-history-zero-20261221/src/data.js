@@ -747,6 +747,7 @@ const COURSE = {
 if (typeof module !== 'undefined' && module.exports) {
   require('./expand.js')(COURSE);
   require('./supplement.js')(COURSE);
+  require('./handwritten.js')(COURSE);
   module.exports = COURSE;
 }
 if (typeof window !== 'undefined') window.NEWS_HISTORY_COURSE = COURSE;
