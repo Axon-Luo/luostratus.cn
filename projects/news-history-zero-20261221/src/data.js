@@ -1,4 +1,4 @@
-/* 仅作零基础入门学习。 */
+/* 内容依据用户提供的《中国新闻史 · 期末复习知识点》整理，仅作零基础入门学习。 */
 const COURSE = {
   meta: {
     title: '中国新闻史 · 零基础识人识事',
@@ -746,6 +746,7 @@ const COURSE = {
 
 if (typeof module !== 'undefined' && module.exports) {
   require('./expand.js')(COURSE);
+  require('./supplement.js')(COURSE);
   module.exports = COURSE;
 }
 if (typeof window !== 'undefined') window.NEWS_HISTORY_COURSE = COURSE;

@@ -253,12 +253,12 @@
       '<div class="home view-enter">' +
         '<section class="hero">' +
           '<div class="hero-copy">' +
-            '<div class="issue-line"><span class="issue-stamp">期末特刊</span><span>中国新闻史 · 零基础读本</span><span class="issue-dot"></span><span>全面版 · NO. 002</span></div>' +
+            '<div class="issue-line"><span class="issue-stamp">期末特刊</span><span>中国新闻史 · 零基础读本</span><span class="issue-dot"></span><span>增补版 · NO. 003</span></div>' +
             '<h1><span>先认识人，</span><span class="accent-line">再读懂事。</span></h1>' +
-            '<p class="hero-lead">不背年代，不卷细节。沿着六个时代，认识 <strong>' + CORE.length + ' 张核心人物与事件卡</strong>，把一张报纸读成一群人的选择。</p>' +
+            '<p class="hero-lead">不背年代，不卷细节。沿着' + DATA.eras.length + ' 个板块，认识 <strong>' + CORE.length + ' 张核心人物与事件卡</strong>，把一张报纸读成一群人的选择。</p>' +
             '<div class="hero-cta">' + primary + secondary + '</div>' +
             '<div class="hero-meta">' +
-              '<div><strong>' + DATA.eras.length + '</strong><span>个时代</span></div>' +
+              '<div><strong>' + DATA.eras.length + '</strong><span>个板块</span></div>' +
               '<div><strong>' + CARDS.length + '</strong><span>张知识卡</span></div>' +
               '<div><strong>' + CORE.length + '</strong><span>张先认核心</span></div>' +
             '</div>' +
@@ -286,7 +286,7 @@
         '</section>' +
 
         '<section class="home-section home-section--route" aria-labelledby="route-title">' +
-          '<div class="section-head"><div><p class="eyebrow">Six chapters · 六个时代</p><h2 id="route-title">一条时间线，先有个大概。</h2></div><p class="section-note">点任一时代，只看这一段的卡片。每完成一张核心卡，上面的进度就会往前走。</p></div>' +
+          '<div class="section-head"><div><p class="eyebrow">Course map · ' + DATA.eras.length + ' 个板块</p><h2 id="route-title">一条主线，再加两块冲刺。</h2></div><p class="section-note">点任一板块，只看这一段的卡片。每完成一张核心卡，上面的进度就会往前走。</p></div>' +
           '<div class="era-path">' + eraHtml + '</div>' +
         '</section>' +
 
@@ -343,7 +343,7 @@
   function renderAtlas() {
     const kindCounts = { all: CARDS.length, person: 0, group: 0, event: 0 };
     CARDS.forEach(function (c) { kindCounts[c.kind] += 1; });
-    const eraChips = '<button class="chip is-active" type="button" data-atlas-era="all" aria-pressed="true">全部时代</button>' + DATA.eras.map(function (e) {
+    const eraChips = '<button class="chip is-active" type="button" data-atlas-era="all" aria-pressed="true">全部板块</button>' + DATA.eras.map(function (e) {
       return '<button class="chip" type="button" data-atlas-era="' + e.id + '" aria-pressed="false">' + e.no + ' · ' + esc(e.name) + '</button>';
     }).join('');
     const kindChips = [
@@ -360,7 +360,7 @@
         '<header class="view-head">' +
           '<p class="eyebrow">Atlas · 全图鉴</p>' +
           '<h1>' + CARDS.length + ' 张卡，随时回来查。</h1>' +
-          '<p>先认核心 ' + CORE.length + ' 张，学有余力再翻 ' + MORE.length + ' 张拓展卡。可以按时代、类型筛选，也可以直接搜一个人名、报刊名或关键词。</p>' +
+          '<p>先认核心 ' + CORE.length + ' 张，学有余力再翻 ' + MORE.length + ' 张拓展卡。可以按板块、类型筛选，也可以直接搜一个人名、报刊名或关键词。</p>' +
         '</header>' +
         '<div class="atlas-toolbox" role="search">' +
           '<div class="search-row">' +
@@ -376,7 +376,7 @@
             '<button class="text-btn" type="button" data-action="atlas-reset" id="atlas-reset" hidden>重置筛选</button>' +
           '</div>' +
           '<div class="filter-row">' +
-            '<span class="filter-label">时代</span>' + eraChips +
+            '<span class="filter-label">板块</span>' + eraChips +
           '</div>' +
         '</div>' +
         '<div class="atlas-count-row"><p class="atlas-count" id="atlas-count" aria-live="polite"></p><span class="atlas-hint">卡片左下角小圆点：灰 = 未读 · 绿 = 有印象 · 红 = 再看一眼</span></div>' +
@@ -676,7 +676,7 @@
           '<p class="eyebrow">Timeline · 一条主线</p>' +
           '<h1>把人和事，放回时间里。</h1>' +
           '<p>不需要记每个年代。只要知道谁在前、谁在后：先有外报东来，才有国人办报；先有政论时代的喧哗，才有新闻时代的记者。点任意一张卡，就进入学习。</p>' +
-          '<div class="tl-jump" aria-label="跳到某个时代">' + jump + '</div>' +
+          '<div class="tl-jump" aria-label="跳到某个板块">' + jump + '</div>' +
         '</header>' +
         '<div class="tl-wrap">' + eras + '</div>' +
       '</section>';
@@ -703,7 +703,7 @@
     if (QUIZ.mode === 'random20') return '随机 20 题';
     if (QUIZ.mode === 'era') {
       const era = ERA_BY_ID.get(QUIZ.era);
-      return era ? '专项 · ' + era.no + ' ' + era.name : '按时代专项';
+      return era ? '专项 · ' + era.no + ' ' + era.name : '按板块专项';
     }
     return '随机 10 题';
   }
@@ -790,7 +790,7 @@
         '<div class="quiz-intro">' +
           '<div class="quiz-intro__copy">' +
             '<h2>看线索，猜人物或事件。</h2>' +
-            '<p>从 ' + DATA.quiz.length + ' 道题库里抽 10 道或 20 道，也可以把全部题目做一遍，或按时代专项练习。选项都是四选一，答完立刻告诉你答案，还附一句解释和该回哪张卡。</p>' +
+            '<p>从 ' + DATA.quiz.length + ' 道题库里抽 10 道或 20 道，也可以把全部题目做一遍，或按板块专项练习。选项都是四选一，答完立刻告诉你答案，还附一句解释和该回哪张卡。</p>' +
             '<ul class="quiz-bullets"><li>答错不扣分，只把那张卡记进“错题再看”。</li><li>每道题都对应一张学习卡，可以点回去补印象。</li><li>不限时，可以慢慢想；也可以凭第一感觉选。</li></ul>' +
             '<div class="quiz-start-actions">' +
               '<button class="btn btn-primary" type="button" data-quiz-start="random">随机 10 题<span class="arrow" aria-hidden="true">→</span></button>' +
@@ -802,7 +802,7 @@
           '<div class="quiz-emblem" aria-hidden="true"><b>？</b><span>CLUE · THINK · PICK</span></div>' +
         '</div>' +
         '<div class="quiz-era-panel">' +
-          '<div class="quiz-era-head"><h3>按时代专项练习</h3><span>' + CARDS.length + ' 张学习卡，每张都有对应题目</span></div>' +
+          '<div class="quiz-era-head"><h3>按板块专项练习</h3><span>' + CARDS.length + ' 张学习卡 · 题目只考课程知识</span></div>' +
           '<div class="quiz-era-grid">' + eraButtons + '</div>' +
         '</div>' +
         '<p class="key-tip" style="margin-top:22px">小测不是正式考试，只是帮你把名字和事件对上号。</p>' +
@@ -892,7 +892,7 @@
           '</div>' +
           '<div class="result-actions">' +
             (wrong.length ? '<button class="btn btn-primary" type="button" data-quiz-start="wrong">只练错题 · ' + wrong.length + ' 道<span class="arrow" aria-hidden="true">→</span></button>' : '') +
-            ((QUIZ.mode === 'era' && QUIZ.era) ? '<button class="btn btn-secondary" type="button" data-quiz-start="era" data-quiz-era="' + QUIZ.era + '">本时代再练一次</button>' : '') +
+            ((QUIZ.mode === 'era' && QUIZ.era) ? '<button class="btn btn-secondary" type="button" data-quiz-start="era" data-quiz-era="' + QUIZ.era + '">本板块再练一次</button>' : '') +
             '<button class="btn ' + (wrong.length ? 'btn-secondary' : 'btn-primary') + '" type="button" data-quiz-start="random">随机再来 10 题' + (wrong.length ? '' : '<span class="arrow" aria-hidden="true">→</span>') + '</button>' +
             '<button class="btn btn-secondary" type="button" data-quiz-start="random20">随机 20 题</button>' +
             '<button class="btn btn-secondary" type="button" data-quiz-start="all">全部 ' + DATA.quiz.length + ' 题</button>' +

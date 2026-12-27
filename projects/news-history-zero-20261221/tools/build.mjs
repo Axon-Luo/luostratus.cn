@@ -7,11 +7,14 @@ const src = path.join(root, 'src');
 const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, { recursive: true });
 
-let template = fs.readFileSync(path.join(src, 'index.html'), 'utf8');
-const css = fs.readFileSync(path.join(src, 'styles.css'), 'utf8');
+const styleDir = process.env.STYLE === 'comprehensive' ? path.join(root, 'v3-comprehensive-style') : src;
+let template = fs.readFileSync(path.join(styleDir, 'index.html'), 'utf8');
+const css = fs.readFileSync(path.join(styleDir, 'styles.css'), 'utf8');
 const data = fs.readFileSync(path.join(src, 'data.js'), 'utf8');
 const expandPath = path.join(src, 'expand.js');
 const expand = fs.existsSync(expandPath) ? fs.readFileSync(expandPath, 'utf8') : '';
+const supplementPath = path.join(src, 'supplement.js');
+const supplement = fs.existsSync(supplementPath) ? fs.readFileSync(supplementPath, 'utf8') : '';
 const app = fs.readFileSync(path.join(src, 'app.js'), 'utf8');
 const fontPath = path.join(root, 'assets', 'JHSong-subset.ttf');
 
@@ -31,7 +34,7 @@ if (fs.existsSync(fontPath)) {
 
 const themeCss = fs.readFileSync(path.join(src, 'theme.css'), 'utf8');
 const safeCss = (css + '\n' + themeCss).replace('/*__FONT_FACE__*/', () => fontFace);
-const safeData = (data + '\n' + expand).replace(/<\/script/gi, '<\\/script');
+const safeData = (data + '\n' + expand + '\n' + supplement).replace(/<\/script/gi, '<\\/script');
 const themeJs = fs.readFileSync(path.join(src, 'theme.js'), 'utf8');
 const safeApp = (app + '\n' + themeJs).replace(/<\/script/gi, '<\\/script');
 const iconPath = path.join(root, 'assets', 'apple-touch-icon.png');
@@ -52,4 +55,4 @@ const outName = process.env.OUT_NAME || '中国新闻史-手机离线版.html';
 const outPath = path.join(dist, outName);
 fs.writeFileSync(outPath, html, 'utf8');
 const stat = fs.statSync(outPath);
-console.log(JSON.stringify({ out: outPath, bytes: stat.size, fontEmbedded: fs.existsSync(fontPath), homeScreenIcon: fs.existsSync(iconPath) }, null, 2));
+console.log(JSON.stringify({ out: outPath, bytes: stat.size, fontEmbedded: fs.existsSync(fontPath), homeScreenIcon: html.includes('rel="apple-touch-icon"') }, null, 2));

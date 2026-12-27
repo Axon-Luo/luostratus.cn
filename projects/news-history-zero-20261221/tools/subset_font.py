@@ -11,8 +11,10 @@ OUT = ROOT / "assets" / "JHSong-subset.ttf"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 chars = set()
-for name in ["index.html", "styles.css", "data.js", "expand.js", "app.js"]:
-    chars.update((ROOT / "src" / name).read_text(encoding="utf-8"))
+for name in ["index.html", "styles.css", "data.js", "expand.js", "supplement.js", "app.js"]:
+    path = ROOT / "src" / name
+    if path.exists():
+        chars.update(path.read_text(encoding="utf-8"))
 chars.update(" 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,:;!?()[]{}<>+-=/%&'\"")
 # Common punctuation/characters assembled dynamically at runtime.
 chars.update("第张题道个条轮次已认想再看有印象未读打开卡片回到首页继续下一上一全部随机错题结果良好")
