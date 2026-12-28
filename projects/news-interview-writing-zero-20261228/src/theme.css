@@ -218,3 +218,32 @@ html[data-theme="dark"] .site-back-strip a:hover { color: var(--red); }
 @media print {
   .site-theme-switch, .site-theme-toggle { display: none !important; }
 }
+
+/* ---------- 返回小功能：标题栏左侧（2026-12-28） ---------- */
+.header-inner { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+.header-inner.has-theme-switch { grid-template-columns: auto auto minmax(0, 1fr) auto auto; }
+.site-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 2px;
+  color: var(--muted);
+  font: 600 12px/1.2 var(--sans);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: color 0.18s ease;
+}
+.site-back-link:hover { color: var(--red); }
+.site-back-link .site-back-arrow { font-family: var(--sans); font-size: 14px; line-height: 1; }
+@media (max-width: 900px) {
+  .header-inner { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .header-inner.has-theme-switch { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+}
+@media (max-width: 600px) {
+  .site-back-link { padding: 6px 0; min-height: 32px; }
+  .site-back-link .site-back-text { display: none; }
+  .site-back-link .site-back-arrow { font-size: 16px; }
+  .site-back-link ~ .top-progress .top-progress__track { display: none; }
+}

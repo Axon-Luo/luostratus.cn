@@ -1012,6 +1012,35 @@ html[data-theme="dark"] .site-back-strip a:hover { color: var(--red); }
   .site-theme-switch, .site-theme-toggle { display: none !important; }
 }
 
+/* ---------- 返回小功能：标题栏左侧（2026-12-28） ---------- */
+.header-inner { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+.header-inner.has-theme-switch { grid-template-columns: auto auto minmax(0, 1fr) auto auto; }
+.site-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 2px;
+  color: var(--muted);
+  font: 600 12px/1.2 var(--sans);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: color 0.18s ease;
+}
+.site-back-link:hover { color: var(--red); }
+.site-back-link .site-back-arrow { font-family: var(--sans); font-size: 14px; line-height: 1; }
+@media (max-width: 900px) {
+  .header-inner { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .header-inner.has-theme-switch { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+}
+@media (max-width: 600px) {
+  .site-back-link { padding: 6px 0; min-height: 32px; }
+  .site-back-link .site-back-text { display: none; }
+  .site-back-link .site-back-arrow { font-size: 16px; }
+  .site-back-link ~ .top-progress .top-progress__track { display: none; }
+}
+
   </style>
 <script>
 (function () {
@@ -1027,18 +1056,12 @@ html[data-theme="dark"] .site-back-strip a:hover { color: var(--red); }
 })();
 
 </script>
-<style id="site-back-style">
-.site-back-strip{background:#f6f1e7;border-bottom:1px solid rgba(29,30,27,.14);padding:8px 28px;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.4}
-.site-back-strip a{display:inline-flex;align-items:center;gap:5px;color:#766b5c;text-decoration:none;font-size:12px;letter-spacing:.02em}
-.site-back-strip a:hover{color:#1f5f5b}
-@media(max-width:600px){.site-back-strip{padding:7px 17px}}
-</style>
 </head>
 <body>
-  <div class="site-back-strip"><a href="/tools/">← 返回小功能</a></div>
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header" id="site-header">
     <div class="header-inner">
+      <a class="site-back-link" href="/tools/" aria-label="返回小功能" title="返回小功能"><span class="site-back-arrow" aria-hidden="true">←</span><span class="site-back-text">返回小功能</span></a>
       <button class="brand" type="button" data-nav="home" aria-label="新闻采访与写作，回到首页">
         <span class="brand-seal" aria-hidden="true">采写</span>
         <span class="brand-words"><strong>新闻采写</strong><small>从零开始 · 会采会写</small></span>
