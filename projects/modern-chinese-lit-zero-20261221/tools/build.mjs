@@ -12,6 +12,10 @@ const css = fs.readFileSync(path.join(src, 'styles.css'), 'utf8');
 const data = fs.readFileSync(path.join(src, 'data.js'), 'utf8');
 const expandPath = path.join(src, 'expand.js');
 const expand = fs.existsSync(expandPath) ? fs.readFileSync(expandPath, 'utf8') : '';
+const updatePath = path.join(src, 'update-20261228.js');
+const update = fs.existsSync(updatePath) ? fs.readFileSync(updatePath, 'utf8') : '';
+const extraUpdatePath = path.join(src, 'update-20261228-extra.js');
+const extraUpdate = fs.existsSync(extraUpdatePath) ? fs.readFileSync(extraUpdatePath, 'utf8') : '';
 const uiPath = path.join(src, 'ui.js');
 const ui = fs.existsSync(uiPath) ? fs.readFileSync(uiPath, 'utf8') : '';
 const exercisePath = path.join(src, 'teacher-exercise.js');
@@ -35,7 +39,7 @@ if (fs.existsSync(fontPath)) {
 
 const themeCss = fs.readFileSync(path.join(src, 'theme.css'), 'utf8');
 const safeCss = (css + '\n' + themeCss).replace('/*__FONT_FACE__*/', () => fontFace);
-const safeData = (data + '\n' + expand + '\n' + ui + '\n' + exercise).replace(/<\/script/gi, '<\\/script');
+const safeData = (data + '\n' + expand + '\n' + update + '\n' + extraUpdate + '\n' + ui + '\n' + exercise).replace(/<\/script/gi, '<\\/script');
 const themeJs = fs.readFileSync(path.join(src, 'theme.js'), 'utf8');
 const safeApp = (app + '\n' + themeJs).replace(/<\/script/gi, '<\\/script');
 const iconPath = path.join(root, 'assets', 'apple-touch-icon.png');

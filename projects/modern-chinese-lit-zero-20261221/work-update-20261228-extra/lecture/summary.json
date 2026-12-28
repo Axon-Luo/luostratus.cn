@@ -1,0 +1,15 @@
+{
+  "paragraphs": 70,
+  "tables": 2,
+  "drawings": 0,
+  "images": 0,
+  "sections": 1,
+  "characters": 7271,
+  "blocks": 72,
+  "styles": [
+    "Heading 1",
+    "Heading 2",
+    "Normal",
+    "Title"
+  ]
+}
