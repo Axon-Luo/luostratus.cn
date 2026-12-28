@@ -14,6 +14,8 @@ const expandPath = path.join(src, 'expand.js');
 const expand = fs.existsSync(expandPath) ? fs.readFileSync(expandPath, 'utf8') : '';
 const uiPath = path.join(src, 'ui.js');
 const ui = fs.existsSync(uiPath) ? fs.readFileSync(uiPath, 'utf8') : '';
+const updatePath = path.join(src, 'update-20261228.js');
+const update = fs.existsSync(updatePath) ? fs.readFileSync(updatePath, 'utf8') : '';
 const app = fs.readFileSync(path.join(src, 'app.js'), 'utf8');
 const fontPath = path.join(root, 'assets', 'JHSong-subset.ttf');
 
@@ -33,7 +35,7 @@ if (fs.existsSync(fontPath)) {
 
 const themeCss = fs.readFileSync(path.join(src, 'theme.css'), 'utf8');
 const safeCss = (css + '\n' + themeCss).replace('/*__FONT_FACE__*/', () => fontFace);
-const safeData = (data + '\n' + expand + '\n' + ui).replace(/<\/script/gi, '<\\/script');
+const safeData = (data + '\n' + expand + '\n' + update + '\n' + ui).replace(/<\/script/gi, '<\\/script');
 const themeJs = fs.readFileSync(path.join(src, 'theme.js'), 'utf8');
 const safeApp = (app + '\n' + themeJs).replace(/<\/script/gi, '<\\/script');
 const iconPath = path.join(root, 'assets', 'apple-touch-icon.png');
@@ -50,7 +52,7 @@ let html = template
   .replace('/*__DATA__*/', () => safeData)
   .replace('/*__APP__*/', () => safeApp);
 
-const outName = process.env.OUT_NAME || '中国新闻史-手机离线版.html';
+const outName = process.env.OUT_NAME || '思想道德与法治-手机离线版.html';
 const outPath = path.join(dist, outName);
 fs.writeFileSync(outPath, html, 'utf8');
 const stat = fs.statSync(outPath);

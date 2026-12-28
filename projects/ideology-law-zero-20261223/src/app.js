@@ -255,7 +255,7 @@
       const era = ERA_BY_ID.get(card.era);
       return '' +
         '<button class="pick" type="button" data-open-card="' + card.id + '" data-deck="core" style="--accent:' + era.accent + ';--tint:' + era.tint + '">' +
-          '<span class="pick-meta"><span>' + esc(era.name) + '</span><span class="dot"></span><span>' + esc(kindLabel(card)) + '</span><span class="dot"></span><span>' + esc(card.period) + '</span></span>' +
+          '<span class="pick-meta"><span>' + esc(era.name) + '</span><span class="dot"></span><span>' + esc(kindLabel(card)) + '</span>' + (card.important ? '<span class="mini-star">★ 老师重点</span>' : '') + '<span class="dot"></span><span>' + esc(card.period) + '</span></span>' +
           '<h3>' + esc(card.title) + '</h3>' +
           '<p>' + esc(card.short) + '</p>' +
           '<span class="pick-cta"><span>' + (nextCore ? '下一张先认这张' : '再看一眼') + '</span><span aria-hidden="true">打开卡片 →</span></span>' +
@@ -309,13 +309,14 @@
         '</section>' +
 
         '<section class="home-quote"><div class="home-quote__inner"><span class="home-quote__mark" aria-hidden="true">“</span><p>' + esc(UI.quote || '先建立整体印象，再逐步把知识串起来。') + '</p></div></section>' +
+        (CARDS.some(function (c) { return c.important; }) ? '<p class="key-tip key-tip--teacher">★ 标有“老师重点”的卡片来自 2026-12-25 最后一课点名的高频考点；可在全图鉴筛选“只看老师重点”。</p>' : '') +
         (seenCore || doneCore ? '<p class="key-tip" style="margin-top:18px">已经认了 ' + seenCore + ' / ' + CORE.length + ' 张核心卡' + (reviewed.length ? '，还有 ' + reviewed.length + ' 张想再看一眼。' : '。按自己的节奏继续就好。') + '</p>' : '') +
       '</div>';
   }
 
   /* ---------------- Atlas ---------------- */
   function atlasBase() {
-    return { query: '', kind: 'all', coreOnly: false, era: 'all' };
+    return { query: '', kind: 'all', coreOnly: false, importantOnly: false, era: 'all' };
   }
 
   function resetAtlasFilters() {
@@ -327,12 +328,14 @@
     if (filter.era !== 'all' && card.era !== filter.era) return false;
     if (filter.kind !== 'all' && card.kind !== filter.kind) return false;
     if (filter.coreOnly && card.level !== 'core') return false;
+    if (filter.importantOnly && !card.important) return false;
     const query = filter.query.trim().toLowerCase();
     if (!query) return true;
     const era = ERA_BY_ID.get(card.era);
     const haystack = [card.title, card.short, card.lead, card.period, kindLabel(card), era.name].concat(
       card.points.map(function (p) { return p.label + ' ' + p.text; }),
-      card.memory
+      card.memory,
+      card.teacherNote || []
     ).join(' ').toLowerCase();
     return haystack.indexOf(query) !== -1;
   }
@@ -341,7 +344,7 @@
     const era = ERA_BY_ID.get(card.era);
     const status = statusInfo(card.id);
     const number = pad2(CARDS.indexOf(card) + 1);
-    const tags = '<span class="kind-tag">' + esc(kindLabel(card)) + '</span><span class="level-tag ' + (card.level === 'core' ? 'level-tag--core' : 'level-tag--more') + '">' + (card.level === 'core' ? '先认' : '拓展') + '</span>';
+    const tags = '<span class="kind-tag">' + esc(kindLabel(card)) + '</span><span class="level-tag ' + (card.level === 'core' ? 'level-tag--core' : 'level-tag--more') + '">' + (card.level === 'core' ? '先认' : '拓展') + '</span>' + (card.important ? '<span class="important-tag">★ 老师重点</span>' : '');
     return '' +
       '<button class="atlas-card" type="button" data-open-card="' + card.id + '" style="--accent:' + era.accent + ';--tint:' + era.tint + '" aria-label="打开卡片：' + esc(card.title) + '">' +
         '<span class="atlas-card__top"><span class="atlas-card__tags">' + tags + '</span><span class="atlas-card__num">' + number + ' / ' + CARDS.length + '</span></span>' +
@@ -386,6 +389,7 @@
             '<span class="filter-label">类型</span>' + kindChips +
             '<span class="filter-divider" aria-hidden="true"></span>' +
             '<button class="chip" type="button" data-atlas-core aria-pressed="false">只看先认 · ' + CORE.length + '</button>' +
+            '<button class="chip" type="button" data-atlas-important aria-pressed="false">只看老师重点 · ' + CARDS.filter(function (c) { return c.important; }).length + '</button>' +
             '<span class="filter-spacer"></span>' +
             '<button class="text-btn" type="button" data-action="atlas-reset" id="atlas-reset" hidden>重置筛选</button>' +
           '</div>' +
@@ -423,8 +427,13 @@
       coreBtn.classList.toggle('is-active', filter.coreOnly);
       coreBtn.setAttribute('aria-pressed', String(filter.coreOnly));
     }
+    const importantBtn = document.querySelector('[data-atlas-important]');
+    if (importantBtn) {
+      importantBtn.classList.toggle('is-active', filter.importantOnly);
+      importantBtn.setAttribute('aria-pressed', String(filter.importantOnly));
+    }
     const resetBtn = document.getElementById('atlas-reset');
-    if (resetBtn) resetBtn.hidden = !(filter.query || filter.kind !== 'all' || filter.coreOnly || filter.era !== 'all');
+    if (resetBtn) resetBtn.hidden = !(filter.query || filter.kind !== 'all' || filter.coreOnly || filter.importantOnly || filter.era !== 'all');
     const clearBtn = document.getElementById('atlas-clear');
     if (clearBtn) clearBtn.hidden = !filter.query;
   }
@@ -497,12 +506,14 @@
             '<div class="study-meta">' +
               '<span class="badge badge--kind">' + esc(kindLabel(card)) + '</span>' +
               '<span class="badge ' + (card.level === 'core' ? 'badge--core' : 'badge--more') + '">' + (card.level === 'core' ? '先认核心' : '拓展阅读') + '</span>' +
+              (card.important ? '<span class="badge badge--important">★ 老师重点</span>' : '') +
               '<span class="badge badge--era">' + era.no + ' · ' + esc(era.name) + ' · ' + esc(card.period) + '</span>' +
               '<span class="study-index">NO. ' + pad2(idx + 1) + ' / ' + deck.length + '</span>' +
             '</div>' +
             '<h2 class="study-title" id="study-title">' + esc(card.title) + '</h2>' +
             '<p class="study-short">' + esc(card.short) + '</p>' +
             '<p class="study-lead">' + esc(card.lead) + '</p>' +
+            (card.important && card.teacherNote ? '<section class="teacher-note" aria-label="老师重点高频说明"><div class="teacher-note__head"><span class="teacher-note__star" aria-hidden="true">★</span> 老师重点 · 高频说明</div><ul>' + card.teacherNote.map(function (note) { return '<li>' + esc(note) + '</li>'; }).join('') + '</ul></section>' : '') +
             '<hr class="study-rule">' +
             '<div class="study-points">' + points + '</div>' +
             '<section class="memory-box" aria-label="记忆抓手">' +
@@ -667,7 +678,7 @@
         const status = statusInfo(card.id);
         return '' +
           '<button class="tl-card" type="button" data-open-card="' + card.id + '" aria-label="打开卡片：' + esc(card.title) + '">' +
-            '<span class="tl-card__meta"><span>' + esc(kindLabel(card)) + '</span><span class="dot"></span>' + (card.level === 'core' ? '<span>先认</span>' : '<span>拓展</span>') + (status.cls ? '<span class="tl-card__seen">' + status.text + '</span>' : '') + '<span class="tl-card__period">' + esc(card.period) + '</span></span>' +
+            '<span class="tl-card__meta"><span>' + esc(kindLabel(card)) + '</span><span class="dot"></span>' + (card.level === 'core' ? '<span>先认</span>' : '<span>拓展</span>') + (card.important ? '<span class="tl-star">★ 老师重点</span>' : '') + (status.cls ? '<span class="tl-card__seen">' + status.text + '</span>' : '') + '<span class="tl-card__period">' + esc(card.period) + '</span></span>' +
             '<span class="tl-card__title">' + esc(card.title) + '</span>' +
             '<span class="tl-card__short">' + esc(card.short) + '</span>' +
           '</button>';
@@ -821,7 +832,7 @@
           '<div class="quiz-emblem" aria-hidden="true"><b>？</b><span>CLUE · THINK · PICK</span></div>' +
         '</div>' +
         '<div class="quiz-era-panel">' +
-  '<div class="quiz-era-head"><h3>' + esc(quizCopy.eraHeading || '按板块专项练习') + '</h3><span>' + CARDS.length + ' 张学习卡 · 题目只考课程知识</span></div>' +
+          '<div class="quiz-era-head"><h3>' + esc(quizCopy.eraHeading || '按板块专项练习') + '</h3><span>' + CARDS.length + ' 张学习卡 · 题目只考课程知识</span></div>' +
           '<div class="quiz-era-grid">' + eraButtons + '</div>' +
         '</div>' +
         '<p class="key-tip" style="margin-top:22px">' + esc(quizCopy.keyTip || '小测不是正式考试，只是帮你把知识对上号。') + '</p>' +
@@ -1046,6 +1057,13 @@
     const coreBtn = target.closest('[data-atlas-core]');
     if (coreBtn) {
       ui.atlas.coreOnly = !ui.atlas.coreOnly;
+      refreshAtlas();
+      return;
+    }
+
+    const importantBtn = target.closest('[data-atlas-important]');
+    if (importantBtn) {
+      ui.atlas.importantOnly = !ui.atlas.importantOnly;
       refreshAtlas();
       return;
     }

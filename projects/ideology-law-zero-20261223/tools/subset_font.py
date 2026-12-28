@@ -11,7 +11,7 @@ OUT = ROOT / "assets" / "JHSong-subset.ttf"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 chars = set()
-for name in ["index.html", "styles.css", "data.js", "expand.js", "ui.js", "app.js"]:
+for name in ["index.html", "styles.css", "data.js", "expand.js", "ui.js", "update-20261228.js", "app.js"]:
     path = ROOT / "src" / name
     if path.exists():
         chars.update(path.read_text(encoding="utf-8"))
