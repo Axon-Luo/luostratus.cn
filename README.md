@@ -4,7 +4,7 @@
 </div>
 
 > [!NOTE]
-> 纯静态站点：没有后端、数据库或 API。文章、照片、66 个小工具、7 部放映作品与搜索索引全部在仓库内，交互在浏览器端完成。
+> 纯静态站点：没有后端、数据库或 API。文章、照片、67 个小工具、7 部放映作品与搜索索引全部在仓库内，交互在浏览器端完成。
 
 <div align="center">
 
@@ -88,9 +88,9 @@
 
 ### 小功能（Playground）
 
-入口在 `content/tools/`；除**配色工坊**和**学习站**的四套课程复习页为独立静态页（`static/tools/color-palette/`、`static/tools/news-history-review/`、`static/tools/basic-writing-review/`、`static/tools/modern-chinese-lit-review/`、`static/tools/ideology-law-review/`，内容页用 `build.render: never` 让位）外，页面实现统一放在 `layouts/partials/tools/`，列表页在 `layouts/tools/list.html`。
+入口在 `content/tools/`；除**配色工坊**和**学习站**的五套课程复习页为独立静态页（`static/tools/color-palette/`、`static/tools/news-history-review/`、`static/tools/basic-writing-review/`、`static/tools/modern-chinese-lit-review/`、`static/tools/ideology-law-review/`、`static/tools/news-interview-writing-review/`，内容页用 `build.render: never` 让位）外，页面实现统一放在 `layouts/partials/tools/`，列表页在 `layouts/tools/list.html`。
 
-列表页统计：**25 个游戏 + 24 个实用工具 + 4 个学习站工具 + 13 个虚拟生成器 = 66 个工具**（`_index.md` 不计入）。页面顶部提供吸顶的分区导航（宽度自适应内容，不显示额外文字），可一键跳到实用工具、学习站、游戏和虚拟信息生成器；当前分区以滑动胶囊高亮，切换时平滑过渡，并随滚动更新。所有非虚拟生成器工具页都提供「返回小功能」按钮（普通工具在页头，配色工坊在页顶左侧，学习站工具在页首返回条）。实用工具板块顶部用两张 FEATURED 卡重点展示法律查阅与配色工坊，其余工具接排并延续 03 起的序号。
+列表页统计：**25 个游戏 + 24 个实用工具 + 5 个学习站工具 + 13 个虚拟生成器 = 67 个工具**（`_index.md` 不计入）。页面顶部提供吸顶的分区导航（宽度自适应内容，不显示额外文字），可一键跳到实用工具、学习站、游戏和虚拟信息生成器；当前分区以滑动胶囊高亮，切换时平滑过渡，并随滚动更新。所有非虚拟生成器工具页都提供「返回小功能」按钮（普通工具在页头，配色工坊在页顶左侧，学习站工具在页首返回条）。实用工具板块顶部用两张 FEATURED 卡重点展示法律查阅与配色工坊，其余工具接排并延续 03 起的序号。
 
 #### 实用工具（24）
 
@@ -110,10 +110,10 @@
 - **配色工坊**：v2.0.0 独立静态 SPA，源码构建产物在 `static/tools/color-palette/`（Vite + Preact + signals），线上路由仍为 `/tools/color-palette/`。独立源码快照备份在 `projects/color-palette/`（来源提交 `7a1f681`），只作备份与查阅，不参与 Hugo 构建。26 个功能、16 个 hash 路由、PWA 离线；取材支持图片 / 屏幕吸管 / 摄像头 / 情绪板，生活任务覆盖穿搭、房间、贺卡、打印，专业工具覆盖色阶、渐变、主题、对比度（WCAG 2.2 + APCA）与 CMYK 近似；支持 3:4 / 9:16 / 16:9 分享卡、CSS/JSON/SVG/PNG 导出、链接分享，所有数据只留本地。
 - **摩斯电码**：文字与电码双向转换，支持播放摩斯音、调节 WPM。
 - **中文电码**：基于 Unicode Unihan 的 `kMainlandTelegraph`，覆盖 7,078 个汉字，与四位数字双向互译；输入后自动转换，支持标点保留、清空、复制与未收录提示；数据由 `scripts/build-telegraph-code.py` 生成，产物为 `static/tools/chinese-telegraph-code/telegraph-code.json`。
-- **学习站**：把课程重点拆成学习卡与线索小测的独立静态页；四套均为全面版，支持零基础路线、全图鉴筛选搜索、时间线、再看一眼、错题重练，进度存入浏览器 `localStorage`。部署页分别为 `static/tools/news-history-review/`、`static/tools/basic-writing-review/`、`static/tools/modern-chinese-lit-review/`、`static/tools/ideology-law-review/`，顶部统一带「← 返回小功能」；完整源码、构建、QA 与旧版归档分别同步在 `projects/news-history-zero-20261221/`、`projects/basic-writing-zero-20261221/`、`projects/modern-chinese-lit-zero-20261221/`、`projects/ideology-law-zero-20261223/`。其中《现代中国文学作品选评》的小测另设「期末练习题」独立题库：50 题（30 单选 + 20 填空，满分 100 分），从「记忆小测」页的独立入口进入，不与原 121 题混合；原始题库项目保存在 `projects/final-review-20261224/`。四套复习页的小测只保留课程知识题，已剔除分数构成、期末题型、复习路线等课程介绍与考试说明题；四套均支持**明亮 / 黑暗**双主题：采用「墨夜纸灯」暗色设计并保留各课程强调色；每套学习页使用各自独立的 `localStorage` 主题键（`study-theme:news-history` / `study-theme:basic-writing` / `study-theme:modern-chinese-lit` / `study-theme:ideology-law`，首次打开默认明亮；站点整体未设置主题时仍默认深色），应用标题栏右侧的主题按钮只切换本功能并保存到本功能主题键，不读取或写入站点 `pref-theme`，与网站总控制按键及其他学习页互不影响；主题源码在 `projects/review-theme/`，构建时内联进各单文件 HTML。
+- **学习站**：把课程重点拆成学习卡与线索小测的独立静态页；五套均为全面版，支持零基础路线、全图鉴筛选搜索、时间线、再看一眼、错题重练，进度存入浏览器 `localStorage`。部署页分别为 `static/tools/news-history-review/`、`static/tools/basic-writing-review/`、`static/tools/modern-chinese-lit-review/`、`static/tools/ideology-law-review/`、`static/tools/news-interview-writing-review/`，顶部统一带「← 返回小功能」；完整源码、构建、QA 与旧版归档分别同步在 `projects/news-history-zero-20261221/`、`projects/basic-writing-zero-20261221/`、`projects/modern-chinese-lit-zero-20261221/`、`projects/ideology-law-zero-20261223/`、`projects/news-interview-writing-zero-20261228/`。其中《现代中国文学作品选评》的小测另设「期末练习题」独立题库：50 题（30 单选 + 20 填空，满分 100 分），从「记忆小测」页的独立入口进入，不与原 160 题混合；原始题库项目保存在 `projects/final-review-20261224/`。五套复习页的小测只保留课程知识题，已剔除分数构成、期末题型、复习路线等课程介绍与考试说明题（新闻采访与写作另剔除模拟卷题型分布与示例使用说明 2 题）；五套均支持**明亮 / 黑暗**双主题：采用「墨夜纸灯」暗色设计并保留各课程强调色；每套学习页使用各自独立的 `localStorage` 主题键（`study-theme:news-history` / `study-theme:basic-writing` / `study-theme:modern-chinese-lit` / `study-theme:ideology-law` / `study-theme:news-interview-writing`，首次打开默认明亮；站点整体未设置主题时仍默认深色），应用标题栏右侧的主题按钮只切换本功能并保存到本功能主题键，不读取或写入站点 `pref-theme`，与网站总控制按键及其他学习页互不影响；主题源码在 `projects/review-theme/`，构建时内联进各单文件 HTML。
 - **番茄钟 / 秒表 / 节拍器 / 白噪音**：使用 Web Audio 或计时器 API，无外部音频文件依赖（白噪音为程序化生成）。
 
-#### 学习站（4）
+#### 学习站（5）
 
 | 课程 | 内容 | 说明 |
 | --- | --- | --- |
@@ -121,12 +121,15 @@
 | 基础写作 | 9 个专题 · 66 张卡 · 114 题 | 零基础会写会认，墨绿主题 |
 | 现代中国文学作品选评 | 9 个板块 · 85 张卡 · 160 题 + 老师习题 50 题 | 零基础读人读作品，靛蓝主题；57 张★老师重点卡（含 41 张重中之重）；小测另设独立老师题库（30 单选 + 20 填空） |
 | 思想道德与法治 | 10 个板块 · 92 张卡 · 170 题 | 零基础明理笃行，朱砂绛红主题；6 张★老师重点卡含高频说明 |
+| 新闻采访与写作 | 10 个板块 · 80 张卡 · 139 题 | 零基础会采会写，深青绿主题；57 张★重点卡 |
 
 > 中国新闻传播史已于 2026-12-27 上线《老师手记重点版》：在 12-26 增补版基础上加入 9 张手写课堂笔记、24 张 ★老师重点卡（含手记重点补充与全图鉴“只看老师重点·24”筛选），共 8 个板块、92 张学习卡；站内小测 184 题（原交付 190 题，其中 6 道考试分值/答题模板/复习动作题按既有“小测只保留课程知识题”规则不进入小测），学习卡与原始 190 题交付文件保留。
 
 > 思想道德与法治已于 2026-12-28 上线《期末重点标记版》：按 12·25 最后一课更新 3 张新卡与多张旧卡，新增 24 题，6 张 ★老师重点卡增加高频说明与全图鉴“只看老师重点 · 6”筛选；共 10 个板块、92 张学习卡，站内小测 170 题（原交付 178 题，8 道考试说明/高频提示类题按既有规则不进入小测），原始交付文件保留。
 
 > 现代中国文学作品选评已于 2026-12-28 上线《重中之重版》：在《期末重点标记版》基础上补充课堂串讲、诗歌赏析范文与 12·24 课堂投影“重中之重”清单，新增 9 张卡与 30 道题；共 9 个板块、85 张学习卡，57 张 ★老师重点卡（含 41 张 ★重中之重），图鉴支持“只看老师重点 · 57”与“只看重中之重 · 41”。站内小测 160 题（原交付 184 题，24 道考试范围/答题方法/出题预测类题按既有“小测只保留课程知识题”规则不进入小测），学习卡、原始交付文件与老师独立 50 题保留。
+
+> 新闻采访与写作已于 2026-12-28 上线《全文覆盖增强版》：10 个板块、80 张学习卡；站内小测 139 题（原交付 141 题，模拟卷题型分布与示例使用说明 2 道非课程知识题按既有规则不进入小测），57 张★重点卡；独立亮暗主题、返回条与来源句清理已接入，原始 141 题交付文件保留。
 
 #### 游戏（25）
 
@@ -305,12 +308,12 @@
 | --- | --- |
 | 文章 | 7 篇 |
 | 画廊图片 | 35 张 |
-| 小功能 | 66 个（25 游戏 + 24 实用工具 + 4 学习站工具 + 13 虚拟生成器） |
+| 小功能 | 67 个（25 游戏 + 24 实用工具 + 5 学习站工具 + 13 虚拟生成器） |
 | 配色工坊 | 26 个功能 · 16 个 hash 路由 · PWA 离线 |
 | 放映作品 | 7 部 |
 | 法律数据 | 520 个文件（517 个 JSON 分片 + 前端） |
 | 自托管字体 | 2 个文件（Pacifico + OFL） |
-| 页面构建 | 137 pages（0 ERROR 基准；配色工坊与学习站四套静态页不计入 Hugo 页面数） |
+| 页面构建 | 137 pages（0 ERROR 基准；配色工坊与学习站五套静态页不计入 Hugo 页面数） |
 
 ---
 
@@ -328,7 +331,7 @@ luostratus.cn/
 ├── content/
 │   ├── posts/                 # 文章（7 篇 + _index.md）
 │   ├── gallery/               # 画廊 Branch Bundle（_index.md + 35 张图片）
-│   ├── tools/                 # 小功能入口（66 个工具 + _index.md）
+│   ├── tools/                 # 小功能入口（67 个工具 + _index.md）
 │   ├── cinema/                # 放映厅（7 个 Bundle：index.md + cover）
 │   ├── about.md               # 关于页
 │   ├── archives.md            # 归档页（layout: archives）
@@ -365,6 +368,7 @@ luostratus.cn/
 │   ├── basic-writing-zero-20261221/ # 基础写作复习完整项目快照
 │   ├── modern-chinese-lit-zero-20261221/ # 中国现代文学作品选复习完整项目快照
 │   ├── ideology-law-zero-20261223/ # 思想道德与法治复习完整项目快照
+│   ├── news-interview-writing-zero-20261228/ # 新闻采访与写作复习完整项目快照
 │   └── final-review-20261224/   # 《中国现代文学作品选》老师期末练习题原始题库与 QA
 ├── static/
 │   ├── decks/                 # 7 部放映作品（自包含 HTML + 封面/PPTX）
@@ -373,6 +377,7 @@ luostratus.cn/
 │   ├── tools/basic-writing-review/ # 基础写作复习部署页
 │   ├── tools/modern-chinese-lit-review/ # 中国现代文学作品选复习部署页
 │   ├── tools/ideology-law-review/ # 思想道德与法治复习部署页
+│   ├── tools/news-interview-writing-review/ # 新闻采访与写作复习部署页
 │   ├── virtual/               # 13 个虚拟生成器 + shared 共享资源
 │   ├── laws/                  # 法律查阅前端 + 517 个 JSON 数据分片
 │   ├── fonts/                 # Pacifico-Regular.ttf + OFL 许可证
@@ -462,10 +467,10 @@ Windows 本地 Hugo 可执行文件示例：
 ```yaml
 year: 26
 major: 16
- patch: 17
+ patch: 18
 ```
 
-页脚显示 `Version v26.16.17`。
+页脚显示 `Version v26.16.18`。
 
 | 位 | 规则 |
 | --- | --- |
