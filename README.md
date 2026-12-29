@@ -112,7 +112,7 @@
 - **中文电码**：基于 Unicode Unihan 的 `kMainlandTelegraph`，覆盖 7,078 个汉字，与四位数字双向互译；输入后自动转换，支持标点保留、清空、复制与未收录提示；数据由 `scripts/build-telegraph-code.py` 生成，产物为 `static/tools/chinese-telegraph-code/telegraph-code.json`。
 - **学习站**：把课程重点拆成学习卡与线索小测的独立静态页；五套均为全面版，支持零基础路线、全图鉴筛选搜索、时间线、再看一眼、错题重练，进度存入浏览器 `localStorage`。部署页分别为 `static/tools/news-history-review/`、`static/tools/basic-writing-review/`、`static/tools/modern-chinese-lit-review/`、`static/tools/ideology-law-review/`、`static/tools/news-interview-writing-review/`，标题栏最左端统一带「← 返回小功能」（独立定位、不挤占标题；宽屏显示完整文字，窄屏显示返回箭头）；完整源码、构建、QA 与旧版归档分别同步在 `projects/news-history-zero-20261221/`、`projects/basic-writing-zero-20261221/`、`projects/modern-chinese-lit-zero-20261221/`、`projects/ideology-law-zero-20261223/`、`projects/news-interview-writing-zero-20261228/`。其中《现代中国文学作品选评》的小测另设「期末练习题」独立题库：50 题（30 单选 + 20 填空，满分 100 分），从「记忆小测」页的独立入口进入，不与原 160 题混合；原始题库项目保存在 `projects/final-review-20261224/`。五套复习页的小测只保留课程知识题，已剔除分数构成、期末题型、复习路线等课程介绍与考试说明题（新闻采访与写作另剔除模拟卷题型分布与示例使用说明 2 题）；五套均支持**明亮 / 黑暗**双主题：采用「墨夜纸灯」暗色设计并保留各课程强调色；每套学习页使用各自独立的 `localStorage` 主题键（`study-theme:news-history` / `study-theme:basic-writing` / `study-theme:modern-chinese-lit` / `study-theme:ideology-law` / `study-theme:news-interview-writing`，首次打开默认明亮；站点整体未设置主题时仍默认深色），应用标题栏右侧的主题按钮只切换本功能并保存到本功能主题键，不读取或写入站点 `pref-theme`，与网站总控制按键及其他学习页互不影响；主题源码在 `projects/review-theme/`，构建时内联进各单文件 HTML。
 - **记忆小测体验优化（2026-12-29）**：五门学习站统一采用同一套小测流程与信息层级。入口页把「随机 10 题」作为主操作，把「随机 20 题 / 全部 N 题」改为轻量胶囊按钮，章节专项面板紧随其后，记录与要点放在主操作之后；答题页改为紧凑进度条（第 x / n 题、当前范围、退出本轮），去掉重复大标题，手机答题时隐藏底部导航，支持 `1–4` / `A–D` 直接选答、答后焦点落到「下一题」、`Enter` 继续，并在答后自动把解析和下一题按钮带入视野；结果页只保留成绩摘要与主次操作（只练错题 / 本板块再练一次 / 随机再来 10 题），错题复盘独立成区，提供「回到小测首页」「去全图鉴看卡片」，点导航的小测入口或「退出本轮」可回到欢迎页。样式参考 `projects/review-theme/quiz-flow.css`，已内联进五门 `src/styles.css`（新闻史另含 `v3-comprehensive-style/styles.css`），旧版 dist 全部保留，新构建命名为 `…-小测优化版.html`。
-- **记忆卡片阅读优化（2026-12-29）**：五门学习站的卡片阅读页同样统一流程与信息层级。顶部改为紧凑的卡组切换与位置条（上一张 / 第 x / n 张 / 下一张、卡组进度、退出阅读），卡片标题升为页面唯一主标题，阅读时隐藏移动端底部导航与重复大标语；页面底部固定评分栏（「还没印象」「有印象了」），阅读长卡不必再滚到底；支持 `←` / `→` 翻页、`1` 还没印象、`2` 有印象，鼠标操作保持不变。从全图鉴打开卡片时退出按钮改为「返回图鉴」，返回后保留原筛选与滚动位置；手机端全图鉴筛选行改为横向滑动，避免筛选区占满首屏。样式参考 `projects/review-theme/reading-flow.css`，已内联进五门 `src/styles.css`（新闻史另含 `v3-comprehensive-style/styles.css`），旧版 dist 全部保留，新构建命名为 `…-阅读优化版.html`。
+- **记忆卡片阅读优化（2026-12-29）**：五门学习站的卡片阅读页同样统一流程与信息层级。顶部改为紧凑的卡组切换与位置条（第 x / n 张、卡组进度、退出阅读），卡片标题升为页面唯一主标题，阅读时隐藏移动端底部导航与重复大标语；「上一张 / 下一张 / 还没印象 / 有印象了」四个按键统一放在卡片内容右侧的竖排悬浮工具栏，滚动时固定，较窄屏幕为工具栏预留右侧走廊不压正文；支持 `←` / `→` 翻页、`1` 还没印象、`2` 有印象，鼠标操作保持不变。从全图鉴打开卡片时退出按钮改为「返回图鉴」，返回后保留原筛选与滚动位置；手机端全图鉴筛选行改为横向滑动，避免筛选区占满首屏。样式参考 `projects/review-theme/reading-flow.css`，已内联进五门 `src/styles.css`（新闻史另含 `v3-comprehensive-style/styles.css`），旧版 dist 全部保留，当前构建命名为 `…-右侧悬浮版.html`（`…-阅读优化版.html` 等旧版保留）。
 - **番茄钟 / 秒表 / 节拍器 / 白噪音**：使用 Web Audio 或计时器 API，无外部音频文件依赖（白噪音为程序化生成）。
 
 #### 学习站（5）
@@ -469,10 +469,10 @@ Windows 本地 Hugo 可执行文件示例：
 ```yaml
 year: 26
 major: 16
- patch: 22
+ patch: 23
 ```
 
-页脚显示 `Version v26.16.22`。
+页脚显示 `Version v26.16.23`。
 
 | 位 | 规则 |
 | --- | --- |

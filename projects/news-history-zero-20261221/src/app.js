@@ -507,9 +507,7 @@
         '</header>' +
         '<div class="study-session-bar">' +
           '<div class="study-session-top">' +
-            '<button class="study-step" type="button" data-action="card-prev" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="上一张卡片"><span aria-hidden="true">←</span> <span class="study-step__label">上一张</span></button>' +
             '<span class="study-session-count" aria-live="polite">第 <strong>' + (idx + 1) + '</strong> / ' + deck.length + ' 张</span>' +
-            '<button class="study-step" type="button" data-action="card-next" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="下一张卡片，不标记"><span class="study-step__label">下一张</span> <span aria-hidden="true">→</span></button>' +
             '<span class="study-session-scope">' + (safeDeck === 'core' ? '先认核心' : safeDeck === 'review' ? '再看一眼' : '全部卡片') + '</span>' +
             '<span class="study-session-spacer" aria-hidden="true"></span>' +
             '<span class="study-keyhint" aria-hidden="true">← → 翻看 · 1 还没印象 · 2 有印象</span>' +
@@ -545,9 +543,12 @@
           '</div>' +
         '</article>' +
 
-        '<div class="study-actions study-dock" aria-label="学完这张卡后的选择">' +
-          '<button class="btn btn-secondary" type="button" data-action="mark" data-rating="review" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="还没印象，先放一放，接着下一张">还没印象</button>' +
-          '<button class="btn btn-primary" type="button" data-action="mark" data-rating="known" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="有印象了，继续下一张">有印象了 <span class="arrow" aria-hidden="true">→</span></button>' +
+        '<div class="study-rail" role="group" aria-label="翻卡与印象标记">' +
+          '<button class="study-rail__btn" type="button" data-action="card-prev" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="上一张卡片" aria-keyshortcuts="ArrowLeft" title="上一张（←）"><span class="study-rail__ico" aria-hidden="true">←</span><span class="study-rail__label">上一张</span></button>' +
+          '<button class="study-rail__btn" type="button" data-action="card-next" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="下一张卡片（不标记）" aria-keyshortcuts="ArrowRight" title="下一张（→）"><span class="study-rail__ico" aria-hidden="true">→</span><span class="study-rail__label">下一张</span></button>' +
+          '<span class="study-rail__divider" aria-hidden="true"></span>' +
+          '<button class="study-rail__btn study-rail__btn--review" type="button" data-action="mark" data-rating="review" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="还没印象，先放一放，接着下一张" aria-keyshortcuts="1" title="还没印象（1）"><span class="study-rail__ico" aria-hidden="true">○</span><span class="study-rail__label">还没印象</span></button>' +
+          '<button class="study-rail__btn study-rail__btn--known" type="button" data-action="mark" data-rating="known" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="有印象了，继续下一张" aria-keyshortcuts="2" title="有印象了（2）"><span class="study-rail__ico" aria-hidden="true">✓</span><span class="study-rail__label">有印象了</span></button>' +
         '</div>' +
       '</section>';
   }
