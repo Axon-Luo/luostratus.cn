@@ -144,7 +144,12 @@
       return;
     }
     if (name === 'learn') { go('learn/core'); return; }
-    if (name === 'home' || name === 'timeline' || name === 'quiz') { go(name); return; }
+    if (name === 'quiz') {
+      if (QUIZ.stage === 'result') resetQuizHome(false);
+      go('quiz');
+      return;
+    }
+    if (name === 'home' || name === 'timeline') { go(name); return; }
     go('home');
   }
 
@@ -766,6 +771,7 @@
     QUIZ.answers[QUIZ.index] = { qid: q.id, chosen: value, correct: correct };
     if (!correct) QUIZ.wrongIds.push(q.id);
     paintQuiz(false);
+    window.setTimeout(revealQuizFeedback, 80);
   }
 
   function nextQuiz() {
@@ -800,31 +806,35 @@
         '<span class="quiz-era-no">' + era.no + '</span><span class="quiz-era-name">' + esc(era.name) + '</span><small>' + count + ' 题</small></button>';
     }).join('');
     const bullets = quizCopy.bullets || ['答错不扣分，只把那张卡记进“错题再看”。', '每道题都对应一张学习卡，可以点回去补印象。', '不限时，可以慢慢想，也可以凭第一感觉选。'];
+    const introText = String(quizCopy.introText || '从 {quiz} 道题库里抽 10 道或 20 道，也可以把全部题目做一遍，或按板块专项练习。选项都是四选一，答完立刻告诉你答案，还附一句解释和该回哪张卡。').replace(/\{quiz\}/g, DATA.quiz.length).replace(/\{cards\}/g, CARDS.length);
     return '' +
-      '<section class="quiz-shell view-enter">' +
+      '<section class="quiz-shell quiz-home view-enter">' +
         '<header class="view-head">' +
           '<p class="eyebrow">Memory check · 记忆小测</p>' +
           '<h1>' + esc(quizTitle) + '</h1>' +
         '</header>' +
         '<div class="quiz-intro">' +
           '<div class="quiz-intro__copy">' +
+            '<p class="quiz-kicker">快速开始</p>' +
             '<h2>' + esc(quizCopy.introHeading || '看线索，选出正确答案。') + '</h2>' +
-            '<p>' + uiFill(quizCopy.introText || '从 {quiz} 道题库里抽 10 道或 20 道，也可以把全部题目做一遍，或按板块专项练习。选项都是四选一，答完立刻告诉你答案，还附一句解释和该回哪张卡。', { quiz: DATA.quiz.length, cards: CARDS.length }) + '</p>' +
-            '<ul class="quiz-bullets">' + bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
+            '<p class="quiz-intro__lead">' + esc(introText) + '</p>' +
             '<div class="quiz-start-actions">' +
-              '<button class="btn btn-primary" type="button" data-quiz-start="random">随机 10 题<span class="arrow" aria-hidden="true">→</span></button>' +
-              '<button class="btn btn-secondary" type="button" data-quiz-start="random20">随机 20 题</button>' +
-              '<button class="btn btn-secondary" type="button" data-quiz-start="all">全部 ' + DATA.quiz.length + ' 题</button>' +
+              '<button class="btn btn-primary quiz-start-primary" type="button" data-quiz-start="random">随机 10 题<span class="arrow" aria-hidden="true">→</span></button>' +
+              '<div class="quiz-start-more">' +
+                '<button class="quiz-quiet-btn" type="button" data-quiz-start="random20">随机 20 题</button>' +
+                '<button class="quiz-quiet-btn" type="button" data-quiz-start="all">全部 ' + DATA.quiz.length + ' 题</button>' +
+              '</div>' +
             '</div>' +
             '<p class="quiz-best">' + best + '</p>' +
+            '<ul class="quiz-bullets">' + bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
           '</div>' +
           '<div class="quiz-emblem" aria-hidden="true"><b>？</b><span>CLUE · THINK · PICK</span></div>' +
         '</div>' +
         '<div class="quiz-era-panel">' +
-  '<div class="quiz-era-head"><h3>' + esc(quizCopy.eraHeading || '按板块专项练习') + '</h3><span>' + CARDS.length + ' 张学习卡 · 题目只考课程知识</span></div>' +
+          '<div class="quiz-era-head"><h3>' + esc(quizCopy.eraHeading || '按板块专项练习') + '</h3><span>' + CARDS.length + ' 张学习卡 · 题目只考课程知识</span></div>' +
           '<div class="quiz-era-grid">' + eraButtons + '</div>' +
         '</div>' +
-        '<p class="key-tip" style="margin-top:22px">' + esc(quizCopy.keyTip || '小测不是正式考试，只是帮你把知识对上号。') + '</p>' +
+        '<p class="key-tip" style="margin-top:16px">' + esc(quizCopy.keyTip || '小测不是正式考试，只是帮你把知识对上号。') + '</p>' +
       '</section>';
   }
 
@@ -842,13 +852,14 @@
         else if (opt === selected) cls += ' is-wrong';
         else cls += ' is-dim';
       }
-      return '<button class="' + cls + '" type="button" data-quiz-answer="' + esc(opt) + '"' + (selected !== null ? ' disabled' : '') + '>' +
-        '<span class="opt-letter" aria-hidden="true">' + String.fromCharCode(65 + i) + '</span><span>' + esc(opt) + '</span></button>';
+      const letter = String.fromCharCode(65 + i);
+      return '<button class="' + cls + '" type="button" data-quiz-answer="' + esc(opt) + '" aria-keyshortcuts="' + (i + 1) + ' ' + letter + '"' + (selected !== null ? ' disabled' : '') + '>' +
+        '<span class="opt-letter" aria-hidden="true">' + letter + '</span><span>' + esc(opt) + '</span></button>';
     }).join('');
 
     let feedback = '';
     if (selected !== null) {
-      feedback = '<div class="quiz-feedback' + (isCorrect ? '' : ' is-wrong') + '" role="status">' +
+      feedback = '<div class="quiz-feedback' + (isCorrect ? '' : ' is-wrong') + '" role="status" aria-live="polite">' +
         '<strong>' + (isCorrect ? (quizCopy.feedbackCorrect || '答对了，记住这个印象。') : (quizCopy.feedbackWrong || '没关系，先混个脸熟。')) + '</strong>' +
         '<p>' + esc(q.explain) + '</p>' +
         '<div class="quiz-feedback__actions">' +
@@ -859,12 +870,19 @@
     }
 
     return '' +
-      '<section class="quiz-shell view-enter">' +
-        '<header class="view-head"><p class="eyebrow">Memory check · 记忆小测</p><h1>' + esc(quizCopy.title || '不考默写，只认认脸。') + '</h1></header>' +
-        '<div class="quiz-progress-row"><span>第 <b>' + (QUIZ.index + 1) + '</b> / ' + n + ' 题</span><span>' + esc(quizScopeLabel()) + '</span></div>' +
-        '<div class="quiz-progress-track" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+      '<section class="quiz-shell quiz-session view-enter">' +
+        '<h1 class="quiz-sr-only">记忆小测 · 第 ' + (QUIZ.index + 1) + ' / ' + n + ' 题</h1>' +
+        '<div class="quiz-session-bar">' +
+          '<div class="quiz-session-head">' +
+            '<span class="quiz-session-count">第 <b>' + (QUIZ.index + 1) + '</b> / ' + n + ' 题</span>' +
+            '<span class="quiz-session-scope">' + esc(quizScopeLabel()) + '</span>' +
+            '<span class="quiz-keyhint" id="quiz-keyhint">1–4 / A–D 选择 · Enter 继续</span>' +
+            '<button class="quiz-exit" type="button" data-action="quiz-home">退出本轮</button>' +
+          '</div>' +
+          '<div class="quiz-progress-track" role="progressbar" aria-label="本轮进度" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + (QUIZ.index + 1) + '"><i style="width:' + pct + '%"></i></div>' +
+        '</div>' +
         '<article class="quiz-card">' +
-          '<div class="quiz-question-meta"><span>线索四选一</span><span>想到哪个，就选哪个</span></div>' +
+          '<div class="quiz-question-meta"><span>单项选择</span><span>' + (selected === null ? '选择后立刻查看解析' : (isCorrect ? '回答正确' : '再认一眼解析')) + '</span></div>' +
           '<h2 class="quiz-prompt">' + esc(q.prompt) + '</h2>' +
           '<div class="quiz-options" role="group" aria-label="选项">' + opts + '</div>' +
           feedback +
@@ -893,7 +911,21 @@
       copy = '别急着背。先按错题提示回到卡片里读一遍，只记每张卡的一句“记忆抓手”，然后再来试一次。';
     }
     const wrong = QUIZ.wrongIds.map(function (id) { return DATA.quiz.find(function (q) { return q.id === id; }); }).filter(Boolean);
-    const wrongHtml = wrong.length ? '<div class="wrong-list"><div class="wrong-head"><h2>这几道，回去认一眼</h2><span>点卡片可以重新读</span></div>' + wrong.map(function (q) {
+    const replayEra = QUIZ.mode === 'era' && QUIZ.era;
+    const eraLabel = quizCopy.replayEra || '本板块再练一次';
+    let primaryAction = '';
+    let secondaryAction = '';
+    if (wrong.length) {
+      primaryAction = '<button class="btn btn-primary" type="button" data-quiz-start="wrong">只练错题 · ' + wrong.length + ' 道<span class="arrow" aria-hidden="true">→</span></button>';
+      if (replayEra) secondaryAction = '<button class="btn btn-secondary" type="button" data-quiz-start="era" data-quiz-era="' + QUIZ.era + '">' + esc(eraLabel) + '</button>';
+      else secondaryAction = '<button class="btn btn-secondary" type="button" data-quiz-start="random">随机再来 10 题</button>';
+    } else if (replayEra) {
+      primaryAction = '<button class="btn btn-primary" type="button" data-quiz-start="era" data-quiz-era="' + QUIZ.era + '">' + esc(eraLabel) + '<span class="arrow" aria-hidden="true">→</span></button>';
+      secondaryAction = '<button class="btn btn-secondary" type="button" data-quiz-start="random">随机再来 10 题</button>';
+    } else {
+      primaryAction = '<button class="btn btn-primary" type="button" data-quiz-start="random">再练一组 10 题<span class="arrow" aria-hidden="true">→</span></button>';
+    }
+    const wrongHtml = wrong.length ? '<section class="quiz-review"><div class="wrong-list"><div class="wrong-head"><h2>错题复盘 · ' + wrong.length + ' 道</h2><span>点开对应学习卡再看一眼</span></div>' + wrong.map(function (q) {
       const ans = QUIZ.answers.find(function (a) { return a && a.qid === q.id; });
       return '<article class="wrong-item">' +
         '<h3>' + esc(q.prompt) + '</h3>' +
@@ -902,25 +934,23 @@
         '<p>' + esc(q.explain) + '</p>' +
         '<button type="button" data-open-card="' + q.card + '">去读这张卡 →</button>' +
       '</article>';
-    }).join('') + '</div>' : '';
+    }).join('') + '</div></section>' : '';
     return '' +
-      '<section class="quiz-shell view-enter">' +
-        '<header class="view-head"><p class="eyebrow">Memory check · 本轮结果</p><h1>认完了，看看记住了多少。</h1></header>' +
+      '<section class="quiz-shell quiz-result-page view-enter">' +
+        '<div class="quiz-result-topline"><p class="eyebrow">Memory check · 本轮结果</p><span class="quiz-result-scope">' + esc(quizScopeLabel()) + '</span></div>' +
         '<div class="quiz-result">' +
           '<div class="result-layout">' +
             '<div class="score-ring" style="--score:' + pct + ';--ring-color:' + (pct >= 60 ? 'var(--green)' : 'var(--red)') + '" role="img" aria-label="正确率 ' + pct + '%"><div class="score-ring__inside"><strong>' + pct + '<small>%</small></strong><span>本轮正确率</span></div></div>' +
-            '<div class="result-copy"><h1>' + title + '</h1><p>你答对了 <strong>' + score + ' / ' + total + '</strong> 题。' + copy + '</p></div>' +
+            '<div class="result-copy"><h1>' + title + '</h1><p>本轮答对 <strong>' + score + ' / ' + total + '</strong> 题。' + copy + '</p></div>' +
           '</div>' +
-          '<div class="result-actions">' +
-            (wrong.length ? '<button class="btn btn-primary" type="button" data-quiz-start="wrong">只练错题 · ' + wrong.length + ' 道<span class="arrow" aria-hidden="true">→</span></button>' : '') +
-            ((QUIZ.mode === 'era' && QUIZ.era) ? '<button class="btn btn-secondary" type="button" data-quiz-start="era" data-quiz-era="' + QUIZ.era + '">' + esc((UI.quiz || {}).replayEra || '本板块再练一次') + '</button>' : '') +
-            '<button class="btn ' + (wrong.length ? 'btn-secondary' : 'btn-primary') + '" type="button" data-quiz-start="random">随机再来 10 题' + (wrong.length ? '' : '<span class="arrow" aria-hidden="true">→</span>') + '</button>' +
-            '<button class="btn btn-secondary" type="button" data-quiz-start="random20">随机 20 题</button>' +
-            '<button class="btn btn-secondary" type="button" data-quiz-start="all">全部 ' + DATA.quiz.length + ' 题</button>' +
-            '<button class="btn btn-secondary" type="button" data-nav="atlas">回去看卡片</button>' +
+          '<div class="result-actions">' + primaryAction + secondaryAction + '</div>' +
+          '<div class="result-links">' +
+            '<button class="result-link" type="button" data-action="quiz-home">回到小测首页</button>' +
+            '<button class="result-link" type="button" data-nav="atlas">去全图鉴看卡片</button>' +
+            '<span class="result-more-note">想练 20 题或全部题目，可在小测首页选择。</span>' +
           '</div>' +
-          wrongHtml +
         '</div>' +
+        wrongHtml +
       '</section>';
   }
 
@@ -931,10 +961,45 @@
   }
 
   function paintQuiz(scrollTop) {
+    document.body.classList.toggle('quiz-active', QUIZ.stage === 'active');
     main.innerHTML = renderQuizPage() + footerHtml();
     updateHeader();
     updateNav('quiz');
     if (scrollTop) window.scrollTo(0, 0);
+  }
+
+  function revealQuizFeedback() {
+    const feedback = main.querySelector('.quiz-feedback');
+    if (!feedback) return;
+    const next = feedback.querySelector('[data-action="quiz-next"]');
+    if (!next) return;
+    const nextRect = next.getBoundingClientRect();
+    const feedbackRect = feedback.getBoundingClientRect();
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    const bottomSafe = viewportHeight - 16;
+    if (nextRect.bottom <= bottomSafe) return;
+    let delta = nextRect.bottom - bottomSafe;
+    const header = document.querySelector('.site-header');
+    const topLimit = header ? header.getBoundingClientRect().bottom : 0;
+    const maxScroll = feedbackRect.top - topLimit - 12;
+    if (delta > maxScroll) delta = Math.max(0, maxScroll);
+    if (delta > 0) {
+      let behavior = 'smooth';
+      try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) behavior = 'auto'; } catch (err) { /* ignore */ }
+      window.scrollBy({ top: delta, behavior: behavior });
+    }
+  }
+
+  function resetQuizHome(repaint) {
+    QUIZ.stage = 'welcome';
+    QUIZ.mode = null;
+    QUIZ.era = null;
+    QUIZ.items = [];
+    QUIZ.index = 0;
+    QUIZ.selected = null;
+    QUIZ.answers = [];
+    QUIZ.wrongIds = [];
+    if (repaint) paintQuiz(true);
   }
 
   /* ---------------- router ---------------- */
@@ -942,6 +1007,7 @@
 
   function renderRoute() {
     const route = parseRoute();
+    document.body.classList.toggle('quiz-active', route.view === 'quiz' && route.a !== 'teacher' && QUIZ.stage === 'active');
     const key = location.hash || '#home';
     let html = '';
     let docTitle = DATA.meta.title;
@@ -1072,6 +1138,8 @@
       skipCard(action.getAttribute('data-deck'), action.getAttribute('data-card'));
     } else if (name === 'quiz-next') {
       nextQuiz();
+    } else if (name === 'quiz-home') {
+      resetQuizHome(true);
     } else if (name === 'atlas-reset') {
       resetAtlasFilters();
       const input = document.getElementById('atlas-search');
@@ -1092,6 +1160,33 @@
     if (target instanceof HTMLInputElement && target.id === 'atlas-search') {
       ui.atlas.query = target.value;
       refreshAtlas();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (!document.body.classList.contains('quiz-active')) return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target;
+    if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    if (QUIZ.stage !== 'active') return;
+    if (QUIZ.selected === null) {
+      const key = String(event.key || '').toLowerCase();
+      const index = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 }[key];
+      if (index === undefined) return;
+      const q = QUIZ.items[QUIZ.index];
+      if (!q || q.options[index] === undefined) return;
+      event.preventDefault();
+      answerQuiz(q.options[index]);
+      const nextBtn = main.querySelector('[data-action="quiz-next"]');
+      if (nextBtn) { try { nextBtn.focus({ preventScroll: true }); } catch (err) { nextBtn.focus(); } }
+      return;
+    }
+    if (event.key === 'Enter') {
+      const nextControl = target instanceof Element ? target.closest('[data-action="quiz-next"]') : null;
+      const interactive = target instanceof Element ? target.closest('button, a, input, textarea, select, summary, [contenteditable="true"]') : null;
+      if (interactive && !nextControl) return;
+      event.preventDefault();
+      nextQuiz();
     }
   });
 
