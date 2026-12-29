@@ -1399,6 +1399,7 @@ html[data-theme="dark"] .site-back-strip a:hover { color: var(--red); }
   z-index: 2;
 }
 .site-back-link:hover { color: var(--red); }
+.site-back-link[hidden] { display: none; }
 .site-back-link .site-back-arrow { font-family: var(--sans); font-size: 14px; line-height: 1; }
 @media (max-width: 1439px) {
   .site-back-link { left: 6px; }
@@ -1432,7 +1433,7 @@ html[data-theme="dark"] .site-back-strip a:hover { color: var(--red); }
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="site-back-link" href="/tools/" aria-label="返回小功能" title="返回小功能"><span class="site-back-arrow" aria-hidden="true">←</span><span class="site-back-text">返回小功能</span></a>
+      <a class="site-back-link" href="/tools/" aria-label="返回小功能" title="返回小功能" hidden><span class="site-back-arrow" aria-hidden="true">←</span><span class="site-back-text">返回小功能</span></a>
       <button class="brand" type="button" data-nav="home" aria-label="新闻采访与写作，回到首页">
         <span class="brand-seal" aria-hidden="true">采写</span>
         <span class="brand-words"><strong>新闻采写</strong><small>从零开始 · 会采会写</small></span>
@@ -4108,6 +4109,8 @@ window.COURSE_UI = {
     if (route.view !== 'learn') ui.returnTo = '';
     if (route.view !== 'atlas') ui.picking = false;
     document.body.classList.toggle('quiz-active', route.view === 'quiz' && route.a !== 'teacher' && QUIZ.stage === 'active');
+    const backLink = document.querySelector('.site-back-link');
+    if (backLink) backLink.hidden = route.view !== 'home';
     const key = location.hash || '#home';
     let html = '';
     let docTitle = DATA.meta.title;

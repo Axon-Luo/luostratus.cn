@@ -1122,6 +1122,8 @@
     if (route.view !== 'learn') ui.returnTo = '';
     if (route.view !== 'atlas') ui.picking = false;
     document.body.classList.toggle('quiz-active', route.view === 'quiz' && route.a !== 'teacher' && QUIZ.stage === 'active');
+    const backLink = document.querySelector('.site-back-link');
+    if (backLink) backLink.hidden = route.view !== 'home';
     const key = location.hash || '#home';
     let html = '';
     let docTitle = DATA.meta.title;

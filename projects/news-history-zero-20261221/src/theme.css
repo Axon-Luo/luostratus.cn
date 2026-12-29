@@ -239,6 +239,7 @@ html[data-theme="dark"] .site-back-strip a:hover { color: var(--red); }
   z-index: 2;
 }
 .site-back-link:hover { color: var(--red); }
+.site-back-link[hidden] { display: none; }
 .site-back-link .site-back-arrow { font-family: var(--sans); font-size: 14px; line-height: 1; }
 @media (max-width: 1439px) {
   .site-back-link { left: 6px; }
