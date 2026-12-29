@@ -95,7 +95,7 @@ html[data-theme="dark"] .study-rail__btn--known:hover { background: var(--red); 
   body.reading-active .site-footer { padding-right: 92px; }
 }
 @media (max-width: 600px) {
-  .study-reading { padding-top: 20px; padding-right: 68px; padding-bottom: 42px; }
+  .study-reading { padding: 20px 17px 92px; }
   .learn-head--compact { align-items: flex-start; flex-direction: column; gap: 9px; margin-bottom: 11px; }
   .learn-head--compact .learn-head__sub { display: none; }
   .study-session-bar { margin-bottom: 13px; padding: 7px 12px 0; }
@@ -105,12 +105,20 @@ html[data-theme="dark"] .study-rail__btn--known:hover { background: var(--red); 
   .study-exit { padding: 6px 1px; font-size: 11px; }
   .study-session-bar .study-progress { margin-left: -12px; margin-right: -12px; }
   .study-reading .study-title { margin: 13px 0 9px; font-size: 30px; line-height: 1.34; }
-  .study-rail { right: 6px; width: 52px; padding: 5px; gap: 3px; border-radius: 14px; }
-  .study-rail__btn { min-height: 46px; padding: 3px 1px; border-radius: 9px; }
-  .study-rail__ico { font-size: 15px; }
-  .study-rail__label { font-size: 10px; }
-  .study-rail__divider { margin: 1px 4px; }
-  body.reading-active .site-footer { padding-right: 68px; }
+  /* 手机端：悬浮栏改为底部横向排列，正文恢复全宽 */
+  .study-rail {
+    top: auto; bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 50%; right: auto; transform: translateX(-50%);
+    width: calc(100% - 20px); max-width: 560px;
+    flex-direction: row; align-items: stretch; gap: 6px;
+    padding: 8px; border-radius: 16px;
+  }
+  .study-rail__btn { flex: 1 1 0; width: auto; min-width: 0; min-height: 46px; padding: 4px 2px; border-radius: 10px; }
+  .study-rail__ico { font-size: 16px; }
+  .study-rail__label { font-size: 10.5px; }
+  .study-rail__divider { display: none; }
+  body.reading-active .site-footer { padding-right: 18px; padding-bottom: 96px; }
+  body.reading-active .toast { bottom: 88px; }
 
   /* 图鉴：手机端筛选行横向滑动，避免工具区占满首屏 */
   .atlas-view .view-head { margin-bottom: 20px; }
@@ -125,6 +133,6 @@ html[data-theme="dark"] .study-rail__btn--known:hover { background: var(--red); 
 
 @media print {
   .study-rail, .learn-head--compact { display: none !important; }
-  .study-reading { padding-right: 0 !important; }
-  body.reading-active .site-footer { padding-right: 0 !important; }
+  .study-reading { padding-right: 0 !important; padding-bottom: 0 !important; }
+  body.reading-active .site-footer { padding-right: 0 !important; padding-bottom: 0 !important; }
 }
