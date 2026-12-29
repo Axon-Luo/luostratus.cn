@@ -423,7 +423,7 @@
         '<div class="atlas-count-row"><p class="atlas-count" id="atlas-count" aria-live="polite"></p><div class="atlas-count-side"><span class="atlas-hint">卡片左下角小圆点：灰 = 未读 · 绿 = 有印象 · 红 = 再看一眼</span><button class="atlas-pick-toggle" id="atlas-pick-toggle" type="button" data-action="atlas-pick-mode" aria-pressed="false">选择卡片</button></div></div>' +
         '<div class="atlas-pickbar" id="atlas-pickbar" hidden>' +
           '<div class="atlas-pickbar__info"><strong id="atlas-pick-count">已选 0 张</strong><span id="atlas-pick-hint">点卡片挑选，可跨板块、跨筛选多选。</span></div>' +
-          '<div class="atlas-pickbar__actions"><button class="btn btn-primary btn-sm" id="atlas-pick-read" type="button" data-action="atlas-pick-read" disabled>集中阅读<span class="arrow" aria-hidden="true">→</span></button><button class="text-btn" id="atlas-pick-clear" type="button" data-action="atlas-pick-clear" hidden>清空</button></div>' +
+          '<div class="atlas-pickbar__actions"><button class="btn btn-secondary btn-sm atlas-pick-all" id="atlas-pick-all" type="button" data-action="atlas-pick-all" hidden>全选</button><button class="btn btn-primary btn-sm" id="atlas-pick-read" type="button" data-action="atlas-pick-read" disabled>集中阅读<span class="arrow" aria-hidden="true">→</span></button><button class="text-btn" id="atlas-pick-clear" type="button" data-action="atlas-pick-clear" hidden>清空</button></div>' +
         '</div>' +
         '<div class="atlas-grid" id="atlas-grid"></div>' +
       '</section>';
@@ -440,13 +440,22 @@
     if (bar) bar.hidden = !(ui.picking || n > 0);
     if (count) count.textContent = '已选 ' + n + ' 张';
     if (hint) hint.textContent = ui.picking
-      ? (n ? '点卡片继续加选或取消，已选卡片会跨筛选保留。' : '点卡片挑选，可跨板块、跨筛选多选。')
+      ? (n ? '点卡片继续加选或取消，已选卡片会跨筛选保留。' : '点卡片挑选，或直接「全选」当前筛选结果。')
       : '已选卡片已保留，可继续加选或直接开始集中阅读。';
     if (readBtn) readBtn.disabled = n === 0;
     if (clearBtn) clearBtn.hidden = n === 0;
     if (toggle) {
       toggle.setAttribute('aria-pressed', String(ui.picking));
       toggle.textContent = ui.picking ? '完成选择' : (n ? '继续选择' : '选择卡片');
+    }
+    const pickAll = document.getElementById('atlas-pick-all');
+    if (pickAll) {
+      const visible = CARDS.filter(atlasMatches);
+      const allVisiblePicked = visible.length > 0 && visible.every(function (c) { return ui.picked.indexOf(c.id) !== -1; });
+      pickAll.hidden = visible.length === 0;
+      pickAll.textContent = allVisiblePicked ? '取消全选' : '全选';
+      pickAll.title = allVisiblePicked ? ('取消当前筛选的 ' + visible.length + ' 张卡片') : ('全选当前筛选的 ' + visible.length + ' 张卡片');
+      pickAll.setAttribute('aria-label', pickAll.title);
     }
   }
 
@@ -1248,6 +1257,20 @@
 
     if (name === 'atlas-pick-mode') {
       ui.picking = !ui.picking;
+      refreshAtlas();
+    } else if (name === 'atlas-pick-all') {
+      const visible = CARDS.filter(atlasMatches);
+      if (!visible.length) return;
+      const allVisiblePicked = visible.every(function (c) { return ui.picked.indexOf(c.id) !== -1; });
+      if (allVisiblePicked) {
+        ui.picked = ui.picked.filter(function (id) { return !visible.some(function (c) { return c.id === id; }); });
+        showToast('已取消当前筛选的全选。');
+      } else {
+        visible.forEach(function (c) { if (ui.picked.indexOf(c.id) === -1) ui.picked.push(c.id); });
+        ui.picking = true;
+        showToast('已全选当前 ' + visible.length + ' 张卡片。');
+      }
+      savePicked();
       refreshAtlas();
     } else if (name === 'atlas-pick-clear') {
       ui.picked = [];

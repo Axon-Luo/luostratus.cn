@@ -37,6 +37,7 @@ html[data-theme="dark"] .atlas-pick-toggle[aria-pressed="true"] { color: #17191f
 .atlas-pickbar__info span { color: var(--muted); font-size: 11.5px; line-height: 1.5; }
 .atlas-pickbar__actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .atlas-pickbar__actions .btn { min-height: 40px; padding: 0 15px; font-size: 12.5px; }
+.atlas-pickbar__actions #atlas-pick-all { flex: 0 0 auto; min-width: 70px; padding: 0 12px; }
 .atlas-pickbar__actions .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
 .atlas-pickbar__actions .text-btn { font-size: 12px; min-height: 36px; }
 
