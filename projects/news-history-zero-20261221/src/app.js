@@ -180,13 +180,15 @@
     return CORE;
   }
 
-  function openCard(id, deck) {
+  function openCard(id, deck, fromAtlas) {
     const card = CARD_BY_ID.get(id);
     if (!card) return;
     let targetDeck = deck || 'all';
     if (targetDeck === 'core' && card.level !== 'core') targetDeck = 'all';
     if (targetDeck === 'review' && !getDeck('review').some(function (c) { return c.id === id; })) targetDeck = 'all';
     if (['core', 'all', 'review'].indexOf(targetDeck) === -1) targetDeck = 'all';
+    if (fromAtlas) ui.returnTo = 'atlas';
+    else if (!(ui.returnTo === 'atlas' && targetDeck === 'all')) ui.returnTo = '';
     go('learn/' + targetDeck + '/' + id);
   }
 
@@ -498,13 +500,24 @@
     }).join('');
 
     return '' +
-      '<section class="learn-shell view-enter" style="--accent:' + era.accent + ';--tint:' + era.tint + '">' +
-        '<header class="learn-head">' +
-          '<div><p class="eyebrow">' + (safeDeck === 'core' ? 'Start from zero · 零基础路线' : safeDeck === 'review' ? 'One more look · 再看一眼' : 'Free reading · 自由翻阅') + '</p><h1>' + headTitle + '</h1><p class="learn-head__sub">' + headSub + '</p></div>' +
+      '<section class="learn-shell study-reading view-enter" data-deck="' + safeDeck + '" data-card="' + card.id + '" style="--accent:' + era.accent + ';--tint:' + era.tint + '">' +
+        '<header class="learn-head learn-head--compact">' +
+          '<div class="learn-head__copy"><p class="eyebrow">' + (safeDeck === 'core' ? 'Start from zero · 零基础路线' : safeDeck === 'review' ? 'One more look · 再看一眼' : 'Free reading · 自由翻阅') + '</p><p class="learn-head__sub">' + headSub + '</p></div>' +
           '<div class="deck-tabs" role="group" aria-label="选择学习卡组">' + tabs + '</div>' +
         '</header>' +
-        '<div class="learn-pos"><span>当前第 <strong>' + (idx + 1) + '</strong> / ' + deck.length + ' 张</span><span>核心已认 <strong>' + seenCount(CORE) + '</strong> / ' + CORE.length + ' · 全部已认 <strong>' + totalSeen + '</strong> / ' + CARDS.length + '</span></div>' +
-        '<div class="learn-line" aria-hidden="true"><i style="width:' + posPct + '%"></i></div>' +
+        '<div class="study-session-bar">' +
+          '<div class="study-session-top">' +
+            '<button class="study-step" type="button" data-action="card-prev" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="上一张卡片"><span aria-hidden="true">←</span> <span class="study-step__label">上一张</span></button>' +
+            '<span class="study-session-count" aria-live="polite">第 <strong>' + (idx + 1) + '</strong> / ' + deck.length + ' 张</span>' +
+            '<button class="study-step" type="button" data-action="card-next" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="下一张卡片，不标记"><span class="study-step__label">下一张</span> <span aria-hidden="true">→</span></button>' +
+            '<span class="study-session-scope">' + (safeDeck === 'core' ? '先认核心' : safeDeck === 'review' ? '再看一眼' : '全部卡片') + '</span>' +
+            '<span class="study-session-spacer" aria-hidden="true"></span>' +
+            '<span class="study-keyhint" aria-hidden="true">← → 翻看 · 1 还没印象 · 2 有印象</span>' +
+            '<span class="study-session-stats">核心已认 <strong>' + seenCount(CORE) + '</strong>/' + CORE.length + ' · 全部已认 <strong>' + totalSeen + '</strong>/' + CARDS.length + '</span>' +
+            '<button class="study-exit" type="button" data-action="study-exit">' + (ui.returnTo === 'atlas' ? '返回图鉴' : '退出阅读') + '</button>' +
+          '</div>' +
+          '<div class="learn-line study-progress" role="progressbar" aria-label="卡片组进度" aria-valuemin="1" aria-valuemax="' + deck.length + '" aria-valuenow="' + (idx + 1) + '"><i style="width:' + posPct + '%"></i></div>' +
+        '</div>' +
 
         '<article class="study-card" aria-labelledby="study-title">' +
           '<span class="study-watermark" aria-hidden="true">' + era.no + '</span>' +
@@ -516,7 +529,7 @@
               '<span class="badge badge--era">' + era.no + ' · ' + esc(era.name) + ' · ' + esc(card.period) + '</span>' +
               '<span class="study-index">NO. ' + pad2(idx + 1) + ' / ' + deck.length + '</span>' +
             '</div>' +
-            '<h2 class="study-title" id="study-title">' + esc(card.title) + '</h2>' +
+            '<h1 class="study-title" id="study-title">' + esc(card.title) + '</h1>' +
             '<p class="study-short">' + esc(card.short) + '</p>' +
             '<p class="study-lead">' + esc(card.lead) + '</p>' +
             (card.important && card.teacherNote ? '<section class="teacher-note" aria-label="老师手记重点"><div class="teacher-note__head"><span class="teacher-note__star" aria-hidden="true">★</span> 老师手记 · 重点补充</div><ul>' + card.teacherNote.map(function (note) { return '<li>' + esc(note) + '</li>'; }).join('') + '</ul></section>' : '') +
@@ -532,11 +545,10 @@
           '</div>' +
         '</article>' +
 
-        '<div class="study-actions" aria-label="学完这张卡后的选择">' +
-          '<button class="btn btn-secondary" type="button" data-action="mark" data-rating="review" data-deck="' + safeDeck + '" data-card="' + card.id + '">还没印象，先放一放</button>' +
-          '<button class="btn btn-primary" type="button" data-action="mark" data-rating="known" data-deck="' + safeDeck + '" data-card="' + card.id + '">有印象了，继续<span class="arrow" aria-hidden="true">→</span></button>' +
+        '<div class="study-actions study-dock" aria-label="学完这张卡后的选择">' +
+          '<button class="btn btn-secondary" type="button" data-action="mark" data-rating="review" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="还没印象，先放一放，接着下一张">还没印象</button>' +
+          '<button class="btn btn-primary" type="button" data-action="mark" data-rating="known" data-deck="' + safeDeck + '" data-card="' + card.id + '" aria-label="有印象了，继续下一张">有印象了 <span class="arrow" aria-hidden="true">→</span></button>' +
         '</div>' +
-        '<div class="skip-row"><button class="text-btn" type="button" data-action="skip" data-deck="' + safeDeck + '" data-card="' + card.id + '">暂时跳过这张</button><span class="text-btn" style="pointer-events:none;text-decoration:none;opacity:.65">· 标记只保存在本机</span></div>' +
       '</section>';
   }
 
@@ -655,19 +667,20 @@
     return deck[(idx + offset + deck.length) % deck.length];
   }
 
-  function skipCard(deckName, cardId) {
-    if (deckName === 'review') {
-      const remaining = getDeck('review').filter(function (c) { return c.id !== cardId; });
-      if (!remaining.length) { showToast('这里只有这一张，先看看它吧。'); return; }
-      const currentIndex = CARDS.findIndex(function (c) { return c.id === cardId; });
-      let next = remaining.find(function (c) { return CARDS.indexOf(c) > currentIndex; });
-      if (!next) next = remaining[0];
-      go('learn/review/' + next.id);
+
+  function stepCard(deckName, cardId, offset) {
+    const deck = getDeck(deckName);
+    if (!deck.length) return;
+    if (deck.length === 1) {
+      showToast(deckName === 'review' ? '这里只有这一张，先看看它吧。' : '这一组只有这一张，慢慢看。');
       return;
     }
-    const next = nextInDeck(deckName, cardId, 1);
-    if (next) go('learn/' + deckName + '/' + next.id);
+    const next = nextInDeck(deckName, cardId, offset);
+    if (next && next.id !== cardId) go('learn/' + deckName + '/' + next.id);
   }
+
+  function skipCard(deckName, cardId) { stepCard(deckName, cardId, 1); }
+
 
   /* ---------------- Timeline ---------------- */
   function renderTimeline() {
@@ -1018,6 +1031,7 @@
 
   function renderRoute() {
     const route = parseRoute();
+    if (route.view !== 'learn') ui.returnTo = '';
     document.body.classList.toggle('quiz-active', route.view === 'quiz' && route.a !== 'teacher' && QUIZ.stage === 'active');
     const key = location.hash || '#home';
     let html = '';
@@ -1046,6 +1060,7 @@
     }
 
     main.innerHTML = html + footerHtml();
+    document.body.classList.toggle('reading-active', route.view === 'learn' && !!main.querySelector('.study-reading .study-card'));
     updateHeader();
     updateNav(route.view);
     document.title = docTitle;
@@ -1055,6 +1070,11 @@
     if (key !== lastRenderedKey) {
       window.scrollTo(0, 0);
       lastRenderedKey = key;
+    }
+    if (route.view === 'atlas' && ui.restoreAtlas) {
+      ui.restoreAtlas = false;
+      const targetY = ui.atlasScroll || 0;
+      window.requestAnimationFrame(function () { window.scrollTo(0, targetY); });
     }
   }
 
@@ -1094,7 +1114,9 @@
 
     const open = target.closest('[data-open-card]');
     if (open) {
-      openCard(open.getAttribute('data-open-card'), open.getAttribute('data-deck') || 'all');
+      const fromAtlas = open.classList.contains('atlas-card');
+      if (fromAtlas) ui.atlasScroll = window.scrollY;
+      openCard(open.getAttribute('data-open-card'), open.getAttribute('data-deck') || 'all', fromAtlas);
       return;
     }
 
@@ -1149,7 +1171,19 @@
     if (!action) return;
     const name = action.getAttribute('data-action');
 
-    if (name === 'mark') {
+    if (name === 'card-prev') {
+      stepCard(action.getAttribute('data-deck'), action.getAttribute('data-card'), -1);
+    } else if (name === 'card-next') {
+      stepCard(action.getAttribute('data-deck'), action.getAttribute('data-card'), 1);
+    } else if (name === 'study-exit') {
+      if (ui.returnTo === 'atlas') {
+        ui.returnTo = '';
+        ui.restoreAtlas = true;
+        go('atlas');
+      } else {
+        go('home');
+      }
+    } else if (name === 'mark') {
       markAndAdvance(action.getAttribute('data-deck'), action.getAttribute('data-card'), action.getAttribute('data-rating'));
     } else if (name === 'skip') {
       skipCard(action.getAttribute('data-deck'), action.getAttribute('data-card'));
@@ -1181,10 +1215,24 @@
   });
 
   document.addEventListener('keydown', function (event) {
-    if (!document.body.classList.contains('quiz-active')) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const target = event.target;
     if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    if (!document.body.classList.contains('quiz-active') && document.body.classList.contains('reading-active')) {
+      const shell = main.querySelector('.study-reading');
+      if (!shell) return;
+      const deck = shell.getAttribute('data-deck');
+      const cardId = shell.getAttribute('data-card');
+      if (event.key === 'ArrowLeft') { event.preventDefault(); stepCard(deck, cardId, -1); return; }
+      if (event.key === 'ArrowRight') { event.preventDefault(); stepCard(deck, cardId, 1); return; }
+      if (event.key === '1' || event.key === '2') {
+        event.preventDefault();
+        markAndAdvance(deck, cardId, event.key === '1' ? 'review' : 'known');
+        return;
+      }
+      return;
+    }
+    if (!document.body.classList.contains('quiz-active')) return;
     if (QUIZ.stage !== 'active') return;
     if (QUIZ.selected === null) {
       const key = String(event.key || '').toLowerCase();
