@@ -67,7 +67,9 @@
     answers: [],
     wrongIds: [],
     lastScore: 0,
-    lastTotal: 0
+    lastTotal: 0,
+    startedAt: 0,
+    elapsedMs: 0
   };
 
   const KIND_LABEL = Object.assign({ person: '人物', group: '群像', event: '事件 · 报刊' }, DATA.meta.kindLabels || {}, UI.kindLabels || {});
@@ -875,6 +877,8 @@
     QUIZ.selected = null;
     QUIZ.answers = [];
     QUIZ.wrongIds = [];
+    QUIZ.startedAt = Date.now();
+    QUIZ.elapsedMs = 0;
     QUIZ.stage = 'active';
     paintQuiz(true);
   }
@@ -905,6 +909,8 @@
     const pct = total ? Math.round((score / total) * 100) : 0;
     QUIZ.lastScore = score;
     QUIZ.lastTotal = total;
+    QUIZ.elapsedMs = QUIZ.startedAt ? Math.max(0, Date.now() - QUIZ.startedAt) : (QUIZ.elapsedMs || 0);
+    QUIZ.startedAt = 0;
     QUIZ.stage = 'result';
     state.quizRounds += 1;
     if (pct > state.quizBestPct) state.quizBestPct = pct;
@@ -956,6 +962,34 @@
       '</section>';
   }
 
+  let quizClockTimer = null;
+
+  function formatQuizDuration(ms) {
+    const totalSeconds = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    const pad = function (value) { return value < 10 ? '0' + value : String(value); };
+    return hours > 0 ? hours + ':' + pad(minutes) + ':' + pad(seconds) : pad(minutes) + ':' + pad(seconds);
+  }
+
+  function quizElapsedMs() {
+    if (QUIZ.stage === 'active' && QUIZ.startedAt) return Math.max(0, Date.now() - QUIZ.startedAt);
+    return Math.max(0, QUIZ.elapsedMs || 0);
+  }
+
+  function paintQuizClock() {
+    const timer = document.getElementById('quiz-timer');
+    if (timer) timer.innerHTML = '用时 <b>' + formatQuizDuration(quizElapsedMs()) + '</b>';
+  }
+
+  function syncQuizClock() {
+    const active = QUIZ.stage === 'active' && QUIZ.items.length > 0;
+    if (active && !quizClockTimer) quizClockTimer = window.setInterval(paintQuizClock, 1000);
+    if (!active && quizClockTimer) { window.clearInterval(quizClockTimer); quizClockTimer = null; }
+    paintQuizClock();
+  }
+
   function renderQuizActive() {
     const quizCopy = UI.quiz || {};
     const q = QUIZ.items[QUIZ.index];
@@ -993,6 +1027,7 @@
         '<div class="quiz-session-bar">' +
           '<div class="quiz-session-head">' +
             '<span class="quiz-session-count">第 <b>' + (QUIZ.index + 1) + '</b> / ' + n + ' 题</span>' +
+            '<span class="quiz-timer" id="quiz-timer" aria-label="本轮用时">用时 <b>' + formatQuizDuration(quizElapsedMs()) + '</b></span>' +
             '<span class="quiz-session-scope">' + esc(quizScopeLabel()) + '</span>' +
             '<span class="quiz-keyhint" id="quiz-keyhint">1–4 / A–D 选择 · Enter 继续</span>' +
             '<button class="quiz-exit" type="button" data-action="quiz-home">退出本轮</button>' +
@@ -1059,7 +1094,7 @@
         '<div class="quiz-result">' +
           '<div class="result-layout">' +
             '<div class="score-ring" style="--score:' + pct + ';--ring-color:' + (pct >= 60 ? 'var(--green)' : 'var(--red)') + '" role="img" aria-label="正确率 ' + pct + '%"><div class="score-ring__inside"><strong>' + pct + '<small>%</small></strong><span>本轮正确率</span></div></div>' +
-            '<div class="result-copy"><h1>' + title + '</h1><p>本轮答对 <strong>' + score + ' / ' + total + '</strong> 题。' + copy + '</p></div>' +
+            '<div class="result-copy"><h1>' + title + '</h1><p>本轮答对 <strong>' + score + ' / ' + total + '</strong> 题。' + copy + '</p><p class="quiz-result-time">总用时 <b>' + formatQuizDuration(QUIZ.elapsedMs || 0) + '</b></p></div>' +
           '</div>' +
           '<div class="result-actions">' + primaryAction + secondaryAction + '</div>' +
           '<div class="result-links">' +
@@ -1081,6 +1116,7 @@
   function paintQuiz(scrollTop) {
     document.body.classList.toggle('quiz-active', QUIZ.stage === 'active');
     main.innerHTML = renderQuizPage() + footerHtml();
+    syncQuizClock();
     updateHeader();
     updateNav('quiz');
     if (scrollTop) window.scrollTo(0, 0);
@@ -1110,6 +1146,8 @@
 
   function resetQuizHome(repaint) {
     QUIZ.stage = 'welcome';
+    QUIZ.startedAt = 0;
+    QUIZ.elapsedMs = 0;
     QUIZ.mode = null;
     QUIZ.era = null;
     QUIZ.items = [];
@@ -1117,6 +1155,7 @@
     QUIZ.selected = null;
     QUIZ.answers = [];
     QUIZ.wrongIds = [];
+    syncQuizClock();
     if (repaint) paintQuiz(true);
   }
 
@@ -1181,7 +1220,7 @@
     state = freshState();
     try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* ignore */ }
     try { localStorage.removeItem(STORAGE_KEY + ':picked'); } catch (err) { /* ignore */ }
-    QUIZ.stage = 'welcome'; QUIZ.era = null; QUIZ.items = []; QUIZ.answers = []; QUIZ.wrongIds = []; QUIZ.index = 0; QUIZ.selected = null;
+    QUIZ.stage = 'welcome'; QUIZ.era = null; QUIZ.items = []; QUIZ.answers = []; QUIZ.wrongIds = []; QUIZ.index = 0; QUIZ.selected = null; QUIZ.startedAt = 0; QUIZ.elapsedMs = 0; syncQuizClock();
     ui.picked = [];
     ui.picking = false;
     resetAtlasFilters();

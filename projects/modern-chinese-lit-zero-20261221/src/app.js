@@ -71,7 +71,9 @@
     answers: [],
     wrongIds: [],
     lastScore: 0,
-    lastTotal: 0
+    lastTotal: 0,
+    startedAt: 0,
+    elapsedMs: 0
   };
 
   const TEACHER = {
@@ -87,7 +89,9 @@
     lastScore: 0,
     lastTotal: 0,
     lastPoints: 0,
-    lastTotalPoints: 0
+    lastTotalPoints: 0,
+    startedAt: 0,
+    elapsedMs: 0
   };
 
   const KIND_LABEL = Object.assign({ person: '人物', group: '群像', event: '事件 · 报刊' }, DATA.meta.kindLabels || {}, UI.kindLabels || {});
@@ -897,6 +901,8 @@
     QUIZ.selected = null;
     QUIZ.answers = [];
     QUIZ.wrongIds = [];
+    QUIZ.startedAt = Date.now();
+    QUIZ.elapsedMs = 0;
     QUIZ.stage = 'active';
     paintQuiz(true);
   }
@@ -927,6 +933,8 @@
     const pct = total ? Math.round((score / total) * 100) : 0;
     QUIZ.lastScore = score;
     QUIZ.lastTotal = total;
+    QUIZ.elapsedMs = QUIZ.startedAt ? Math.max(0, Date.now() - QUIZ.startedAt) : (QUIZ.elapsedMs || 0);
+    QUIZ.startedAt = 0;
     QUIZ.stage = 'result';
     state.quizRounds += 1;
     if (pct > state.quizBestPct) state.quizBestPct = pct;
@@ -997,6 +1005,43 @@
       '</section>';
   }
 
+  let quizClockTimer = null;
+
+  function formatQuizDuration(ms) {
+    const totalSeconds = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    const pad = function (value) { return value < 10 ? '0' + value : String(value); };
+    return hours > 0 ? hours + ':' + pad(minutes) + ':' + pad(seconds) : pad(minutes) + ':' + pad(seconds);
+  }
+
+  function quizElapsedMs() {
+    if (QUIZ.stage === 'active' && QUIZ.startedAt) return Math.max(0, Date.now() - QUIZ.startedAt);
+    return Math.max(0, QUIZ.elapsedMs || 0);
+  }
+
+  function teacherElapsedMs() {
+    if (TEACHER.stage === 'active' && TEACHER.startedAt) return Math.max(0, Date.now() - TEACHER.startedAt);
+    return Math.max(0, TEACHER.elapsedMs || 0);
+  }
+
+  function paintQuizClock() {
+    const timer = document.getElementById('quiz-timer');
+    if (timer) timer.innerHTML = '用时 <b>' + formatQuizDuration(quizElapsedMs()) + '</b>';
+    const teacherTimer = document.getElementById('teacher-timer');
+    if (teacherTimer) teacherTimer.innerHTML = '用时 <b>' + formatQuizDuration(teacherElapsedMs()) + '</b>';
+  }
+
+  function syncQuizClock() {
+    const quizActive = QUIZ.stage === 'active' && QUIZ.items.length > 0;
+    const teacherActive = EXERCISE_QUESTIONS.length > 0 && TEACHER.stage === 'active' && TEACHER.items.length > 0;
+    const active = quizActive || teacherActive;
+    if (active && !quizClockTimer) quizClockTimer = window.setInterval(paintQuizClock, 1000);
+    if (!active && quizClockTimer) { window.clearInterval(quizClockTimer); quizClockTimer = null; }
+    paintQuizClock();
+  }
+
   function renderQuizActive() {
     const quizCopy = UI.quiz || {};
     const q = QUIZ.items[QUIZ.index];
@@ -1034,6 +1079,7 @@
         '<div class="quiz-session-bar">' +
           '<div class="quiz-session-head">' +
             '<span class="quiz-session-count">第 <b>' + (QUIZ.index + 1) + '</b> / ' + n + ' 题</span>' +
+            '<span class="quiz-timer" id="quiz-timer" aria-label="本轮用时">用时 <b>' + formatQuizDuration(quizElapsedMs()) + '</b></span>' +
             '<span class="quiz-session-scope">' + esc(quizScopeLabel()) + '</span>' +
             '<span class="quiz-keyhint" id="quiz-keyhint">1–4 / A–D 选择 · Enter 继续</span>' +
             '<button class="quiz-exit" type="button" data-action="quiz-home">退出本轮</button>' +
@@ -1100,7 +1146,7 @@
         '<div class="quiz-result">' +
           '<div class="result-layout">' +
             '<div class="score-ring" style="--score:' + pct + ';--ring-color:' + (pct >= 60 ? 'var(--green)' : 'var(--red)') + '" role="img" aria-label="正确率 ' + pct + '%"><div class="score-ring__inside"><strong>' + pct + '<small>%</small></strong><span>本轮正确率</span></div></div>' +
-            '<div class="result-copy"><h1>' + title + '</h1><p>本轮答对 <strong>' + score + ' / ' + total + '</strong> 题。' + copy + '</p></div>' +
+            '<div class="result-copy"><h1>' + title + '</h1><p>本轮答对 <strong>' + score + ' / ' + total + '</strong> 题。' + copy + '</p><p class="quiz-result-time">总用时 <b>' + formatQuizDuration(QUIZ.elapsedMs || 0) + '</b></p></div>' +
           '</div>' +
           '<div class="result-actions">' + primaryAction + secondaryAction + '</div>' +
           '<div class="result-links">' +
@@ -1122,6 +1168,7 @@
   function paintQuiz(scrollTop) {
     document.body.classList.toggle('quiz-active', QUIZ.stage === 'active');
     main.innerHTML = renderQuizPage() + footerHtml();
+    syncQuizClock();
     updateHeader();
     updateNav('quiz');
     if (scrollTop) window.scrollTo(0, 0);
@@ -1151,6 +1198,8 @@
 
   function resetQuizHome(repaint) {
     QUIZ.stage = 'welcome';
+    QUIZ.startedAt = 0;
+    QUIZ.elapsedMs = 0;
     QUIZ.mode = null;
     QUIZ.era = null;
     QUIZ.items = [];
@@ -1158,6 +1207,7 @@
     QUIZ.selected = null;
     QUIZ.answers = [];
     QUIZ.wrongIds = [];
+    syncQuizClock();
     if (repaint) paintQuiz(true);
   }
 
@@ -1190,6 +1240,8 @@
 
   function resetTeacher() {
     TEACHER.stage = 'welcome';
+    TEACHER.startedAt = 0;
+    TEACHER.elapsedMs = 0;
     TEACHER.scope = 'all';
     TEACHER.baseScope = 'all';
     TEACHER.items = [];
@@ -1202,6 +1254,7 @@
     TEACHER.lastTotal = 0;
     TEACHER.lastPoints = 0;
     TEACHER.lastTotalPoints = 0;
+    syncQuizClock();
   }
 
   function teacherPoolFor(scope) {
@@ -1236,6 +1289,8 @@
     TEACHER.response = '';
     TEACHER.answers = [];
     TEACHER.wrongIds = [];
+    TEACHER.startedAt = Date.now();
+    TEACHER.elapsedMs = 0;
     TEACHER.stage = 'active';
     paintTeacher(true);
   }
@@ -1290,6 +1345,8 @@
     TEACHER.lastTotal = total;
     TEACHER.lastPoints = points;
     TEACHER.lastTotalPoints = totalPoints;
+    TEACHER.elapsedMs = TEACHER.startedAt ? Math.max(0, Date.now() - TEACHER.startedAt) : (TEACHER.elapsedMs || 0);
+    TEACHER.startedAt = 0;
     TEACHER.stage = 'result';
     paintTeacher(true);
   }
@@ -1373,7 +1430,7 @@
     return '' +
       '<section class="quiz-shell view-enter">' +
         '<header class="view-head"><p class="eyebrow">Final exercise · 老师期末练习题</p><h1>期末练习题</h1></header>' +
-        '<div class="quiz-progress-row"><span>第 <b>' + (TEACHER.index + 1) + '</b> / ' + n + ' 题</span><span>独立题库 · ' + esc(teacherScopeLabel(TEACHER.scope)) + '</span></div>' +
+        '<div class="quiz-progress-row"><span>第 <b>' + (TEACHER.index + 1) + '</b> / ' + n + ' 题</span><span>独立题库 · ' + esc(teacherScopeLabel(TEACHER.scope)) + '</span><span class="quiz-timer" id="teacher-timer" aria-label="本轮用时">用时 <b>' + formatQuizDuration(teacherElapsedMs()) + '</b></span></div>' +
         '<div class="quiz-progress-track" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
         '<article class="quiz-card">' +
           '<div class="quiz-question-meta"><span>' + esc(q.type) + ' · ' + (q.points || 0) + ' 分</span><span>不混入原来的 ' + DATA.quiz.length + ' 题</span></div>' +
@@ -1416,7 +1473,7 @@
         '<div class="quiz-result">' +
           '<div class="result-layout">' +
             '<div class="score-ring" style="--score:' + pct + ';--ring-color:' + (pct >= 60 ? 'var(--green)' : 'var(--red)') + '" role="img" aria-label="正确率 ' + pct + '%"><div class="score-ring__inside"><strong>' + pct + '<small>%</small></strong><span>本轮正确率</span></div></div>' +
-            '<div class="result-copy"><h1>' + title + '</h1><p>你答对了 <strong>' + score + ' / ' + total + '</strong> 题，得分 <strong>' + points + ' / ' + totalPoints + '</strong> 分。' + copy + '</p></div>' +
+            '<div class="result-copy"><h1>' + title + '</h1><p>你答对了 <strong>' + score + ' / ' + total + '</strong> 题，得分 <strong>' + points + ' / ' + totalPoints + '</strong> 分。' + copy + '</p><p class="quiz-result-time">总用时 <b>' + formatQuizDuration(TEACHER.elapsedMs || 0) + '</b></p></div>' +
           '</div>' +
           '<div class="result-actions">' +
             (wrong.length ? '<button class="btn btn-primary" type="button" data-teacher-start="wrong">只重做错题 · ' + wrong.length + ' 题<span class="arrow" aria-hidden="true">→</span></button>' : '') +
@@ -1438,6 +1495,7 @@
 
   function paintTeacher(scrollTop) {
     main.innerHTML = renderTeacherPage() + footerHtml();
+    syncQuizClock();
     updateHeader();
     updateNav('quiz');
     if (scrollTop) window.scrollTo(0, 0);
@@ -1509,7 +1567,7 @@
     state = freshState();
     try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* ignore */ }
     try { localStorage.removeItem(STORAGE_KEY + ':picked'); } catch (err) { /* ignore */ }
-    QUIZ.stage = 'welcome'; QUIZ.era = null; QUIZ.items = []; QUIZ.answers = []; QUIZ.wrongIds = []; QUIZ.index = 0; QUIZ.selected = null;
+    QUIZ.stage = 'welcome'; QUIZ.era = null; QUIZ.items = []; QUIZ.answers = []; QUIZ.wrongIds = []; QUIZ.index = 0; QUIZ.selected = null; QUIZ.startedAt = 0; QUIZ.elapsedMs = 0; syncQuizClock();
     resetTeacher();
     ui.picked = [];
     ui.picking = false;
