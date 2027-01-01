@@ -472,12 +472,12 @@ Windows 本地 Hugo 可执行文件示例：
 版本号唯一来源是 `data/version.yaml`：
 
 ```yaml
-year: 26
+year: 27
 major: 16
  patch: 29
 ```
 
-页脚显示 `Version v26.16.29`。
+页脚显示 `Version v27.16.29`。
 
 | 位 | 规则 |
 | --- | --- |
